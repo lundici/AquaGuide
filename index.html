@@ -669,7 +669,7 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
   max-width: 230px !important;
   aspect-ratio: 1 / 1 !important;
   padding: 0 !important;
-  border-radius: 50% !important;
+  border-radius: 50%;
   clip-path: circle(50% at 50% 50%) !important;
   overflow: hidden !important;
   transform: none !important;
@@ -690,7 +690,7 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
   display: block !important;
   width: 100% !important;
   height: 100% !important;
-  border-radius: 50% !important;
+  border-radius: 50%;
   clip-path: circle(50% at 50% 50%) !important;
   object-fit: cover !important;
   opacity: .78 !important;
@@ -701,7 +701,7 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
   position: absolute !important;
   z-index: 1 !important;
   inset: 4% 8% 52% 9% !important;
-  border-radius: 50% !important;
+  border-radius: 50%;
   background: linear-gradient(145deg, #ffffffa8, #ffffff20 55%, transparent) !important;
   filter: blur(1px) !important;
   pointer-events: none !important;
@@ -712,7 +712,7 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
   z-index: 2 !important;
   inset: 5px !important;
   border: 1px solid #e8ffffa8 !important;
-  border-radius: 50% !important;
+  border-radius: 50%;
   box-shadow: inset 0 0 20px #cfffff55 !important;
   pointer-events: none !important;
 }
@@ -753,39 +753,39 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
 /* Sept silhouettes organiques distinctes : on retire le masque circulaire uniforme. */
 #home .category-section .category-grid > button.category {
   clip-path: none !important;
-  border-radius: 62% 38% 55% 45% / 45% 58% 42% 55% !important;
+  border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobOne 3.5s ease-in-out infinite !important;
 }
 #home .category-section .category-grid > button.category img {
   clip-path: none !important;
-  border-radius: inherit !important;
+  border-radius: inherit;
 }
 #home .category-section .category-grid > button.category:before,
 #home .category-section .category-grid > button.category:after {
-  border-radius: inherit !important;
+  border-radius: inherit;
 }
 #home .category-section .category-grid > button.category:nth-child(2) {
-  border-radius: 43% 57% 39% 61% / 57% 42% 58% 43% !important;
+  border-radius: 43% 57% 39% 61% / 57% 42% 58% 43%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobTwo 3.5s ease-in-out infinite !important;
 }
 #home .category-section .category-grid > button.category:nth-child(3) {
-  border-radius: 55% 45% 63% 37% / 39% 57% 43% 61% !important;
+  border-radius: 55% 45% 63% 37% / 39% 57% 43% 61%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobThree 3.5s ease-in-out infinite !important;
 }
 #home .category-section .category-grid > button.category:nth-child(4) {
-  border-radius: 38% 62% 48% 52% / 48% 39% 61% 52% !important;
+  border-radius: 38% 62% 48% 52% / 48% 39% 61% 52%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobFour 3.5s ease-in-out infinite !important;
 }
 #home .category-section .category-grid > button.category:nth-child(5) {
-  border-radius: 59% 41% 44% 56% / 62% 46% 54% 38% !important;
+  border-radius: 59% 41% 44% 56% / 62% 46% 54% 38%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobFive 3.5s ease-in-out infinite !important;
 }
 #home .category-section .category-grid > button.category:nth-child(6) {
-  border-radius: 46% 54% 62% 38% / 41% 63% 37% 59% !important;
+  border-radius: 46% 54% 62% 38% / 41% 63% 37% 59%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobSix 3.5s ease-in-out infinite !important;
 }
 #home .category-section .category-grid > button.category:nth-child(7) {
-  border-radius: 64% 36% 51% 49% / 52% 38% 62% 48% !important;
+  border-radius: 64% 36% 51% 49% / 52% 38% 62% 48%;
   animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobSeven 3.5s ease-in-out infinite !important;
 }
 @keyframes aquaBlobOne {
@@ -845,13 +845,13 @@ html{scroll-behavior:auto!important}
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 *:hover,*:focus,*:active,.is-opening,.is-opening *{transform:none!important;animation:none!important;transition:none!important}
 .category,.category:nth-child(n),.category:hover,.category.is-opening{transform:none!important;clip-path:none!important}
-.category:nth-child(1){border-radius:39% 61% 53% 47% / 49% 42% 58% 51%!important}
-.category:nth-child(2){border-radius:57% 43% 39% 61% / 43% 56% 44% 57%!important}
-.category:nth-child(3){border-radius:46% 54% 62% 38% / 58% 41% 59% 42%!important}
-.category:nth-child(4){border-radius:62% 38% 48% 52% / 39% 61% 39% 61%!important}
-.category:nth-child(5){border-radius:42% 58% 37% 63% / 60% 44% 56% 40%!important}
-.category:nth-child(6){border-radius:55% 45% 64% 36% / 46% 62% 38% 54%!important}
-.category:nth-child(7){border-radius:37% 63% 55% 45% / 57% 39% 61% 43%!important}
+.category:nth-child(1){border-radius:39% 61% 53% 47% / 49% 42% 58% 51%}
+.category:nth-child(2){border-radius:57% 43% 39% 61% / 43% 56% 44% 57%}
+.category:nth-child(3){border-radius:46% 54% 62% 38% / 58% 41% 59% 42%}
+.category:nth-child(4){border-radius:62% 38% 48% 52% / 39% 61% 39% 61%}
+.category:nth-child(5){border-radius:42% 58% 37% 63% / 60% 44% 56% 40%}
+.category:nth-child(6){border-radius:55% 45% 64% 36% / 46% 62% 38% 54%}
+.category:nth-child(7){border-radius:37% 63% 55% 45% / 57% 39% 61% 43%}
 .category img,.category:before,.category:after{border-radius:inherit!important}
 .orb.one{border-radius:39% 61% 53% 47% / 49% 42% 58% 51%!important}
 .orb.two{border-radius:57% 43% 39% 61% / 43% 56% 44% 57%!important}
@@ -1730,44 +1730,4 @@ footer strong, footer span { overflow-wrap: anywhere; }
 </style>
 
 
-<style id="aquaguide-home-explore-label-position">
-/* Libellé Explorer centré horizontalement dans chacune des sept bulles de l'accueil. */
-#home .category-section .category-grid > button.category small {
-  position: absolute !important;
-  left: 50% !important;
-  right: auto !important;
-  top: auto !important;
-  bottom: 9% !important;
-  width: max-content !important;
-  max-width: 80% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 5px 11px !important;
-  display: block !important;
-  box-sizing: border-box !important;
-  transform: translateX(-50%) !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-}
-</style>
 
-
-<style id="aquaguide-faster-bubble-motion">
-/* Réactive uniquement le mouvement organique des sept bulles et accélère son cycle. */
-#home .category-section .category-grid > button.category {
-  animation: aquaBubbleContour 2.4s ease-in-out infinite !important;
-  transition: none !important;
-}
-#home .category-section .category-grid > button.category:nth-child(2n) {
-  animation-delay: -1.2s !important;
-}
-#home .category-section .category-grid > button.category:nth-child(3n) {
-  animation-delay: -0.8s !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  #home .category-section .category-grid > button.category {
-    animation: none !important;
-  }
-}
-</style>

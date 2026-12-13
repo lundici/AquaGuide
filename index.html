@@ -837,6 +837,40 @@ html, body { scroll-behavior: auto !important; }
   transform: none !important;
 }
 </style>
+
+<style id="aquaguide-static-organic-shapes">
+/* Formes organiques fixes : aucune animation ni transition sur le site */
+html { scroll-behavior: auto !important; }
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.category, .category:hover, .category.is-opening,
+.category:nth-child(1), .category:nth-child(2),
+.category:nth-child(3), .category:nth-child(4),
+.category:nth-child(5), .category:nth-child(6),
+.category:nth-child(7) {
+  transform: none !important;
+}
+.category:nth-child(1) { border-radius: 39% 61% 53% 47% / 49% 42% 58% 51% !important; }
+.category:nth-child(2) { border-radius: 57% 43% 39% 61% / 43% 56% 44% 57% !important; }
+.category:nth-child(3) { border-radius: 46% 54% 62% 38% / 58% 41% 59% 42% !important; }
+.category:nth-child(4) { border-radius: 62% 38% 48% 52% / 39% 61% 39% 61% !important; }
+.category:nth-child(5) { border-radius: 42% 58% 37% 63% / 60% 44% 56% 40% !important; }
+.category:nth-child(6) { border-radius: 55% 45% 64% 36% / 46% 62% 38% 54% !important; }
+.category:nth-child(7) { border-radius: 37% 63% 55% 45% / 57% 39% 61% 43% !important; }
+.category img, .category:before, .category:after { border-radius: inherit !important; }
+.category:hover img { transform: none !important; }
+.orb.one { border-radius: 39% 61% 53% 47% / 49% 42% 58% 51% !important; }
+.orb.two { border-radius: 57% 43% 39% 61% / 43% 56% 44% 57% !important; }
+.orb.three { border-radius: 46% 54% 62% 38% / 58% 41% 59% 42% !important; }
+.bubble { border-radius: 42% 58% 37% 63% / 60% 44% 56% 40% !important; }
+.logo, .profile-button { border-radius: 38% 62% 54% 46% / 47% 39% 61% 53% !important; }
+.category small { border-radius: 38% 62% 54% 46% / 47% 39% 61% 53% !important; }
+.toast { transition: none !important; }
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -985,7 +1019,7 @@ let pendingFishId=null;
 aquariums.forEach(a=>{if(!Array.isArray(a.inhabitants))a.inhabitants=[]});
 function save(){localStorage.setItem('aquaguide-aquariums',JSON.stringify(aquariums));localStorage.setItem('aquaguide-favorites',JSON.stringify(favorites))}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function navigate(id){$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers AquaGuide.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies()}
+function navigate(id){$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers AquaGuide.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies()}
 function speciesCard(s){const level=s.water==='freshwater'?freshwaterDifficulty[s.id]:null;return '<article class="species"><div class="photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-species-id="'+s.id+'" onerror="resolveFishImage(this)" alt="'+s.name+'" loading="lazy"></div><div class="body"><h3>'+s.name+'</h3><div class="latin">'+s.latin+'</div>'+(level?'<span class="tag difficulty-tag">'+difficultyLabels[level]+'</span>':'')+'<p>'+s.summary+'</p><div class="species-actions"><button data-detail="'+s.id+'">Voir la fiche ↗</button> <button data-fav="'+s.id+'" aria-label="Ajouter aux favoris">'+(favorites.includes(s.id)?'♥':'♡')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Mon aquarium</button>':'')+'</div></div></article>'}
 function renderSpecies(){const q=($('#catalogSearch')?.value||'').toLowerCase(),type=$('#typeFilter')?.value||'all',level=$('#difficultyFilter')?.value||'all';const items=species.filter(s=>(type==='all'||(type==='freshwater'?s.water==='freshwater':type==='marine'?s.water==='marine':s.group===type))&&(type!=='freshwater'||level==='all'||freshwaterDifficulty[s.id]===level)&&(s.name+' '+s.latin).toLowerCase().includes(q));$('#speciesList').innerHTML=items.length?items.map(speciesCard).join(''):'<div class="empty">'+(type==='marine'?'Aucun poisson marin ne correspond à cette recherche.':'Aucune espèce ne correspond à cette recherche.')+'</div>';hydrateFishPhotos($('#speciesList'))}
 function renderFavorites(){const items=species.filter(s=>favorites.includes(s.id));$('#favoriteList').innerHTML=items.length?items.map(speciesCard).join(''):'<div class="empty">Aucun favori pour le moment. Explorez le catalogue et ajoutez les espèces qui vous intéressent.</div>';hydrateFishPhotos($('#favoriteList'))}

@@ -251,27 +251,61 @@ aquariums.forEach(a=>{if(!Array.isArray(a.inhabitants))a.inhabitants=[]});
 function save(){localStorage.setItem('aquaguide-aquariums',JSON.stringify(aquariums));localStorage.setItem('aquaguide-favorites',JSON.stringify(favorites))}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
 function navigate(id){$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers AquaGuide.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies()}
-function speciesCard(s){return '<article class="species"><div class="photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin+' fish')+'" onerror="resolveFishImage(this)" alt="'+s.name+'" loading="lazy"></div><div class="body"><h3>'+s.name+'</h3><div class="latin">'+s.latin+'</div><p>'+s.summary+'</p><div class="species-actions"><button data-detail="'+s.id+'">Voir la fiche ↗</button> <button data-fav="'+s.id+'" aria-label="Ajouter aux favoris">'+(favorites.includes(s.id)?'♥':'♡')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Mon aquarium</button>':'')+'</div></div></article>'}
+function speciesCard(s){return '<article class="species"><div class="photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin)+'|'+encodeURIComponent(s.name)+'|'+encodeURIComponent(s.latin+' fish')+'" onerror="resolveFishImage(this)" alt="'+s.name+'" loading="lazy"></div><div class="body"><h3>'+s.name+'</h3><div class="latin">'+s.latin+'</div><p>'+s.summary+'</p><div class="species-actions"><button data-detail="'+s.id+'">Voir la fiche ↗</button> <button data-fav="'+s.id+'" aria-label="Ajouter aux favoris">'+(favorites.includes(s.id)?'♥':'♡')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Mon aquarium</button>':'')+'</div></div></article>'}
 function renderSpecies(){const q=($('#catalogSearch')?.value||'').toLowerCase(),type=$('#typeFilter')?.value||'all';const items=species.filter(s=>(type==='all'||(type==='freshwater'?s.water==='freshwater':type==='marine'?s.water==='marine':s.group===type))&&(s.name+' '+s.latin).toLowerCase().includes(q));$('#speciesList').innerHTML=items.length?items.map(speciesCard).join(''):'<div class="empty">'+(type==='marine'?'Le catalogue des poissons marins arrive bientôt. Les espèces et leurs paramètres seront ajoutés avec des fiches documentées.':'Aucune espèce ne correspond à cette recherche.')+'</div>';hydrateFishPhotos($('#speciesList'))}
 function renderFavorites(){const items=species.filter(s=>favorites.includes(s.id));$('#favoriteList').innerHTML=items.length?items.map(speciesCard).join(''):'<div class="empty">Aucun favori pour le moment. Explorez le catalogue et ajoutez les espèces qui vous intéressent.</div>';hydrateFishPhotos($('#favoriteList'))}
-function resolveFishImage(img){
- if(!img||img.dataset.resolving==='1'||img.dataset.fallbackTried==='1')return;
- img.dataset.resolving='1';img.dataset.fallbackTried='1';
- const query=decodeURIComponent(img.dataset.commonsQuery||'fish');
- const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+query)+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*';
- fetch(api).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
-  const page=Object.values(data.query?.pages||{})[0],info=page?.imageinfo?.[0];
-  if(!info)return;
-  img.onload=()=>{img.dataset.resolving='0'};
-  img.src=info.thumburl||info.url;
-  const source=img.parentElement?.querySelector('[data-photo-source]');
-  if(source)source.href='https://commons.wikimedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'));
- }).catch(()=>{}).finally(()=>{img.dataset.resolving='0'});
+async function resolveFishImage(img){
+ if(!img||img.dataset.resolving==='1'||img.dataset.fallbackDone==='1')return;
+ img.dataset.resolving='1';
+ const queries=(img.dataset.commonsQuery||'fish').split('|').map(x=>x.trim()).filter(Boolean);
+ const tried=new Set();
+ try{
+  for(const query of queries){
+   if(tried.has(query))continue;tried.add(query);
+   const searchUrl='https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srlimit=8&srsearch='+encodeURIComponent(query)+'&format=json&origin=*';
+   const searchResponse=await fetch(searchUrl);
+   if(!searchResponse.ok)continue;
+   const searchData=await searchResponse.json();
+   const pages=searchData.query?.search||[];
+   for(const result of pages){
+    const infoUrl='https://commons.wikimedia.org/w/api.php?action=query&titles='+encodeURIComponent(result.title)+'&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';
+    const infoResponse=await fetch(infoUrl);
+    if(!infoResponse.ok)continue;
+    const infoData=await infoResponse.json();
+    const page=Object.values(infoData.query?.pages||{})[0];
+    const info=page?.imageinfo?.[0];
+    const candidate=info?.thumburl||info?.url;
+    if(!candidate)continue;
+    const loaded=await new Promise(resolve=>{
+     const probe=new Image();
+     probe.onload=()=>resolve(true);
+     probe.onerror=()=>resolve(false);
+     probe.src=candidate;
+    });
+    if(!loaded)continue;
+    img.src=candidate;
+    img.dataset.fallbackDone='1';
+    img.dataset.resolving='0';
+    img.onerror=null;
+    const source=img.parentElement?.querySelector('[data-photo-source]');
+    if(source)source.href='https://commons.wikimedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'));
+    return;
+   }
+  }
+ }catch(error){
+  /* Une indisponibilité temporaire de Commons ne doit pas casser la fiche. */
+ }finally{
+  img.dataset.resolving='0';
+ }
 }
 function hydrateFishPhotos(root){
  if(!root)return;
  root.querySelectorAll('img[data-commons-query]').forEach(img=>{
-  if(!img.getAttribute('src'))resolveFishImage(img);
+  if(img.dataset.photoHandler!=='1'){
+   img.dataset.photoHandler='1';
+   img.addEventListener('error',()=>resolveFishImage(img));
+  }
+  if(!img.complete||img.naturalWidth===0)resolveFishImage(img);
  });
 }
 function showDetail(id){
@@ -279,7 +313,7 @@ const s=species.find(x=>x.id===id);if(!s)return;
 if(s.complete===false){$('#detailContent').innerHTML='<div class="detail-panel"><div class="eyebrow">Fiche à compléter</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p>'+s.summary+'</p><div class="species-actions"><button data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Ajouter à mon aquarium</button>':'')+'</div><p class="notice">Informations en attente de vérification.</p></div>';navigate('detail');return;}
 const display=fishDisplayData[s.id]||{morphs:[],colors:[]};
 const morphs=s.varieties&&s.varieties.length?s.varieties:display.morphs.map(name=>({name,type:'Variation de sélection',desc:'Variété signalée dans certaines lignées d’aquarium. Les caractéristiques peuvent varier selon les éleveurs.',photoLink:'https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(s.name+' '+name),photoCredit:'Galerie de recherche Wikimedia Commons — vérifier la photo et sa licence avant réutilisation.'}));
-const morphHtml='<section class="fish-section fish-accordion"><details class="fish-accordion-panel"><summary><span><span class="eyebrow">Variations</span><strong>Morphologie</strong><small>Formes, motifs et variétés connues</small></span><b class="accordion-chevron">⌄</b></summary><div class="accordion-content">'+(morphs.length?'<div class="morph-gallery">'+morphs.map(v=>'<article class="morph-card"><img '+(v.photo?'src="'+v.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin+' '+v.name+' fish')+'" onerror="resolveFishImage(this)" alt="'+v.name+' — '+s.name+'" loading="lazy"><div class="morph-card-copy"><strong>'+v.name+'</strong><span class="tag">'+(v.type||'Morphologie')+'</span><p>'+v.desc+'</p>'+(v.photoLink?'<a href="'+v.photoLink+'" target="_blank" rel="noopener">'+(v.photo?'Source et licence photo ↗':'Voir les photos de cette variété ↗')+'</a>':'')+(v.photoCredit?'<small class="morph-credit">'+v.photoCredit+'</small>':'')+'</div></article>').join('')+'</div>':'<div class="fish-empty">Aucune morphologie d’élevage standardisée n’est renseignée pour cette espèce. Les variations naturelles peuvent dépendre de l’âge, du sexe et de la population.</div><a class="map-link" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(s.latin+' fish')+'" target="_blank" rel="noopener">Explorer les photos de référence ↗</a>')+'</div></details></section>';
+const morphHtml='<section class="fish-section fish-accordion"><details class="fish-accordion-panel"><summary><span><span class="eyebrow">Variations</span><strong>Morphologie</strong><small>Formes, motifs et variétés connues</small></span><b class="accordion-chevron">⌄</b></summary><div class="accordion-content">'+(morphs.length?'<div class="morph-gallery">'+morphs.map(v=>'<article class="morph-card"><img '+(v.photo?'src="'+v.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin+' '+v.name)+'|'+encodeURIComponent(s.name+' '+v.name)+'|'+encodeURIComponent(s.latin)+'" onerror="resolveFishImage(this)" alt="'+v.name+' — '+s.name+'" loading="lazy"><div class="morph-card-copy"><strong>'+v.name+'</strong><span class="tag">'+(v.type||'Morphologie')+'</span><p>'+v.desc+'</p>'+(v.photoLink?'<a href="'+v.photoLink+'" target="_blank" rel="noopener">'+(v.photo?'Source et licence photo ↗':'Voir les photos de cette variété ↗')+'</a>':'')+(v.photoCredit?'<small class="morph-credit">'+v.photoCredit+'</small>':'')+'</div></article>').join('')+'</div>':'<div class="fish-empty">Aucune morphologie d’élevage standardisée n’est renseignée pour cette espèce. Les variations naturelles peuvent dépendre de l’âge, du sexe et de la population.</div><a class="map-link" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(s.latin+' fish')+'" target="_blank" rel="noopener">Explorer les photos de référence ↗</a>')+'</div></details></section>';
 const colors=s.colors&&s.colors.length?s.colors:display.colors;
 const colorsHtml='<section class="fish-section fish-accordion"><details class="fish-accordion-panel"><summary><span><span class="eyebrow">Palette</span><strong>Couleurs</strong><small>Teintes observées ou rencontrées en élevage</small></span><b class="accordion-chevron">⌄</b></summary><div class="accordion-content">'+(colors.length?'<div class="fish-colors">'+colors.map(c=>'<span class="color-chip"><i class="color-bubble" style="--swatch:'+(c.hex||c[1])+'"></i>'+(c.name||c[0])+'</span>').join('')+'</div><p class="palette-note">Palette indicative, non exhaustive : elle illustre des teintes possibles et ne garantit pas la couleur d’un individu. Certaines teintes peuvent être issues de sélections d’élevage.</p>':'<div class="fish-empty">La palette de cette espèce reste à documenter.</div>')+'</div></details></section>';
 const stats=[['Température',s.temperature],['pH',s.ph],['GH',s.gh],['KH',s.kh],['Volume conseillé',s.volume],['Taille adulte',s.size],['Espérance de vie',s.lifespan],['Difficulté',s.difficulty]];
@@ -289,7 +323,7 @@ const content=blocks.map(x=>'<article class="care-card"><h3>'+x[0]+'</h3><p>'+x[
 const sourceHtml=s.sources.map(x=>'<li><a href="'+x.url+'" target="_blank" rel="noopener">'+x.label+' ↗</a></li>').join('');
 const mapQuery=encodeURIComponent(s.origin||s.latin);
 const mapHtml='<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Dans la nature</div><h2>Habitat naturel</h2><p>'+s.origin+'</p></div><div class="habitat-map"><iframe title="Carte de recherche de l’habitat naturel de '+s.name+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+mapQuery+'&output=embed"></iframe></div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query='+mapQuery+'" target="_blank" rel="noopener">Explorer la zone sur la carte ↗</a><p class="map-note">La carte localise la région indiquée dans la fiche ; elle ne représente pas encore une carte scientifique précise de répartition.</p></section>';
-$('#detailContent').innerHTML='<div class="fish-profile-hero"><div class="fish-bubble-photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin+' fish')+'" onerror="resolveFishImage(this)" alt="'+s.name+'"></div><div class="fish-profile-title"><div class="eyebrow">'+s.group+'</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p class="muted">'+s.summary+'</p><button class="primary" data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Ajouter à mon aquarium</button>':'')+'<p class="photo-credit">Photo : <a href="'+s.photoLink+'" target="_blank" rel="noopener">'+s.photoCredit+'</a></p></div></div>'+morphHtml+colorsHtml+'<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Bien-être</div><h2>Tout ce dont il a besoin</h2><p>Paramètres et repères de maintenance.</p></div><div class="stats-grid">'+statHtml+'</div><p class="notice">Valeurs indicatives : les besoins peuvent varier selon la souche, l’origine des poissons et les conditions d’élevage. La stabilité de l’eau et l’absence d’ammoniaque et de nitrites sont essentielles.</p><div class="care-grid">'+content+'</div></section>'+mapHtml+'<section class="detail-panel"><h2>Sources et références</h2><ul class="source-list">'+sourceHtml+'</ul></section>';
+$('#detailContent').innerHTML='<div class="fish-profile-hero"><div class="fish-bubble-photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin)+'|'+encodeURIComponent(s.name)+'|'+encodeURIComponent(s.latin+' fish')+'" onerror="resolveFishImage(this)" alt="'+s.name+'"></div><div class="fish-profile-title"><div class="eyebrow">'+s.group+'</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p class="muted">'+s.summary+'</p><button class="primary" data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Ajouter à mon aquarium</button>':'')+'<p class="photo-credit">Photo : <a href="'+s.photoLink+'" target="_blank" rel="noopener">'+s.photoCredit+'</a></p></div></div>'+morphHtml+colorsHtml+'<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Bien-être</div><h2>Tout ce dont il a besoin</h2><p>Paramètres et repères de maintenance.</p></div><div class="stats-grid">'+statHtml+'</div><p class="notice">Valeurs indicatives : les besoins peuvent varier selon la souche, l’origine des poissons et les conditions d’élevage. La stabilité de l’eau et l’absence d’ammoniaque et de nitrites sont essentielles.</p><div class="care-grid">'+content+'</div></section>'+mapHtml+'<section class="detail-panel"><h2>Sources et références</h2><ul class="source-list">'+sourceHtml+'</ul></section>';
 hydrateFishPhotos($('#detailContent'));navigate('detail')
 }
 function renderAquariums(){const root=$('#aquariumList');root.innerHTML=aquariums.length?aquariums.map((a,i)=>{const residents=(a.inhabitants||[]).map(item=>{const fish=species.find(s=>s.id===item.speciesId);return fish?'<li>'+escapeHtml(fish.name)+(item.count>1?' × '+item.count:'')+'</li>':''}).join('');return '<article class="aqua-card"><div class="tank">🫧</div><h3>'+escapeHtml(a.name)+'</h3><span class="tag">'+escapeHtml(a.type)+'</span><p class="muted">'+(a.volume?escapeHtml(a.volume)+' L · ':'')+escapeHtml(a.dimensions||'Dimensions non renseignées')+'</p>'+(a.notes?'<p>'+escapeHtml(a.notes)+'</p>':'')+'<div class="aqua-inhabitants"><strong>Poissons enregistrés</strong>'+(residents?'<ul>'+residents+'</ul>':'<p class="muted">Aucun poisson ajouté pour le moment.</p>')+'</div><button class="secondary" data-delete-aqua="'+i+'">Supprimer</button></article>'}).join(''):'<div class="empty">Votre espace est encore vide.<br>Ajoutez votre premier aquarium pour commencer votre carnet.</div>'}

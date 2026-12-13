@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - '.github/workflows/deploy-pages.yml'
+    paths:
+      - 'index.html'
   workflow_dispatch:
 
 permissions:
@@ -27,8 +30,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      # A fresh push creates a new run with exactly one Pages artifact.
-      # Avoid retrying only this job after an artifact has already been uploaded.
+      # Publish only the site's entry point; docs and repository metadata are not website content.
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

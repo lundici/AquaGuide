@@ -124,10 +124,6 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
 .category[data-category="Poissons d’eau douce"]{border-color:#9df4e6}
 .category[data-category="Poissons d’eau de mer"]{border-color:#9cecff;box-shadow:inset 0 0 30px #d6ffff55,0 12px 35px #00101d99,0 0 27px #44bfe877}
 </style>
-
-<style>/* Masquer les petits libellés sur le bord des bulles */.category small{display:none!important}</style>
-
-
 <style>
 /* Bulles : déformation organique, avec des rythmes légèrement décalés. */
 .category{
@@ -823,27 +819,8 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
 }
 
 </style>
-
-<style id="aquaguide-disable-all-motion">
-/* Désactive les animations, transitions et défilements animés sur tout le site. */
-html, body { scroll-behavior: auto !important; }
-*, *::before, *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
-}
-.is-opening, .is-opening * {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
-}
-</style>
-
 <style id="aquaguide-static-organic-shapes">
-/* Formes organiques fixes — aucune animation, transition ou déplacement */
-html{scroll-behavior:auto!important}
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-*:hover,*:focus,*:active,.is-opening,.is-opening *{transform:none!important;animation:none!important;transition:none!important}
+/* Silhouettes organiques fixes ; les animations et interactions restent actives. */
 .category,.category:nth-child(n),.category:hover,.category.is-opening{transform:none!important;clip-path:none!important}
 .category:nth-child(1){border-radius:39% 61% 53% 47% / 49% 42% 58% 51%}
 .category:nth-child(2){border-radius:57% 43% 39% 61% / 43% 56% 44% 57%}

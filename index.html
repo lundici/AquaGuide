@@ -487,3 +487,77 @@ renderSpecies();renderAquariums();
 .species .photo img{width:100%;height:100%;object-fit:cover;display:block}
 @media(prefers-reduced-motion:reduce){.fish-bubble-photo{animation:none}.fish-bubble-photo img{transition:none}}
 </style>
+
+
+<style>
+/* Cartes de difficulté : libellés compacts, lisibles et entièrement contenus dans les bulles. */
+.freshwater-level-grid .difficulty-category{
+  position:relative;
+  min-height:clamp(150px,38vw,180px);
+  height:auto;
+  padding:0;
+  overflow:hidden;
+  animation:aquaBubbleFloat 8.5s ease-in-out infinite,
+            aquaBubbleContour 12s ease-in-out infinite,
+            aquaBubbleGlow 5.5s ease-in-out infinite;
+  will-change:translate,border-radius,box-shadow;
+}
+.freshwater-level-grid .difficulty-category:nth-child(2){animation-delay:-1.6s,-3s,-1.2s}
+.freshwater-level-grid .difficulty-category:nth-child(3){animation-delay:-3.2s,-5s,-2.4s}
+.freshwater-level-grid .difficulty-category:nth-child(4){animation-delay:-4.8s,-7s,-3.6s}
+.freshwater-level-grid .difficulty-category .cat-icon{
+  position:absolute;
+  top:19px;
+  left:0;
+  right:0;
+  bottom:auto;
+  display:block;
+  width:100%;
+  text-align:center;
+  font-size:1.8rem;
+  line-height:1.2;
+}
+.freshwater-level-grid .difficulty-category strong{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:39px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:2.2em;
+  text-align:center;
+  font-size:clamp(.84rem,3.7vw,1rem);
+  line-height:1.12;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.freshwater-level-grid .difficulty-category small{
+  position:absolute;
+  left:8px;
+  right:8px;
+  bottom:15px;
+  display:block!important;
+  width:auto;
+  height:auto;
+  padding:0;
+  background:none;
+  text-align:center;
+  font-size:.76rem;
+  line-height:1.1;
+  color:#d5faff;
+}
+@keyframes aquaBubbleGlow{
+  0%,100%{box-shadow:inset 0 0 25px #d6ffff35,0 10px 28px #00101d99,0 0 18px #42d8d744}
+  50%{box-shadow:inset 0 0 34px #d6ffff62,0 13px 32px #00101dcc,0 0 29px #42d8d788}
+}
+@media(max-width:390px){
+  .freshwater-level-grid .difficulty-category{min-height:148px}
+  .freshwater-level-grid .difficulty-category .cat-icon{top:15px;font-size:1.6rem}
+  .freshwater-level-grid .difficulty-category strong{left:9px;right:9px;bottom:36px;font-size:.82rem}
+  .freshwater-level-grid .difficulty-category small{bottom:13px;font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .freshwater-level-grid .difficulty-category{animation:none;will-change:auto}
+}
+</style>

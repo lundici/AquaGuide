@@ -748,6 +748,79 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
 @media (prefers-reduced-motion: reduce) {
   #home .category-section .category-grid > button.category { animation: none !important; }
 }
+
+/* Sept silhouettes organiques distinctes : on retire le masque circulaire uniforme. */
+#home .category-section .category-grid > button.category {
+  clip-path: none !important;
+  border-radius: 62% 38% 55% 45% / 45% 58% 42% 55% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobOne 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category img {
+  clip-path: none !important;
+  border-radius: inherit !important;
+}
+#home .category-section .category-grid > button.category:before,
+#home .category-section .category-grid > button.category:after {
+  border-radius: inherit !important;
+}
+#home .category-section .category-grid > button.category:nth-child(2) {
+  border-radius: 43% 57% 39% 61% / 57% 42% 58% 43% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobTwo 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category:nth-child(3) {
+  border-radius: 55% 45% 63% 37% / 39% 57% 43% 61% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobThree 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category:nth-child(4) {
+  border-radius: 38% 62% 48% 52% / 48% 39% 61% 52% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobFour 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category:nth-child(5) {
+  border-radius: 59% 41% 44% 56% / 62% 46% 54% 38% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobFive 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category:nth-child(6) {
+  border-radius: 46% 54% 62% 38% / 41% 63% 37% 59% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobSix 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category:nth-child(7) {
+  border-radius: 64% 36% 51% 49% / 52% 38% 62% 48% !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite, aquaBlobSeven 3.5s ease-in-out infinite !important;
+}
+@keyframes aquaBlobOne {
+  0%,100% { border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%; }
+  50% { border-radius: 48% 52% 42% 58% / 57% 43% 57% 43%; }
+}
+@keyframes aquaBlobTwo {
+  0%,100% { border-radius: 43% 57% 39% 61% / 57% 42% 58% 43%; }
+  50% { border-radius: 58% 42% 61% 39% / 42% 59% 41% 58%; }
+}
+@keyframes aquaBlobThree {
+  0%,100% { border-radius: 55% 45% 63% 37% / 39% 57% 43% 61%; }
+  50% { border-radius: 39% 61% 47% 53% / 59% 41% 59% 41%; }
+}
+@keyframes aquaBlobFour {
+  0%,100% { border-radius: 38% 62% 48% 52% / 48% 39% 61% 52%; }
+  50% { border-radius: 57% 43% 60% 40% / 39% 61% 39% 61%; }
+}
+@keyframes aquaBlobFive {
+  0%,100% { border-radius: 59% 41% 44% 56% / 62% 46% 54% 38%; }
+  50% { border-radius: 44% 56% 59% 41% / 43% 57% 43% 57%; }
+}
+@keyframes aquaBlobSix {
+  0%,100% { border-radius: 46% 54% 62% 38% / 41% 63% 37% 59%; }
+  50% { border-radius: 62% 38% 43% 57% / 58% 42% 58% 42%; }
+}
+@keyframes aquaBlobSeven {
+  0%,100% { border-radius: 64% 36% 51% 49% / 52% 38% 62% 48%; }
+  50% { border-radius: 42% 58% 61% 39% / 43% 61% 39% 57%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .category-section .category-grid > button.category {
+    animation: none !important;
+  }
+}
+
 </style>
 
 </head>

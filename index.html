@@ -1672,3 +1672,59 @@ footer strong, footer span { overflow-wrap: anywhere; }
   #aquaguide-bubble-text-fit * { scroll-behavior: auto; }
 }
 </style>
+
+
+<style id="aquaguide-bubble-contour-motion">
+/* Animation douce des contours : la taille des bulles et leur espacement ne changent pas.
+   Les fiches descriptives des poissons (.species) restent volontairement exclues. */
+@keyframes aquaBubbleContour {
+  0%, 100% { border-radius: 28px 34px 30px 26px / 30px 27px 35px 31px; }
+  25%      { border-radius: 34px 27px 32px 30px / 26px 34px 29px 35px; }
+  50%      { border-radius: 30px 32px 26px 36px / 35px 29px 32px 26px; }
+  75%      { border-radius: 26px 36px 34px 28px / 31px 35px 26px 33px; }
+}
+.category-grid > .category,
+.freshwater-level-grid .difficulty-category,
+.feature,
+.aqua-card,
+.morph-card,
+.color-chip,
+.stat,
+.care-card {
+  animation: aquaBubbleContour 11s ease-in-out infinite;
+  will-change: border-radius;
+}
+.category-grid > .category:nth-child(3n),
+.freshwater-level-grid .difficulty-category:nth-child(3n),
+.feature:nth-child(3n),
+.aqua-card:nth-child(3n),
+.morph-card:nth-child(3n),
+.color-chip:nth-child(3n),
+.stat:nth-child(3n),
+.care-card:nth-child(3n) {
+  animation-delay: -3.7s;
+}
+.category-grid > .category:nth-child(3n + 1),
+.freshwater-level-grid .difficulty-category:nth-child(3n + 1),
+.feature:nth-child(3n + 1),
+.aqua-card:nth-child(3n + 1),
+.morph-card:nth-child(3n + 1),
+.color-chip:nth-child(3n + 1),
+.stat:nth-child(3n + 1),
+.care-card:nth-child(3n + 1) {
+  animation-delay: -7.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-grid > .category,
+  .freshwater-level-grid .difficulty-category,
+  .feature,
+  .aqua-card,
+  .morph-card,
+  .color-chip,
+  .stat,
+  .care-card {
+    animation: none;
+    will-change: auto;
+  }
+}
+</style>

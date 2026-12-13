@@ -6,8 +6,6 @@ on:
     paths:
       - 'index.html'
       - '.github/workflows/deploy-pages.yml'
-    paths:
-      - 'index.html'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +32,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: index.html
+          path: .
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

@@ -823,6 +823,20 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
 
 </style>
 
+<style id="aquaguide-disable-all-motion">
+/* Désactive les animations, transitions et défilements animés sur tout le site. */
+html, body { scroll-behavior: auto !important; }
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.is-opening, .is-opening * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

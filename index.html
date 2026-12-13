@@ -839,36 +839,31 @@ html, body { scroll-behavior: auto !important; }
 </style>
 
 <style id="aquaguide-static-organic-shapes">
-/* Formes organiques fixes : aucune animation ni transition sur le site */
-html { scroll-behavior: auto !important; }
-*, *::before, *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
+/* Formes organiques fixes — aucune animation, transition ou déplacement */
+html{scroll-behavior:auto!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+*:hover,*:focus,*:active,.is-opening,.is-opening *{transform:none!important;animation:none!important;transition:none!important}
+.category,.category:nth-child(n),.category:hover,.category.is-opening{transform:none!important;clip-path:none!important}
+.category:nth-child(1){border-radius:39% 61% 53% 47% / 49% 42% 58% 51%!important}
+.category:nth-child(2){border-radius:57% 43% 39% 61% / 43% 56% 44% 57%!important}
+.category:nth-child(3){border-radius:46% 54% 62% 38% / 58% 41% 59% 42%!important}
+.category:nth-child(4){border-radius:62% 38% 48% 52% / 39% 61% 39% 61%!important}
+.category:nth-child(5){border-radius:42% 58% 37% 63% / 60% 44% 56% 40%!important}
+.category:nth-child(6){border-radius:55% 45% 64% 36% / 46% 62% 38% 54%!important}
+.category:nth-child(7){border-radius:37% 63% 55% 45% / 57% 39% 61% 43%!important}
+.category img,.category:before,.category:after{border-radius:inherit!important}
+.orb.one{border-radius:39% 61% 53% 47% / 49% 42% 58% 51%!important}
+.orb.two{border-radius:57% 43% 39% 61% / 43% 56% 44% 57%!important}
+.orb.three{border-radius:46% 54% 62% 38% / 58% 41% 59% 42%!important}
+.bubble{border-radius:42% 58% 37% 63% / 60% 44% 56% 40%!important}
+.logo,.profile-button,.fish-bubble-photo,.color-bubble{border-radius:38% 62% 54% 46% / 47% 39% 61% 53%!important}
+.category small,.toast,.tag,.pillbtn,.primary,.ghost,.navlinks button,.bottomnav,.bottomnav button,
+.searchbox,.feature,.species,.aqua-card,.detail-panel,.dialog,.variety,.empty,.detail-photo,
+.variety .sample,.back,.secondary,.species button,.toolbar input,.toolbar select,.field input,.field select{
+ border-radius:38% 31% 42% 34% / 32% 41% 30% 43%!important
 }
-.category, .category:hover, .category.is-opening,
-.category:nth-child(1), .category:nth-child(2),
-.category:nth-child(3), .category:nth-child(4),
-.category:nth-child(5), .category:nth-child(6),
-.category:nth-child(7) {
-  transform: none !important;
-}
-.category:nth-child(1) { border-radius: 39% 61% 53% 47% / 49% 42% 58% 51% !important; }
-.category:nth-child(2) { border-radius: 57% 43% 39% 61% / 43% 56% 44% 57% !important; }
-.category:nth-child(3) { border-radius: 46% 54% 62% 38% / 58% 41% 59% 42% !important; }
-.category:nth-child(4) { border-radius: 62% 38% 48% 52% / 39% 61% 39% 61% !important; }
-.category:nth-child(5) { border-radius: 42% 58% 37% 63% / 60% 44% 56% 40% !important; }
-.category:nth-child(6) { border-radius: 55% 45% 64% 36% / 46% 62% 38% 54% !important; }
-.category:nth-child(7) { border-radius: 37% 63% 55% 45% / 57% 39% 61% 43% !important; }
-.category img, .category:before, .category:after { border-radius: inherit !important; }
-.category:hover img { transform: none !important; }
-.orb.one { border-radius: 39% 61% 53% 47% / 49% 42% 58% 51% !important; }
-.orb.two { border-radius: 57% 43% 39% 61% / 43% 56% 44% 57% !important; }
-.orb.three { border-radius: 46% 54% 62% 38% / 58% 41% 59% 42% !important; }
-.bubble { border-radius: 42% 58% 37% 63% / 60% 44% 56% 40% !important; }
-.logo, .profile-button { border-radius: 38% 62% 54% 46% / 47% 39% 61% 53% !important; }
-.category small { border-radius: 38% 62% 54% 46% / 47% 39% 61% 53% !important; }
-.toast { transition: none !important; }
+.category:before{border-radius:inherit!important}
+.category:after{border-radius:47% 36% 42% 31% / 34% 45% 32% 43%!important}
 </style>
 
 </head>

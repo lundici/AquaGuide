@@ -712,3 +712,64 @@ renderSpecies();renderAquariums();
   }
 }
 </style>
+
+
+<style>
+/* Toutes les anciennes cartes rectangulaires deviennent des bulles organiques.
+   Chaque bulle a sa propre silhouette et son contour respire en 3,5 secondes. */
+:root{--organic-edge:#c9fff5c9}
+.feature,.species,.aqua-card,.dialog,.detail-panel,.variety,
+.morph-card,.color-chip,.fish-accordion-panel,.empty,.notice,
+.fish-empty,.aqua-inhabitants,.morph-placeholder,.habitat-map{
+  position:relative;
+  border:1.5px solid var(--organic-edge);
+  border-radius:var(--organic-shape, 38% 27% 35% 29% / 29% 37% 27% 36%);
+  background-image:
+    radial-gradient(ellipse at 24% 12%,#eaffff1c,transparent 38%),
+    linear-gradient(145deg,#10445bdc,#06243bea);
+  box-shadow:inset 2px 3px 14px #d8ffff20,
+    inset -8px -10px 24px #00182d55,
+    0 12px 30px #00101d77,0 0 16px #54e6e42b;
+  animation:aquaOrganicContour 3.5s ease-in-out infinite;
+  transition:box-shadow .35s ease,filter .35s ease;
+}
+.feature:nth-child(2n),.species:nth-child(2n),.aqua-card:nth-child(2n),
+.variety:nth-child(2n),.morph-card:nth-child(2n),.color-chip:nth-child(2n){
+  --organic-shape:29% 39% 27% 36% / 38% 27% 36% 29%;
+  animation-delay:-1.1s;
+}
+.feature:nth-child(3n),.species:nth-child(3n),.aqua-card:nth-child(3n),
+.variety:nth-child(3n),.morph-card:nth-child(3n),.color-chip:nth-child(3n){
+  --organic-shape:42% 25% 38% 31% / 26% 41% 29% 37%;
+  animation-delay:-2.2s;
+}
+.feature:hover,.species:hover,.aqua-card:hover,.variety:hover,.morph-card:hover{
+  filter:brightness(1.08);
+  box-shadow:inset 2px 3px 16px #d8ffff35,
+    inset -8px -10px 24px #00182d55,
+    0 16px 34px #00101d99,0 0 24px #54e6e466;
+}
+.species,.morph-card{overflow:hidden}
+.species .photo,.detail-photo,.variety .sample,.morph-card>img,.morph-placeholder{
+  border-radius:42% 30% 39% 28% / 30% 40% 29% 38%;
+  animation:aquaOrganicContour 3.5s ease-in-out infinite;
+}
+.dialog{--organic-shape:30px 42px 34px 46px / 42px 32px 44px 36px}
+.fish-accordion-panel{--organic-shape:32px 42px 35px 39px / 39px 34px 43px 31px}
+.empty,.notice,.fish-empty{--organic-shape:28px 36px 30px 40px / 35px 29px 39px 31px}
+.habitat-map{--organic-shape:34px 44px 32px 40px / 40px 30px 42px 34px}
+@keyframes aquaOrganicContour{
+  0%,100%{border-radius:var(--organic-shape,38% 27% 35% 29% / 29% 37% 27% 36%)}
+  25%{border-radius:31% 39% 28% 42% / 39% 29% 41% 30%}
+  50%{border-radius:43% 28% 40% 30% / 27% 42% 30% 39%}
+  75%{border-radius:29% 42% 31% 38% / 41% 30% 38% 28%}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature,.species,.aqua-card,.dialog,.detail-panel,.variety,.morph-card,
+  .color-chip,.fish-accordion-panel,.empty,.notice,.fish-empty,
+  .aqua-inhabitants,.morph-placeholder,.habitat-map,
+  .species .photo,.detail-photo,.variety .sample,.morph-card>img{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>

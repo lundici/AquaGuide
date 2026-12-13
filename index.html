@@ -1788,3 +1788,81 @@ footer strong, footer span { overflow-wrap: anywhere; }
 .color-chip:nth-child(3n) .color-bubble{border-radius:55% 45% 63% 37% / 39% 57% 43% 61%!important}
 @media(prefers-reduced-motion:reduce){.category-grid > .category,.freshwater-level-grid .difficulty-category{animation:none!important}}
 </style>
+
+
+<style id="aquaguide-real-organic-silhouettes">
+/* Silhouettes réellement organiques : on retire les masques circulaires qui forçaient les bulles à rester rondes. */
+#home .category-section .category-grid > button.category,
+#home .category-section .category-grid > button.category img {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
+#home .category-section .category-grid > button.category {
+  border-radius: 62% 38% 55% 45% / 45% 58% 42% 55% !important;
+  animation: aquaOrganicOne 8s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category img {
+  border-radius: inherit !important;
+}
+#home .category-section .category-grid > button.category:nth-child(2) {
+  border-radius: 43% 57% 39% 61% / 57% 42% 58% 43% !important;
+  animation-name: aquaOrganicTwo !important;
+}
+#home .category-section .category-grid > button.category:nth-child(3) {
+  border-radius: 55% 45% 63% 37% / 39% 57% 43% 61% !important;
+  animation-name: aquaOrganicThree !important;
+}
+#home .category-section .category-grid > button.category:nth-child(4) {
+  border-radius: 38% 62% 48% 52% / 48% 39% 61% 52% !important;
+  animation-name: aquaOrganicFour !important;
+}
+#home .category-section .category-grid > button.category:nth-child(5) {
+  border-radius: 59% 41% 44% 56% / 62% 46% 54% 38% !important;
+  animation-name: aquaOrganicFive !important;
+}
+#home .category-section .category-grid > button.category:nth-child(6) {
+  border-radius: 46% 54% 62% 38% / 41% 63% 37% 59% !important;
+  animation-name: aquaOrganicSix !important;
+}
+#home .category-section .category-grid > button.category:nth-child(7) {
+  border-radius: 64% 36% 51% 49% / 52% 38% 62% 48% !important;
+  animation-name: aquaOrganicSeven !important;
+}
+@keyframes aquaOrganicOne {
+  0%,100%{border-radius:62% 38% 55% 45% / 45% 58% 42% 55%}
+  50%{border-radius:47% 53% 39% 61% / 58% 42% 58% 42%}
+}
+@keyframes aquaOrganicTwo {
+  0%,100%{border-radius:43% 57% 39% 61% / 57% 42% 58% 43%}
+  50%{border-radius:60% 40% 55% 45% / 39% 61% 39% 61%}
+}
+@keyframes aquaOrganicThree {
+  0%,100%{border-radius:55% 45% 63% 37% / 39% 57% 43% 61%}
+  50%{border-radius:38% 62% 46% 54% / 61% 42% 58% 39%}
+}
+@keyframes aquaOrganicFour {
+  0%,100%{border-radius:38% 62% 48% 52% / 48% 39% 61% 52%}
+  50%{border-radius:56% 44% 36% 64% / 42% 59% 41% 58%}
+}
+@keyframes aquaOrganicFive {
+  0%,100%{border-radius:59% 41% 44% 56% / 62% 46% 54% 38%}
+  50%{border-radius:41% 59% 58% 42% / 45% 62% 38% 55%}
+}
+@keyframes aquaOrganicSix {
+  0%,100%{border-radius:46% 54% 62% 38% / 41% 63% 37% 59%}
+  50%{border-radius:63% 37% 43% 57% / 55% 40% 60% 45%}
+}
+@keyframes aquaOrganicSeven {
+  0%,100%{border-radius:64% 36% 51% 49% / 52% 38% 62% 48%}
+  50%{border-radius:44% 56% 61% 39% / 38% 59% 41% 62%}
+}
+#home .category-section .category-grid > button.category:before,
+#home .category-section .category-grid > button.category:after {
+  border-radius: inherit !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .category-section .category-grid > button.category {
+    animation: none !important;
+  }
+}
+</style>

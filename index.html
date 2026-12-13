@@ -1731,13 +1731,21 @@ footer strong, footer span { overflow-wrap: anywhere; }
 
 
 <style id="aquaguide-home-explore-label-position">
-/* Les libellés Explorer sont centrés dans chacune des sept bulles de l'accueil. */
+/* Centrage fiable des libellés dans les sept bulles principales de l'accueil. */
 #home .category-section .category-grid > .category small {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
   top: 68% !important;
   bottom: auto !important;
-  left: 50% !important;
-  right: auto !important;
-  transform: translateX(-50%);
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  transform: none !important;
   text-align: center !important;
 }
 </style>

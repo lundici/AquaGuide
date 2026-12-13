@@ -932,6 +932,79 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 })();
 </script>
 
+
+<style id="aquaguide-category-label-layout">
+/* Placement des contenus dans les 7 bulles d'accueil.
+   Les dimensions, contours et border-radius des bulles restent strictement inchangés. */
+#home .category-section .category-grid > .category {
+  text-align:center;
+}
+#home .category-section .category-grid > .category .cat-icon {
+  top:19%!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  font-size:clamp(1.45rem,3.2vw,2.15rem)!important;
+  line-height:1!important;
+  z-index:4;
+}
+#home .category-section .category-grid > .category strong {
+  top:52%!important;
+  bottom:auto!important;
+  left:13%!important;
+  right:13%!important;
+  width:74%;
+  display:block;
+  text-align:center!important;
+  white-space:normal;
+  overflow-wrap:break-word!important;
+  font-size:clamp(12px,1.35vw,17px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.02em;
+  text-shadow:0 2px 8px #00101d,0 1px 3px #00101d!important;
+  z-index:4;
+}
+#home .category-section .category-grid > .category small {
+  left:50%!important;
+  right:auto!important;
+  bottom:9%!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:5px 11px!important;
+  display:inline-block!important;
+  transform:translateX(-50%);
+  text-align:center!important;
+  white-space:nowrap;
+  font-size:clamp(9px,.9vw,11px)!important;
+  line-height:1.1!important;
+  z-index:4;
+  background:#06334bdc!important;
+  border:1px solid #d5ffff70;
+  box-shadow:0 2px 8px #00101d88;
+}
+@media(max-width:480px){
+  #home .category-section .category-grid > .category .cat-icon {
+    top:18%!important;
+    font-size:1.5rem!important;
+  }
+  #home .category-section .category-grid > .category strong {
+    top:51%!important;
+    left:10%!important;
+    right:10%!important;
+    width:80%;
+    font-size:clamp(11px,3.15vw,14px)!important;
+    line-height:1.08!important;
+  }
+  #home .category-section .category-grid > .category small {
+    bottom:8%!important;
+    padding:4px 9px!important;
+    font-size:9px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

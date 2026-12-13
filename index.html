@@ -230,7 +230,7 @@ function renderAquariums(){const root=$('#aquariumList');root.innerHTML=aquarium
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function openModal(){$('#aquariumModal').classList.add('open');$('#aName').focus()}
 function closeModal(){$('#aquariumModal').classList.remove('open')}
-document.addEventListener('click',e=>{const p=e.target.closest('[data-page]');if(p){e.preventDefault();navigate(p.dataset.page);return}const c=e.target.closest('[data-category]');if(c){if(c.dataset.category==='Poissons'){navigate('fish-categories')}else if(c.dataset.category==='Poissons d’eau douce'||c.dataset.category==='Poissons d’eau de mer'){navigate('catalogue');$('#typeFilter').value=c.dataset.category==='Poissons d’eau douce'?'freshwater':'marine';renderSpecies()}else{$('#otherTitle').textContent=c.dataset.category;$('#otherText').textContent='Cette rubrique sera complétée avec des fiches documentées et des sources vérifiables.';navigate('other')}return}const d=e.target.closest('[data-detail]');if(d){showDetail(d.dataset.detail);return}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderSpecies();renderFavorites();if($('#detail').classList.contains('active'))showDetail(id);toast(favorites.includes(id)?'Ajouté aux favoris':'Retiré des favoris');return}const del=e.target.closest('[data-delete-aqua]');if(del){const i=Number(del.dataset.deleteAqua);if(confirm('Supprimer cet aquarium ?')){aquariums.splice(i,1);save();renderAquariums();toast('Aquarium supprimé')}return}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-page]');if(p){e.preventDefault();navigate(p.dataset.page);return}const c=e.target.closest('[data-category]');if(c){c.classList.add('is-opening');const category=c.dataset.category;setTimeout(()=>{if(category==='Poissons'){navigate('fish-categories')}else if(category==='Poissons d’eau douce'||category==='Poissons d’eau de mer'){navigate('catalogue');$('#typeFilter').value=category==='Poissons d’eau douce'?'freshwater':'marine';renderSpecies()}else{$('#otherTitle').textContent=category;$('#otherText').textContent='Cette rubrique sera complétée avec des fiches documentées et des sources vérifiables.';navigate('other')}},280);return}const d=e.target.closest('[data-detail]');if(d){showDetail(d.dataset.detail);return}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderSpecies();renderFavorites();if($('#detail').classList.contains('active'))showDetail(id);toast(favorites.includes(id)?'Ajouté aux favoris':'Retiré des favoris');return}const del=e.target.closest('[data-delete-aqua]');if(del){const i=Number(del.dataset.deleteAqua);if(confirm('Supprimer cet aquarium ?')){aquariums.splice(i,1);save();renderAquariums();toast('Aquarium supprimé')}return}});
 $('#searchBtn').addEventListener('click',()=>{navigate('catalogue');$('#catalogSearch').value=$('#homeSearch').value;renderSpecies()});
 $('#homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});
 $('#catalogSearch').addEventListener('input',renderSpecies);$('#typeFilter').addEventListener('change',renderSpecies);
@@ -244,10 +244,14 @@ renderSpecies();renderAquariums();
 
 
 <style>
+/* Agrandissement bref au toucher avant l'ouverture de la catégorie */
+.category{scale:1;transition:scale .28s cubic-bezier(.2,.8,.2,1)}
+.category.is-opening{scale:1.13;z-index:12}
+@media(prefers-reduced-motion:reduce){.category{transition:none}.category.is-opening{scale:1.04}}
 /* Flottement et contour organique animé des bulles */
 .category{
   translate: 0 0;
-  animation: aquaBubbleFloat 5s ease-in-out infinite, aquaBubbleContour 3.8s ease-in-out infinite;
+  animation: aquaBubbleFloat 5s ease-in-out infinite, aquaBubbleContour 3.4s ease-in-out infinite;
   will-change: translate, border-radius, box-shadow;
 }
 .category:nth-child(2n){animation-delay:-.9s,-1.7s}

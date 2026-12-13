@@ -244,20 +244,20 @@ renderSpecies();renderAquariums();
 
 
 <style>
-/* Animation douce : les bulles flottent légèrement dans l'eau */
+/* Animation un peu plus visible : flottement aquatique des bulles */
 .category{
   translate: 0 0;
-  animation: aquaBubbleFloat 5.2s ease-in-out infinite;
+  animation: aquaBubbleFloat 3.8s ease-in-out infinite;
   will-change: translate;
 }
-.category:nth-child(2n){animation-delay:-1.3s}
-.category:nth-child(3n){animation-delay:-2.6s}
-.category:nth-child(4n){animation-delay:-3.8s}
+.category:nth-child(2n){animation-delay:-.9s}
+.category:nth-child(3n){animation-delay:-1.9s}
+.category:nth-child(4n){animation-delay:-2.8s}
 @keyframes aquaBubbleFloat{
   0%,100%{translate:0 0}
-  50%{translate:0 -7px}
+  50%{translate:0 -12px}
 }
-.category:hover{translate:0 -10px}
+.category:hover{translate:0 -14px}
 @media(prefers-reduced-motion:reduce){
   .category{animation:none;will-change:auto}
 }

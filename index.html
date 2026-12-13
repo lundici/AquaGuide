@@ -649,6 +649,107 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
   .category-section .category-grid > button.category { animation: none !important; }
 }
 </style>
+
+<style id="aquaguide-home-category-bubbles">
+/* Correction ferme : les 7 catégories de l'accueil sont de vraies bulles rondes. */
+#home .category-section .category-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 24px !important;
+}
+#home .category-section .category-grid > button.category {
+  display: block !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: min(100%, 230px) !important;
+  height: clamp(165px, 22vw, 230px) !important;
+  min-height: 0 !important;
+  max-width: 230px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  clip-path: circle(50% at 50% 50%) !important;
+  overflow: hidden !important;
+  transform: none !important;
+  border: 2px solid #bafcff !important;
+  background: radial-gradient(circle at 30% 22%, #d9ffff 0%, #54dce0 13%, #087b9b 52%, #052b4c 100%) !important;
+  box-shadow: inset 0 0 22px #d9ffff88, inset -12px -18px 30px #001c3b99, 0 0 0 5px #6ceef333, 0 12px 32px #00101dcc, 0 0 28px #42d8d766 !important;
+  animation: aquaBubbleFloat 3.5s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category:nth-child(2) { animation-delay: -.5s !important; }
+#home .category-section .category-grid > button.category:nth-child(3) { animation-delay: -1s !important; }
+#home .category-section .category-grid > button.category:nth-child(4) { animation-delay: -1.5s !important; }
+#home .category-section .category-grid > button.category:nth-child(5) { animation-delay: -2s !important; }
+#home .category-section .category-grid > button.category:nth-child(6) { animation-delay: -2.5s !important; }
+#home .category-section .category-grid > button.category:nth-child(7) { animation-delay: -3s !important; }
+#home .category-section .category-grid > button.category img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  clip-path: circle(50% at 50% 50%) !important;
+  object-fit: cover !important;
+  opacity: .78 !important;
+  mask-image: none !important;
+}
+#home .category-section .category-grid > button.category:before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  inset: 4% 8% 52% 9% !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #ffffffa8, #ffffff20 55%, transparent) !important;
+  filter: blur(1px) !important;
+  pointer-events: none !important;
+}
+#home .category-section .category-grid > button.category:after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 5px !important;
+  border: 1px solid #e8ffffa8 !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 0 20px #cfffff55 !important;
+  pointer-events: none !important;
+}
+#home .category-section .category-grid > button.category .cat-icon {
+  z-index: 3 !important;
+  top: 20% !important;
+  left: 18% !important;
+}
+#home .category-section .category-grid > button.category strong {
+  z-index: 3 !important;
+  left: 12% !important;
+  right: 12% !important;
+  bottom: 22% !important;
+  text-align: center !important;
+}
+#home .category-section .category-grid > button.category small {
+  z-index: 3 !important;
+  right: 0 !important;
+  left: 0 !important;
+  bottom: 11% !important;
+  text-align: center !important;
+}
+@keyframes aquaBubbleFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.015); }
+}
+@media (max-width: 480px) {
+  #home .category-section .category-grid { gap: 14px !important; }
+  #home .category-section .category-grid > button.category {
+    width: min(100%, 170px) !important;
+    height: 170px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .category-section .category-grid > button.category { animation: none !important; }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

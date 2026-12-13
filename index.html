@@ -244,26 +244,45 @@ renderSpecies();renderAquariums();
 
 
 <style>
-/* Bulles : flottement lent, discret et interaction tactile nette. */
+/* Bulles : déformation organique, avec des rythmes légèrement décalés. */
 .category{
   scale:1;
   translate:0 0;
-  transition:scale .36s cubic-bezier(.2,.8,.2,1), translate .36s ease;
-  animation:aquaBubbleFloat 11s ease-in-out infinite, aquaBubbleContour 3.5s ease-in-out infinite;
+  transition:scale .48s cubic-bezier(.2,.8,.2,1), translate .48s ease;
+  --bubble-float:12.8s;
+  --bubble-morph:10.6s;
+  animation:aquaBubbleFloat var(--bubble-float) ease-in-out infinite,
+            aquaBubbleContour var(--bubble-morph) cubic-bezier(.45,.05,.55,.95) infinite;
   will-change:translate,border-radius;
 }
-.category:nth-child(2n){animation-delay:-2s,-3s}
-.category:nth-child(3n){animation-delay:-4s,-5s}
-.category:nth-child(4n){animation-delay:-6s,-7s}
+.category:nth-child(2n){
+  --bubble-float:15.2s;
+  --bubble-morph:12.4s;
+  animation-delay:-5.1s,-2.8s;
+}
+.category:nth-child(3n){
+  --bubble-float:17.1s;
+  --bubble-morph:14.3s;
+  animation-delay:-8.4s,-6.2s;
+}
+.category:nth-child(4n){
+  --bubble-float:13.9s;
+  --bubble-morph:16.1s;
+  animation-delay:-3.7s,-10.3s;
+}
 @keyframes aquaBubbleFloat{
   0%,100%{translate:0 0}
-  50%{translate:0 -4px}
+  19%{translate:1px -2px}
+  43%{translate:-1px -5px}
+  68%{translate:1px -3px}
+  86%{translate:0 -1px}
 }
 @keyframes aquaBubbleContour{
   0%{border-radius:49% 42% 46% 39% / 39% 47% 38% 49%}
-  25%{border-radius:44% 49% 40% 47% / 46% 39% 49% 42%}
-  50%{border-radius:47% 45% 43% 42% / 42% 44% 43% 46%}
-  75%{border-radius:41% 46% 49% 42% / 40% 48% 42% 47%}
+  17%{border-radius:46% 45% 42% 44% / 43% 42% 47% 45%}
+  39%{border-radius:42% 49% 45% 41% / 47% 39% 43% 46%}
+  61%{border-radius:47% 40% 48% 43% / 41% 49% 40% 45%}
+  82%{border-radius:44% 46% 41% 48% / 46% 42% 48% 40%}
   100%{border-radius:49% 42% 46% 39% / 39% 47% 38% 49%}
 }
 .category:hover{translate:0 -5px}

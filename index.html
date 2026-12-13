@@ -260,14 +260,17 @@ renderSpecies();renderAquariums();
   50%{translate:0 -4px}
 }
 @keyframes aquaBubbleContour{
-  0%,100%{border-radius:49% 42% 46% 39% / 39% 47% 38% 49%}
+  0%{border-radius:49% 42% 46% 39% / 39% 47% 38% 49%}
+  25%{border-radius:44% 49% 40% 47% / 46% 39% 49% 42%}
   50%{border-radius:47% 45% 43% 42% / 42% 44% 43% 46%}
+  75%{border-radius:41% 46% 49% 42% / 40% 48% 42% 47%}
+  100%{border-radius:49% 42% 46% 39% / 39% 47% 38% 49%}
 }
 .category:hover{translate:0 -5px}
 .category.is-opening{
   transform:scale(.82) rotate(0deg) !important;
   translate:0 0;
-  animation-play-state:paused;
+  animation-play-state:running;
   transition:transform .36s cubic-bezier(.2,.8,.2,1);
   z-index:12;
 }

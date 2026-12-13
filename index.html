@@ -866,6 +866,70 @@ html{scroll-behavior:auto!important}
 .category:after{border-radius:47% 36% 42% 31% / 34% 45% 32% 43%!important}
 </style>
 
+
+<style id="aquaguide-fit-text-in-shapes">
+/* Ajuste uniquement la taille des caractères : aucune forme, dimension ou copie modifiée. */
+.category strong,.category small,.category .cat-icon,
+.difficulty-category strong,.difficulty-category small,
+.feature h3,.feature p,.feature .tag,
+.aqua-card h1,.aqua-card h2,.aqua-card h3,.aqua-card p,
+.species h1,.species h2,.species h3,.species p,
+.detail-panel h1,.detail-panel h2,.detail-panel h3,.detail-panel p,
+.dialog h1,.dialog h2,.dialog h3,.dialog p,
+.variety h1,.variety h2,.variety h3,.variety p,
+.empty h1,.empty h2,.empty h3,.empty p,
+.tag,.pillbtn,.primary,.secondary,.ghost,.bottomnav button {
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-wrap:pretty;
+}
+#home .category-section .category-grid > button.category strong {
+  font-size:clamp(11px, 1.15vw, 16px)!important;
+  line-height:1.15!important;
+}
+#home .category-section .category-grid > button.category small {
+  font-size:clamp(9px, .85vw, 12px)!important;
+  line-height:1.1!important;
+}
+@media(max-width:480px){
+  #home .category-section .category-grid > button.category strong{font-size:clamp(10px,3vw,13px)!important}
+  #home .category-section .category-grid > button.category small{font-size:10px!important}
+}
+</style>
+<script id="aquaguide-fit-shaped-text">
+(function(){
+  const shapeSelector='.category,.feature,.species,.aqua-card,.detail-panel,.dialog,.variety,.empty,.tag,.pillbtn,.primary,.secondary,.ghost,.bottomnav,.toast,.bubble,.color-bubble,.fish-bubble-photo,.logo,.profile-button';
+  const textSelector='h1,h2,h3,h4,p,strong,small,label,button,.tag';
+  function fitText(){
+    document.querySelectorAll(shapeSelector).forEach(shape=>{
+      shape.querySelectorAll(textSelector).forEach(node=>{
+        if(!node.textContent.trim() || node.dataset.fitTextDone==='1') return;
+        const cs=getComputedStyle(node);
+        if(cs.display==='inline' || cs.position==='absolute' && !node.matches('.category strong,.category small')) return;
+        const original=parseFloat(cs.fontSize);
+        if(!Number.isFinite(original)) return;
+        let size=original;
+        node.style.fontSize=original+'px';
+        let tries=0;
+        while(tries<14 && size>11 && (node.scrollHeight>node.clientHeight+2 || node.scrollWidth>node.clientWidth+2)){
+          size=Math.max(11,size-.5);
+          node.style.fontSize=size+'px';
+          tries++;
+        }
+        node.dataset.fitTextDone='1';
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fitText,{once:true});
+  else fitText();
+  window.addEventListener('load',fitText,{once:true});
+  window.addEventListener('resize',()=>{document.querySelectorAll('[data-fit-text-done="1"]').forEach(n=>{n.style.fontSize='';delete n.dataset.fitTextDone});fitText()});
+  const observer=new MutationObserver(()=>fitText());
+  observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

@@ -1691,7 +1691,7 @@ footer strong, footer span { overflow-wrap: anywhere; }
 .color-chip,
 .stat,
 .care-card {
-  animation: aquaBubbleContour 8.5s ease-in-out infinite;
+  animation: aquaBubbleContour 6s ease-in-out infinite;
   will-change: border-radius;
 }
 .category-grid > .category:nth-child(3n),
@@ -1726,5 +1726,18 @@ footer strong, footer span { overflow-wrap: anywhere; }
     animation: none;
     will-change: auto;
   }
+}
+</style>
+
+
+<style id="aquaguide-home-explore-label-position">
+/* Les libellés Explorer sont centrés dans chacune des sept bulles de l'accueil. */
+#home .category-section .category-grid > .category small {
+  top: 68% !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  text-align: center !important;
 }
 </style>

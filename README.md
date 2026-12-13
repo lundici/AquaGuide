@@ -10,8 +10,9 @@ Dans le dépôt, ouvrir **Settings → Pages**, choisir **Deploy from a branch**
 
 ## Fonctionnalités présentes
 - Accueil mobile-first bleu nuit avec catégories illustrées.
-- Catalogue de démonstration et recherche textuelle.
-- Fiches Betta, Guppy et Discus avec variétés propres à chaque espèce lorsqu'elles sont précisées.
+- Catalogue de 43 poissons d’eau douce et d’eau de mer, avec recherche, photos et fiches détaillées.
+- Paramètres d’eau, tailles, comportements, alimentation, compatibilité, morphologies et couleurs pour les nouvelles fiches.
+- Fiches détaillées Betta, Guppy, Discus et nouvelles espèces marines et d’eau douce.
 - Gestion locale de plusieurs aquariums et des favoris.
 
 ## Limites

@@ -217,13 +217,18 @@ function renderFavorites(){const items=species.filter(s=>favorites.includes(s.id
 function showDetail(id){
 const s=species.find(x=>x.id===id);if(!s)return;
 if(s.complete===false){$('#detailContent').innerHTML='<div class="detail-panel"><div class="eyebrow">Fiche à compléter</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p>'+s.summary+'</p><p class="notice">Informations en attente de vérification.</p></div>';navigate('detail');return;}
-const varieties=s.varieties.length?'<section class="detail-panel"><h2>Variétés et morphologies documentées</h2><div class="variety-grid">'+s.varieties.map(v=>'<article class="variety"><strong>'+v.name+'</strong><div class="tag">'+v.type+'</div><p>'+v.desc+'</p></article>').join('')+'</div></section>':'';
+const morphs=s.varieties||[];
+const morphHtml='<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Variations</div><h2>Morphs et morphologies</h2><p>Les formes et motifs connus pour cette espèce.</p></div>'+(morphs.length?'<div class="morph-gallery">'+morphs.map(v=>'<article class="morph-card">'+(v.photo?'<img src="'+v.photo+'" alt="'+v.name+'" loading="lazy">':'<div class="morph-placeholder" aria-hidden="true">🐟</div>')+'<div class="morph-card-copy"><strong>'+v.name+'</strong><span class="tag">'+(v.type||'Morphologie')+'</span><p>'+v.desc+'</p>'+(v.photoLink?'<a href="'+v.photoLink+'" target="_blank" rel="noopener">Voir les photos ↗</a>':'<a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(s.latin+' '+v.name)+'" target="_blank" rel="noopener">Trouver des photos ↗</a>')+'</div></article>').join('')+'</div>':'<div class="fish-empty">Les morphs documentées seront ajoutées ici au fur et à mesure.</div>')+'</section>';
+const colors=s.colors||[];
+const colorsHtml='<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Palette</div><h2>Couleurs</h2><p>Les teintes varient selon les populations, les lignées et les conditions.</p></div>'+(colors.length?'<div class="fish-colors">'+colors.map(c=>'<span class="color-chip"><i style="--swatch:'+c.hex+'"></i>'+c.name+'</span>').join('')+'</div>':'<div class="fish-empty">La coloration peut varier selon la souche et la variété. Les couleurs précises seront renseignées lorsqu’elles seront documentées.</div>')+'</section>';
 const stats=[['Température',s.temperature],['pH',s.ph],['GH',s.gh],['KH',s.kh],['Volume conseillé',s.volume],['Taille adulte',s.size],['Espérance de vie',s.lifespan],['Difficulté',s.difficulty]];
 const statHtml=stats.map(x=>'<div class="stat"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('');
-const blocks=[['Origine et habitat',s.origin],['Comportement et vie en groupe',s.socialGroup+' '+s.behavior],['Alimentation',s.diet],['Aménagement de l’aquarium',s.setup],['Compatibilité',s.compatibility],['Reproduction',s.reproduction],['À savoir',s.notes]];
+const blocks=[['Comportement et vie en groupe',s.socialGroup+' '+s.behavior],['Alimentation',s.diet],['Aménagement de l’aquarium',s.setup],['Compatibilité',s.compatibility],['Reproduction',s.reproduction],['À savoir',s.notes]];
 const content=blocks.map(x=>'<article class="care-card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>').join('');
 const sourceHtml=s.sources.map(x=>'<li><a href="'+x.url+'" target="_blank" rel="noopener">'+x.label+' ↗</a></li>').join('');
-$('#detailContent').innerHTML='<div class="detail-hero"><div class="detail-photo"><img src="'+s.photo+'" alt="'+s.name+'"></div><div><div class="eyebrow">'+s.group+'</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p class="muted">'+s.summary+'</p><button class="primary" data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button><p class="photo-credit">Photo : <a href="'+s.photoLink+'" target="_blank" rel="noopener">'+s.photoCredit+'</a></p></div></div><section class="detail-panel"><h2>Paramètres et besoins</h2><div class="stats-grid">'+statHtml+'</div><p class="notice">Valeurs indicatives : les besoins peuvent varier selon la souche, l’origine des poissons et les conditions d’élevage. La stabilité de l’eau et l’absence d’ammoniaque et de nitrites sont essentielles.</p></section><section class="care-grid">'+content+'</section>'+varieties+'<section class="detail-panel"><h2>Sources et références</h2><ul class="source-list">'+sourceHtml+'</ul></section>';
+const mapQuery=encodeURIComponent(s.origin||s.latin);
+const mapHtml='<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Dans la nature</div><h2>Habitat naturel</h2><p>'+s.origin+'</p></div><div class="habitat-map"><iframe title="Carte de recherche de l’habitat naturel de '+s.name+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+mapQuery+'&output=embed"></iframe></div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query='+mapQuery+'" target="_blank" rel="noopener">Explorer la zone sur la carte ↗</a><p class="map-note">La carte localise la région indiquée dans la fiche ; elle ne représente pas encore une carte scientifique précise de répartition.</p></section>';
+$('#detailContent').innerHTML='<div class="fish-profile-hero"><div class="fish-bubble-photo"><img src="'+s.photo+'" alt="'+s.name+'"></div><div class="fish-profile-title"><div class="eyebrow">'+s.group+'</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p class="muted">'+s.summary+'</p><button class="primary" data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button><p class="photo-credit">Photo : <a href="'+s.photoLink+'" target="_blank" rel="noopener">'+s.photoCredit+'</a></p></div></div>'+morphHtml+colorsHtml+'<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Bien-être</div><h2>Tout ce dont il a besoin</h2><p>Paramètres et repères de maintenance.</p></div><div class="stats-grid">'+statHtml+'</div><p class="notice">Valeurs indicatives : les besoins peuvent varier selon la souche, l’origine des poissons et les conditions d’élevage. La stabilité de l’eau et l’absence d’ammoniaque et de nitrites sont essentielles.</p><div class="care-grid">'+content+'</div></section>'+mapHtml+'<section class="detail-panel"><h2>Sources et références</h2><ul class="source-list">'+sourceHtml+'</ul></section>';
 navigate('detail')
 }
 function renderAquariums(){const root=$('#aquariumList');root.innerHTML=aquariums.length?aquariums.map((a,i)=>'<article class="aqua-card"><div class="tank">🫧</div><h3>'+escapeHtml(a.name)+'</h3><span class="tag">'+escapeHtml(a.type)+'</span><p class="muted">'+(a.volume?escapeHtml(a.volume)+' L · ':'')+escapeHtml(a.dimensions||'Dimensions non renseignées')+'</p>'+(a.notes?'<p>'+escapeHtml(a.notes)+'</p>':'')+'<button class="secondary" data-delete-aqua="'+i+'">Supprimer</button></article>').join(''):'<div class="empty">Votre espace est encore vide.<br>Ajoutez votre premier aquarium pour commencer votre carnet.</div>'}
@@ -297,4 +302,33 @@ renderSpecies();renderAquariums();
   .category{animation:none;transition:none;will-change:auto}
   .category.is-opening{scale:.94}
 }
+</style>
+
+<style>
+/* Nouvelle présentation des fiches espèces : photo-bulle, morphs, couleurs, soins et habitat. */
+.fish-profile-hero{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:30px;align-items:center;margin:8px 0 34px}
+.fish-bubble-photo{width:min(100%,390px);aspect-ratio:1;border-radius:48% 52% 46% 54% / 52% 44% 56% 48%;overflow:hidden;position:relative;border:2px solid #b9fff4c9;background:radial-gradient(circle at 30% 20%,#b5fff555,#0c6176 48%,#061d35 80%);box-shadow:inset 0 0 38px #cfffff55,0 0 0 9px #55e5df16,0 12px 42px #0009;animation:aquaBubbleContour 13s ease-in-out infinite}
+.fish-bubble-photo:after{content:"";position:absolute;inset:9px;border:1px solid #eaffff99;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 30px #d8ffff30}
+.fish-bubble-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fish-profile-title .page-title{font-size:clamp(2rem,5vw,3.3rem);margin:7px 0}
+.fish-profile-title .latin{font-size:1.05rem}
+.fish-profile-title .photo-credit{font-size:.76rem;color:var(--muted);margin-top:16px}
+.fish-section{padding:24px 0 30px}
+.fish-section-heading{margin-bottom:17px}
+.fish-section-heading h2{font-size:clamp(1.55rem,4vw,2.1rem);margin:5px 0;letter-spacing:-.04em}
+.fish-section-heading p{color:var(--muted);margin:0}
+.morph-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.morph-card{overflow:hidden;display:grid;grid-template-columns:115px minmax(0,1fr);gap:14px;align-items:center;border:1px solid #9af9f044;border-radius:20px;background:#082a42df;padding:11px}
+.morph-card>img,.morph-placeholder{width:115px;height:120px;object-fit:cover;border-radius:15px}
+.morph-placeholder{display:grid;place-items:center;font-size:2.7rem;background:radial-gradient(circle at 50% 35%,#247e91,#08243a 75%)}
+.morph-card-copy{min-width:0}.morph-card-copy strong{display:block;font-size:1.03rem}.morph-card-copy .tag{margin-top:5px}.morph-card-copy p{font-size:.85rem;color:var(--muted);margin:7px 0}.morph-card-copy a,.map-link{color:#8df2e9;font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
+.fish-empty{border:1px dashed #9af9f055;border-radius:17px;padding:18px;color:var(--muted);background:#082a4277}
+.fish-colors{display:flex;flex-wrap:wrap;gap:12px}
+.color-chip{display:flex;align-items:center;gap:9px;border:1px solid #9af9f044;border-radius:99px;background:#082a42d9;padding:8px 13px;color:#e8fbff}
+.color-chip i{width:23px;height:23px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff88;box-shadow:0 0 12px color-mix(in srgb,var(--swatch),transparent 50%)}
+.habitat-map{height:310px;overflow:hidden;border:1px solid #9af9f066;border-radius:22px;background:#082a42}
+.habitat-map iframe{width:100%;height:100%;border:0;filter:saturate(.8) hue-rotate(155deg)}
+.map-link{display:inline-block;margin-top:12px}.map-note{font-size:.8rem;color:var(--muted);margin-top:8px}
+@media(max-width:800px){.fish-profile-hero{grid-template-columns:1fr;gap:20px}.fish-bubble-photo{width:min(78vw,330px);margin:0 auto}.fish-profile-title{text-align:center}.morph-gallery{grid-template-columns:1fr}.habitat-map{height:250px}}
+@media(max-width:420px){.morph-card{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px}.morph-card>img,.morph-placeholder{width:92px;height:105px}}
 </style>

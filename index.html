@@ -1758,3 +1758,33 @@ footer strong, footer span { overflow-wrap: anywhere; }
 .category small{display:none!important}
 @media(max-width:650px){.guide-grid{grid-template-columns:1fr;gap:14px}.guide-card>img{height:170px}.guide-card-body{padding:16px}}
 </style>
+
+
+<style id="aquaguide-unique-organic-round-shapes">
+/* Chaque bulle possède sa propre silhouette organique, sans changer sa taille ni sa place. */
+.category-grid > .category:nth-child(1){animation:aquaBubbleFloat 3.5s ease-in-out infinite,aquaShapeA 7.8s ease-in-out infinite!important}
+.category-grid > .category:nth-child(2){animation:aquaBubbleFloat 4.1s ease-in-out infinite,aquaShapeB 8.6s ease-in-out infinite!important}
+.category-grid > .category:nth-child(3){animation:aquaBubbleFloat 3.8s ease-in-out infinite,aquaShapeC 9.1s ease-in-out infinite!important}
+.category-grid > .category:nth-child(4){animation:aquaBubbleFloat 4.4s ease-in-out infinite,aquaShapeD 8.2s ease-in-out infinite!important}
+.category-grid > .category:nth-child(5){animation:aquaBubbleFloat 3.7s ease-in-out infinite,aquaShapeE 9.4s ease-in-out infinite!important}
+.category-grid > .category:nth-child(6){animation:aquaBubbleFloat 4.2s ease-in-out infinite,aquaShapeF 8.9s ease-in-out infinite!important}
+.category-grid > .category:nth-child(7){animation:aquaBubbleFloat 3.9s ease-in-out infinite,aquaShapeG 9.7s ease-in-out infinite!important}
+@keyframes aquaShapeA{0%,100%{border-radius:62% 38% 55% 45% / 45% 58% 42% 55%}50%{border-radius:48% 52% 39% 61% / 57% 43% 57% 43%}}
+@keyframes aquaShapeB{0%,100%{border-radius:43% 57% 39% 61% / 57% 42% 58% 43%}50%{border-radius:58% 42% 53% 47% / 39% 61% 39% 61%}}
+@keyframes aquaShapeC{0%,100%{border-radius:55% 45% 63% 37% / 39% 57% 43% 61%}50%{border-radius:38% 62% 46% 54% / 61% 42% 58% 39%}}
+@keyframes aquaShapeD{0%,100%{border-radius:38% 62% 48% 52% / 48% 39% 61% 52%}50%{border-radius:56% 44% 36% 64% / 42% 59% 41% 58%}}
+@keyframes aquaShapeE{0%,100%{border-radius:59% 41% 44% 56% / 62% 46% 54% 38%}50%{border-radius:41% 59% 58% 42% / 45% 62% 38% 55%}}
+@keyframes aquaShapeF{0%,100%{border-radius:46% 54% 62% 38% / 41% 63% 37% 59%}50%{border-radius:63% 37% 43% 57% / 55% 40% 60% 45%}}
+@keyframes aquaShapeG{0%,100%{border-radius:64% 36% 51% 49% / 52% 38% 62% 48%}50%{border-radius:44% 56% 61% 39% / 38% 59% 41% 62%}}
+.freshwater-level-grid .difficulty-category:nth-child(1){border-radius:62% 38% 55% 45% / 45% 58% 42% 55%;animation:aquaBubbleFloat 4s ease-in-out infinite,aquaShapeA 8.2s ease-in-out infinite}
+.freshwater-level-grid .difficulty-category:nth-child(2){border-radius:43% 57% 39% 61% / 57% 42% 58% 43%;animation:aquaBubbleFloat 4.3s ease-in-out infinite,aquaShapeB 8.8s ease-in-out infinite}
+.freshwater-level-grid .difficulty-category:nth-child(3){border-radius:55% 45% 63% 37% / 39% 57% 43% 61%;animation:aquaBubbleFloat 3.8s ease-in-out infinite,aquaShapeC 9.2s ease-in-out infinite}
+.freshwater-level-grid .difficulty-category:nth-child(4){border-radius:38% 62% 48% 52% / 48% 39% 61% 52%;animation:aquaBubbleFloat 4.5s ease-in-out infinite,aquaShapeD 8.5s ease-in-out infinite}
+.hero-art .bubble.b1{border-radius:63% 37% 45% 55% / 42% 58% 42% 58%}
+.hero-art .bubble.b2{border-radius:39% 61% 57% 43% / 61% 44% 56% 39%}
+.hero-art .bubble.b3{border-radius:52% 48% 36% 64% / 45% 62% 38% 55%}
+.color-chip:nth-child(3n+1) .color-bubble{border-radius:62% 38% 55% 45% / 45% 58% 42% 55%!important}
+.color-chip:nth-child(3n+2) .color-bubble{border-radius:43% 57% 39% 61% / 57% 42% 58% 43%!important}
+.color-chip:nth-child(3n) .color-bubble{border-radius:55% 45% 63% 37% / 39% 57% 43% 61%!important}
+@media(prefers-reduced-motion:reduce){.category-grid > .category,.freshwater-level-grid .difficulty-category{animation:none!important}}
+</style>

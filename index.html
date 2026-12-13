@@ -868,17 +868,10 @@ html{scroll-behavior:auto!important}
 
 
 <style id="aquaguide-fit-text-in-shapes">
-/* Ajuste uniquement la taille des caractères : aucune forme, dimension ou copie modifiée. */
-.category strong,.category small,.category .cat-icon,
-.difficulty-category strong,.difficulty-category small,
-.feature h3,.feature p,.feature .tag,
-.aqua-card h1,.aqua-card h2,.aqua-card h3,.aqua-card p,
-.species h1,.species h2,.species h3,.species p,
-.detail-panel h1,.detail-panel h2,.detail-panel h3,.detail-panel p,
-.dialog h1,.dialog h2,.dialog h3,.dialog p,
-.variety h1,.variety h2,.variety h3,.variety p,
-.empty h1,.empty h2,.empty h3,.empty p,
-.tag,.pillbtn,.primary,.secondary,.ghost,.bottomnav button {
+/* Ajustement typographique global : toutes les pages et vues, sans modifier les formes ni les contenus. */
+main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,em,b),
+.modal :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,em,b),
+.bottomnav button,.navlinks button,footer :is(p,a,span,small,strong) {
   min-width:0;
   overflow-wrap:anywhere;
   word-break:normal;
@@ -899,34 +892,42 @@ html{scroll-behavior:auto!important}
 </style>
 <script id="aquaguide-fit-shaped-text">
 (function(){
-  const shapeSelector='.category,.feature,.species,.aqua-card,.detail-panel,.dialog,.variety,.empty,.tag,.pillbtn,.primary,.secondary,.ghost,.bottomnav,.toast,.bubble,.color-bubble,.fish-bubble-photo,.logo,.profile-button';
-  const textSelector='h1,h2,h3,h4,p,strong,small,label,button,.tag';
+  /* Parcourt toutes les vues, pas seulement les formes de la page d'accueil. */
+  const textSelector='main .page h1,main .page h2,main .page h3,main .page h4,main .page h5,main .page p,main .page strong,main .page small,main .page label,main .page button,main .page a,main .page span,main .page li,main .page dt,main .page dd,main .page th,main .page td,main .page em,main .page b,.modal h1,.modal h2,.modal h3,.modal h4,.modal h5,.modal p,.modal strong,.modal small,.modal label,.modal button,.modal a,.modal span,.modal li,.modal dt,.modal dd,.modal th,.modal td,.modal em,.modal b,.bottomnav button,.navlinks button,footer p,footer a,footer span,footer small,footer strong';
   function fitText(){
-    document.querySelectorAll(shapeSelector).forEach(shape=>{
-      shape.querySelectorAll(textSelector).forEach(node=>{
-        if(!node.textContent.trim() || node.dataset.fitTextDone==='1') return;
-        const cs=getComputedStyle(node);
-        if(cs.display==='inline' || cs.position==='absolute' && !node.matches('.category strong,.category small')) return;
-        const original=parseFloat(cs.fontSize);
-        if(!Number.isFinite(original)) return;
-        let size=original;
-        node.style.fontSize=original+'px';
-        let tries=0;
-        while(tries<14 && size>11 && (node.scrollHeight>node.clientHeight+2 || node.scrollWidth>node.clientWidth+2)){
-          size=Math.max(11,size-.5);
-          node.style.fontSize=size+'px';
-          tries++;
-        }
-        node.dataset.fitTextDone='1';
-      });
+    document.querySelectorAll(textSelector).forEach(node=>{
+      if(!node.textContent.trim() || node.matches('.cat-icon,.tank,.hero-fish,[aria-hidden="true"]') || node.dataset.fitTextDone==='1') return;
+      const cs=getComputedStyle(node);
+      if(cs.display==='inline' || cs.visibility==='hidden' || cs.position==='absolute' && !node.matches('.category strong,.category small')) return;
+      const original=parseFloat(cs.fontSize);
+      if(!Number.isFinite(original)) return;
+      let size=original;
+      node.style.fontSize=original+'px';
+      let tries=0;
+      while(tries<24 && size>10.5 && (node.scrollHeight>node.clientHeight+2 || node.scrollWidth>node.clientWidth+2)){
+        size=Math.max(10.5,size-.5);
+        node.style.fontSize=size+'px';
+        tries++;
+      }
+      node.dataset.fitTextDone='1';
     });
+  }
+  function refit(){
+    document.querySelectorAll('[data-fit-text-done="1"]').forEach(node=>{
+      node.style.fontSize='';
+      delete node.dataset.fitTextDone;
+    });
+    fitText();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fitText,{once:true});
   else fitText();
   window.addEventListener('load',fitText,{once:true});
-  window.addEventListener('resize',()=>{document.querySelectorAll('[data-fit-text-done="1"]').forEach(n=>{n.style.fontSize='';delete n.dataset.fitTextDone});fitText()});
+  window.addEventListener('resize',refit);
   const observer=new MutationObserver(()=>fitText());
-  observer.observe(document.body,{childList:true,subtree:true});
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.addEventListener('click',event=>{
+    if(event.target.closest('[data-page],[data-category],button')) requestAnimationFrame(refit);
+  });
 })();
 </script>
 

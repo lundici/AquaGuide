@@ -1772,6 +1772,10 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
 @media(max-width:700px){
  body.terrestrial-theme:before{background-attachment:scroll!important}
 }
+
+/* Garantit que les cartes restent interactives sur écran tactile. */
+.category,.world-entry-card,.jelly-home-card{pointer-events:auto!important;touch-action:manipulation;cursor:pointer;position:relative;z-index:2}
+.category img,.world-entry-card img,.jelly-home-card img{pointer-events:none}
 </style>
 <script id="aquaguide-navigation-fallback">
 /* Navigation prioritaire pour fiabiliser les cartes sur mobile. */
@@ -1789,7 +1793,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     if(id==='favoris' && typeof renderFavorites==='function') renderFavorites();
     window.scrollTo(0,0);
   }
-  window.addEventListener('click',function(event){
+  function handleNavigationEvent(event){
     var element=event.target && event.target.nodeType===1 ? event.target : event.target && event.target.parentElement;
     if(!element || !element.closest) return;
     var page=element.closest('[data-page]');
@@ -1825,7 +1829,9 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     else if(typeof renderOtherCategory==='function') renderOtherCategory(value);
     try{if(typeof navigate==='function') navigate(destination);else openPage(destination);}
     catch(error){openPage(destination);}
-  },true);
+  }
+  window.addEventListener('pointerup',handleNavigationEvent,true);
+  window.addEventListener('click',handleNavigationEvent,true);
 })();
 </script>
 

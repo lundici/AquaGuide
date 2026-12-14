@@ -526,6 +526,25 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 #terrestrial-world .terrestrial-intro p{color:var(--muted)}
 @media(max-width:480px){#home .world-entry-grid,#aquatic-world .aquatic-category-grid{gap:12px}#home .world-entry-card{height:190px}#aquatic-world .aquatic-category-grid .category{height:175px}#home .world-entry-card strong{font-size:1rem}#home .world-entry-card small{font-size:.65rem;white-space:normal;width:80%}}
 </style>
+<style id="aquaguide-terrestrial-catalogue">
+#terrestrial-world .terrestrial-section-head{margin:34px 0 18px}
+#terrestrial-world .terrestrial-section-head h2{color:#eaffdf}
+#terrestrial-world .terrestrial-section-head p{color:#e0f4df}
+#terrestrial-world .terrestrial-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#terrestrial-world .terrestrial-category{height:clamp(185px,22vw,235px);min-height:0;border-color:#b8eac477}
+#terrestrial-world .terrestrial-category strong{left:10%;right:10%;width:80%;bottom:20%;top:auto;text-align:center;font-size:clamp(1rem,1.8vw,1.25rem)}
+#terrestrial-world .terrestrial-category .cat-icon{top:17%;left:50%;bottom:auto;transform:translateX(-50%);font-size:clamp(1.7rem,3vw,2.2rem)}
+#terrestrial-world .terrestrial-detail{margin-top:34px;padding:clamp(18px,3vw,30px);border:1px solid #b9eac477;border-radius:26px;background:rgba(5,35,18,.86);box-shadow:0 16px 42px #00150d88;scroll-margin-top:20px}
+#terrestrial-world .terrestrial-detail .page-title{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0}
+#terrestrial-world .terrestrial-detail .muted{color:#e5f5e5}
+#terrestrial-world .terrestrial-subcategory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+#terrestrial-world .terrestrial-subcategory{padding:18px 20px;border:1px solid #b9eac455;border-radius:20px;background:rgba(17,68,34,.64)}
+#terrestrial-world .terrestrial-subcategory h3{margin:0 0 10px;color:#c8f2ce;font-size:1.08rem}
+#terrestrial-world .terrestrial-subcategory ul{margin:0;padding-left:20px;color:#f0fff0}
+#terrestrial-world .terrestrial-subcategory li{padding:3px 0}
+#terrestrial-world .terrestrial-detail .back{margin-bottom:10px}
+@media(max-width:700px){#terrestrial-world .terrestrial-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#terrestrial-world .terrestrial-category{height:175px}#terrestrial-world .terrestrial-subcategory-grid{grid-template-columns:1fr}}
+</style>
 <style id="aquaguide-terrestrial-world-background">
 #terrestrial-world{
   position:relative;
@@ -648,7 +667,27 @@ body.terrestrial-theme .jelly-logo{filter:drop-shadow(0 0 10px #9be2a799)}
 <button class="category" data-page="aquariums"><img loading="lazy" src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80" alt="Aquarium"><span class="cat-icon">🫧</span><strong>Mes aquariums</strong><small>Ouvrir ↗</small></button>
 <button class="category" data-category="Autres univers"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80" alt="Paysage sous-marin"><span class="cat-icon">🧭</span><strong>Autres univers</strong><small>Découvrir ↗</small></button>
 </div></div>
-<div id="terrestrial-world" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Monde terrestre</div><h1 class="page-title">Explorez le monde terrestre</h1><p class="muted">Découvrez bientôt les animaux, les plantes, les champignons et les grands milieux terrestres.</p><div class="terrestrial-intro"><span>🌳</span><h2>La biodiversité sur la terre ferme</h2><p>Forêts, prairies, montagnes, déserts… un nouvel univers de découvertes arrive bientôt.</p></div></div>
+<div id="terrestrial-world" class="page">
+<button class="back" data-page="home">← Accueil</button>
+<div class="eyebrow">🌿 Univers terrariophile</div>
+<h1 class="page-title">Monde terrestre</h1>
+<p class="muted">Explorez les animaux, les invertébrés et les plantes que l’on peut rencontrer en terrarium, vivarium ou dans un habitat terrestre adapté.</p>
+<div class="terrestrial-intro"><span>🦎</span><h2>Bienvenue dans le monde terrestre</h2><p>Choisissez une famille pour découvrir ses sous-catégories et quelques espèces élevées en captivité.</p></div>
+<div class="section-head terrestrial-section-head"><div><div class="eyebrow">À découvrir</div><h2>Les catégories terrestres</h2></div><p>9 univers à explorer</p></div>
+<div class="category-grid terrestrial-category-grid">
+<button class="category terrestrial-category" data-terrestrial-category="reptiles"><img loading="lazy" src="https://images.unsplash.com/photo-1559253664-ca249d4608c6?auto=format&fit=crop&w=900&q=85" alt="Gecko"><span class="cat-icon">🦎</span><strong>Reptiles</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="amphibians"><img loading="lazy" src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=85" alt="Grenouille"><span class="cat-icon">🐸</span><strong>Amphibiens</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="arachnids"><img loading="lazy" src="https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=900&q=85" alt="Araignée"><span class="cat-icon">🕷️</span><strong>Arachnides</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="insects"><img loading="lazy" src="https://images.unsplash.com/photo-1549640376-8d7b5e4f8f9a?auto=format&fit=crop&w=900&q=85" alt="Insecte"><span class="cat-icon">🪲</span><strong>Insectes</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="myriapods"><img loading="lazy" src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?auto=format&fit=crop&w=900&q=85" alt="Mille-pattes"><span class="cat-icon">🐛</span><strong>Myriapodes</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="cleanup"><img loading="lazy" src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85" alt="Cloporte"><span class="cat-icon">🍂</span><strong>Cloportes et microfaune</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="mammals"><img loading="lazy" src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=900&q=85" alt="Petit rongeur"><span class="cat-icon">🐹</span><strong>Petits mammifères</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="plants"><img loading="lazy" src="https://images.unsplash.com/photo-1483794344563-d27a8d18014e?auto=format&fit=crop&w=900&q=85" alt="Plantes tropicales"><span class="cat-icon">🌱</span><strong>Plantes de terrarium</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="habitats"><img loading="lazy" src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=85" alt="Terrarium végétalisé"><span class="cat-icon">🌳</span><strong>Habitats et terrariums</strong></button>
+</div>
+<div id="terrestrial-category-detail" class="terrestrial-detail" hidden></div>
+<div class="notice guide-note">Important : cette encyclopédie présente des espèces à titre informatif. La détention dépend de la législation locale, de l’origine légale de l’animal et de ses besoins. Certaines espèces demandent des installations spécialisées ; les tortues terrestres et les petits mammifères, notamment, ne vivent pas dans un petit terrarium standard.</div>
+</div>
 <div id="fish-categories" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Univers des poissons</div><h1 class="page-title">Choisissez votre milieu</h1><p class="muted">Découvrez les espèces adaptées à chaque environnement.</p><div class="category-grid">
 <button class="category" data-category="Poissons d’eau douce"><img loading="lazy" src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt=""><span class="cat-icon">💧</span><strong>Poissons d’eau douce</strong></button>
 <button class="category marine-category" data-category="Poissons d’eau de mer"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amphiprion_ocellaris.jpg?width=900" alt=""><span class="cat-icon">🌊</span><strong>Poissons d’eau de mer</strong></button>
@@ -1793,9 +1832,68 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     if(id==='favoris' && typeof renderFavorites==='function') renderFavorites();
     window.scrollTo(0,0);
   }
+  const terrestrialCatalog = {
+    reptiles:{title:"Reptiles",intro:"Des reptiles élevés en captivité, avec des besoins très différents selon l’espèce.",groups:[
+      ["Geckos","Gecko léopard","Gecko à crête","Gecko gargouille","Gecko diurne (espèces adaptées)"],
+      ["Agames et lézards","Pogona (dragon barbu)","Scinque à langue bleue","Certaines espèces de petits geckos"],
+      ["Serpents","Serpent des blés","Python royal","Serpent-roi (Lampropeltis)"],
+      ["Tortues terrestres","Tortue d’Hermann","Tortue grecque","Tortue des steppes — habitat extérieur adapté souvent nécessaire"]
+    ],note:"Les serpents et grands lézards exigent un engagement important, une installation sécurisée et un adulte responsable. Vérifier les règles de détention et les documents obligatoires avant toute acquisition."},
+    amphibians:{title:"Amphibiens",intro:"Grenouilles, rainettes et salamandres : des animaux sensibles à la qualité de leur environnement.",groups:[
+      ["Dendrobates","Dendrobate tinctorius","Dendrobate azureus (forme de D. tinctorius)","Dendrobate leucomelas"],
+      ["Rainettes","Rainette de White","Rainette aux yeux rouges"],
+      ["Salamandres et tritons","Salamandre tachetée (selon réglementation)","Triton à ventre de feu (selon réglementation)"]
+    ],note:"Les amphibiens ont une peau très perméable et demandent une hygiène rigoureuse. Certaines espèces sont protégées ou réglementées ; privilégier uniquement les animaux nés en captivité et légalement détenus."},
+    arachnids:{title:"Arachnides",intro:"Une catégorie pour découvrir les araignées et autres arachnides observés en terrariophilie.",groups:[
+      ["Mygales d’élevage","Caribena versicolor","Tliltocatl albopilosus","Grammostola pulchra"],
+      ["Araignées sauteuses","Phidippus regius","Phidippus audax"],
+      ["À connaître","Anatomie et mues","Comportements de chasse","Espèces et réglementation"]
+    ],note:"Les arachnides ne sont pas des animaux à manipuler. Les espèces venimeuses ou potentiellement dangereuses ne sont pas proposées comme animaux de compagnie dans ce guide."},
+    insects:{title:"Insectes",intro:"Des espèces fascinantes à observer dans des installations adaptées.",groups:[
+      ["Phasmes","Phasme bâton","Phasme feuille","Extatosoma tiaratum"],
+      ["Mantes","Mante religieuse","Mante orchidée (Hymenopus coronatus)","Mante fantôme"],
+      ["Coléoptères","Cétoines élevées en captivité","Dynaste Hercule (espèce spécialisée)","Scarabées floricoles"],
+      ["Autres insectes","Blattes souffleuses d’élevage","Grillons (souvent utilisés comme nourriture)"]
+    ],note:"Les insectes exotiques peuvent être soumis à des restrictions. Ne jamais relâcher un animal ou une plante exotique dans la nature."},
+    myriapods:{title:"Myriapodes",intro:"Les myriapodes regroupent notamment les iules et les scolopendres.",groups:[
+      ["Iules (mille-pattes)","Iule géant africain","Iule arc-en-ciel","Iules tropicaux d’élevage"],
+      ["Découvrir leur biologie","Anatomie et segments","Rôle des détritivores","Mue et cycle de vie"]
+    ],note:"Ce guide se concentre sur les iules détritivores élevés en captivité. Les scolopendres sont des prédateurs venimeux et ne sont pas recommandés comme animaux de compagnie."},
+    cleanup:{title:"Cloportes et microfaune",intro:"Les petits organismes qui participent au recyclage naturel de la matière organique dans certains terrariums bioactifs.",groups:[
+      ["Cloportes","Porcellio laevis","Armadillidium vulgare (souche d’élevage)","Armadillidium maculatum","Cubaris sp. ‘Panda King’"],
+      ["Microfaune","Collemboles tropicaux","Collemboles temperés"],
+      ["Rôle dans le terrarium","Recyclage des feuilles mortes","Équilibre du sol","Observation des colonies"]
+    ],note:"Toutes les espèces ne conviennent pas à tous les habitats. Éviter les mélanges hasardeux et ne jamais introduire d’espèces exotiques dans la nature."},
+    mammals:{title:"Petits mammifères",intro:"Ils ne sont pas des animaux de terrarium : ils ont besoin d’un habitat spacieux, enrichi et adapté à leur comportement.",groups:[
+      ["Rongeurs","Gerbille","Souris domestique","Rat domestique","Hamster (habitat adapté à son espèce)"],
+      ["À préparer","Espace et enrichissement","Besoins sociaux selon l’espèce","Alimentation et suivi vétérinaire"]
+    ],note:"Cette rubrique est distincte de la terrariophilie. Un terrarium classique ne remplace pas un habitat conçu pour un mammifère ; certains petits animaux vivent seuls, d’autres ont besoin de congénères."},
+    plants:{title:"Plantes de terrarium",intro:"Des végétaux adaptés aux milieux humides, tropicaux ou à certaines compositions désertiques.",groups:[
+      ["Plantes tropicales","Fittonia","Pilea depressa","Ficus pumila","Peperomia"],
+      ["Fougères et plantes de sous-bois","Asplenium","Petites fougères","Selaginella"],
+      ["Mousses et couvre-sols","Sphaigne (usage adapté)","Mousses de culture","Marcgravia (milieux spécialisés)"],
+      ["Plantes de milieux secs","Haworthia","Gasteria","Certaines petites succulentes"]
+    ],note:"Vérifier la toxicité et la résistance de chaque plante en présence d’animaux. Les plantes carnivores et les succulentes ont des besoins spécifiques et ne conviennent pas à tous les terrariums."},
+    habitats:{title:"Habitats et terrariums",intro:"Choisir un environnement adapté est aussi important que choisir l’espèce.",groups:[
+      ["Types d’installations","Terrarium tropical humide","Terrarium désertique ou semi-aride","Terrarium forestier tempéré","Vivarium"],
+      ["Installations particulières","Paludarium","Terrarium bioactif","Enclos extérieur pour tortues adaptées"],
+      ["Éléments à comprendre","Température et gradients thermiques","Humidité et ventilation","Éclairage et UVB selon l’espèce","Substrat, cachettes et enrichissement"]
+    ],note:"Il n’existe pas de terrarium universel. Les dimensions, le chauffage, l’éclairage et l’humidité doivent être déterminés à partir des besoins précis de l’espèce."}
+  };
+  function showTerrestrialCategory(key){
+    const data=terrestrialCatalog[key],panel=document.getElementById('terrestrial-category-detail');
+    if(!data||!panel)return;
+    panel.hidden=false;
+    panel.innerHTML='<button class="back" type="button" data-terrestrial-back>← Toutes les catégories</button><div class="eyebrow">Monde terrestre · Catégorie</div><h2 class="page-title">'+data.title+'</h2><p class="muted">'+data.intro+'</p><div class="terrestrial-subcategory-grid">'+data.groups.map(group=>'<article class="terrestrial-subcategory"><h3>'+group[0]+'</h3><ul>'+group.slice(1).map(item=>'<li>'+item+'</li>').join('')+'</ul></article>').join('')+'</div><p class="notice guide-note">'+data.note+'</p>';
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   function handleNavigationEvent(event){
     var element=event.target && event.target.nodeType===1 ? event.target : event.target && event.target.parentElement;
     if(!element || !element.closest) return;
+    var terrestrialCategory=element.closest('[data-terrestrial-category]');
+    var terrestrialBack=element.closest('[data-terrestrial-back]');
+    if(terrestrialCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();showTerrestrialCategory(terrestrialCategory.getAttribute('data-terrestrial-category'));return;}
+    if(terrestrialBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();var detail=document.getElementById('terrestrial-category-detail');if(detail){detail.hidden=true;detail.innerHTML='';}document.getElementById('terrestrial-world').scrollIntoView({behavior:'smooth',block:'start'});return;}
     var page=element.closest('[data-page]');
     var category=element.closest('[data-category]');
     if(!page && !category) return;

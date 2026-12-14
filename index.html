@@ -493,6 +493,20 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 .jelly-sources li{margin:5px 0}
 .jelly-sources a{color:#8ce5e4;text-decoration:underline}
 </style>
+
+<style id="aquaguide-jellyfish-home">
+.jelly-home-section{margin:28px 0 34px}
+.jelly-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.jelly-home-card{display:block;text-align:left;padding:0;overflow:hidden;border:1px solid #aaf9f455;border-radius:20px;background:linear-gradient(145deg,#0b3b55ed,#061d32f5);color:#eafaff;cursor:pointer;min-width:0}
+.jelly-home-card img{display:block;width:100%;height:160px;object-fit:cover}
+.jelly-home-card span{display:flex;flex-direction:column;gap:4px;padding:13px}
+.jelly-home-card strong{font-size:1rem}
+.jelly-home-card em{font-size:.82rem;color:#8ce5e4}
+.jelly-home-card small{font-size:.82rem;line-height:1.45;color:#c6e0e9}
+.jelly-home-note{font-size:.88rem;line-height:1.5;color:#c6e0e9;margin-top:12px}
+@media(max-width:850px){.jelly-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.jelly-home-grid{grid-template-columns:1fr}.jelly-home-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.jelly-home-card img{height:100%;min-height:145px}.jelly-home-card span{padding:10px}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -519,6 +533,16 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 <button class="category" data-page="aquariums"><img loading="lazy" src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80" alt=""><span class="cat-icon">🫧</span><strong>Mes aquariums</strong><small>Ouvrir ↗</small></button>
 <button class="category" data-category="Autres univers"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80" alt=""><span class="cat-icon">🧭</span><strong>Autres univers</strong><small>Découvrir ↗</small></button>
 </div></section>
+<section class="jelly-home-section">
+ <div class="section-head"><div><div class="eyebrow">Nouveau guide</div><h2>À la découverte des méduses</h2></div><p>Quatre espèces à observer et à mieux connaître.</p></div>
+ <div class="jelly-home-grid">
+  <button class="jelly-home-card" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jellyfish_Aurelia_aurita.JPG" alt="Méduse lune Aurelia aurita"><span><strong>Méduse lune</strong><em>Aurelia aurita</em><small>Ombrelle translucide et quatre gonades visibles. Vie pélagique ; installation kreisel et courant doux.</small></span></button>
+  <button class="jelly-home-card" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cassiopeia_andromeda_(Upside-down_jellyfish).jpg" alt="Méduse renversée Cassiopea andromeda"><span><strong>Méduse renversée</strong><em>Cassiopea andromeda</em><small>Vit posée sur le fond, bras vers la lumière. Fond adapté, éclairage et eau marine tropicale stable.</small></span></button>
+  <button class="jelly-home-card" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Catostylus-mosaicus.jpg" alt="Méduse mosaïque Catostylus mosaicus"><span><strong>Méduse mosaïque</strong><em>Catostylus mosaicus</em><small>Ombrelle bombée, teintes bleues, crème ou brunes. Grande espèce à réserver aux installations spécialisées.</small></span></button>
+  <button class="jelly-home-card" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Phyllorhiza_punctata_(Jellyfish)_(20491750909).jpg" alt="Méduse tachetée Phyllorhiza punctata"><span><strong>Méduse tachetée</strong><em>Phyllorhiza punctata</em><small>Ombrelle dorée ponctuée de blanc. Espèce symbiotique, pélagique, avec maintien spécialisé.</small></span></button>
+ </div>
+ <p class="jelly-home-note">Les méduses ont des besoins très différents des poissons : elles ne se maintiennent pas dans un aquarium classique. Ouvrez une fiche pour consulter les détails, les précautions et les sources.</p>
+</section>
 <section><div class="section-head"><div><div class="eyebrow">Le carnet de bord</div><h2>Votre aventure commence ici</h2></div></div><div class="feature-grid">
 <article class="feature"><span class="tag">Espace personnel</span><h3>Vos aquariums, réunis au même endroit.</h3><p>Enregistrez plusieurs bacs, leurs caractéristiques et leurs habitants. Les données restent dans ce navigateur.</p><button class="primary" data-page="aquariums">Accéder à mes aquariums</button></article>
 <article class="feature"><span class="tag">Catalogue évolutif</span><h3>Apprendre avant d'accueillir.</h3><p>Retrouvez les informations essentielles, les besoins et les particularités des espèces.</p><button class="secondary" data-page="catalogue">Parcourir le catalogue</button></article>

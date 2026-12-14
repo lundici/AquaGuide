@@ -1826,6 +1826,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     else if(value==='Poissons d’eau de mer') destination='marine-levels';
     else if(value==='Invertébrés') destination='invertebrate-levels';
     else if(value==='Poissons' || value==='Vertébrés') destination='fish-categories';
+    else if(value==='Autres univers') destination='terrestrial-world';
     else if(typeof renderOtherCategory==='function') renderOtherCategory(value);
     try{if(typeof navigate==='function') navigate(destination);else openPage(destination);}
     catch(error){openPage(destination);}

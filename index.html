@@ -1905,3 +1905,34 @@ footer strong, footer span { overflow-wrap: anywhere; }
   }
 }
 </style>
+
+
+<style id="aquaguide-visible-outline-fix">
+/* Le contour est un véritable pseudo-élément superposé, animé indépendamment du contenu. */
+@keyframes aquaVisibleOutline {
+  0% { border-radius:68% 32% 61% 39% / 38% 64% 36% 62%; border-color:#70f9e8; box-shadow:0 0 7px #42d8d9aa; }
+  25% { border-radius:34% 66% 42% 58% / 66% 31% 69% 34%; border-color:#fff; box-shadow:0 0 20px #42d8d9ee; }
+  50% { border-radius:62% 38% 30% 70% / 42% 70% 30% 58%; border-color:#50e9dc; box-shadow:0 0 11px #42d8d9bb; }
+  75% { border-radius:28% 72% 68% 32% / 70% 39% 61% 30%; border-color:#eaffff; box-shadow:0 0 23px #42d8d9ee; }
+  100% { border-radius:68% 32% 61% 39% / 38% 64% 36% 62%; border-color:#70f9e8; box-shadow:0 0 7px #42d8d9aa; }
+}
+#home .category-section .category-grid > button.category,
+.category-grid > .category,
+.freshwater-level-grid .difficulty-category { position:relative !important; }
+#home .category-section .category-grid > button.category:before,
+.category-grid > .category:before,
+.freshwater-level-grid .difficulty-category:before {
+  content:"" !important; display:block !important; position:absolute !important;
+  inset:3px !important; z-index:8 !important; pointer-events:none !important;
+  background:transparent !important; border:3px solid #70f9e8 !important;
+  animation:aquaVisibleOutline 1.25s ease-in-out infinite !important;
+}
+#home .category-section .category-grid > button.category img,
+.category-grid > .category img,
+.freshwater-level-grid .difficulty-category img { animation:none !important; transform:none !important; }
+@media(prefers-reduced-motion:reduce) {
+  #home .category-section .category-grid > button.category:before,
+  .category-grid > .category:before,
+  .freshwater-level-grid .difficulty-category:before { animation:none !important; }
+}
+</style>

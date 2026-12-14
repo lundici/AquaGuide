@@ -675,36 +675,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 }
 </style>
 
-<style id="terrestrial-header-shared-rainforest">
-/* Le même fond tropical traverse l'en-tête et le contenu, sans redémarrer sous le titre. */
-html:has(body.terrestrial-theme),
-body.terrestrial-theme{
-  background-color:#062313!important;
-  background-image:linear-gradient(180deg,rgba(2,20,9,.38),rgba(3,27,12,.54) 58%,rgba(2,20,9,.76)),url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2400&q=90")!important;
-  background-position:center top!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
-}
-body.terrestrial-theme:before{content:none!important;display:none!important}
-body.terrestrial-theme .topbar{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-body.terrestrial-theme #terrestrial-world{
-  background:transparent!important;
-  background-image:none!important;
-}
-@media(max-width:700px){
-  html:has(body.terrestrial-theme),body.terrestrial-theme{
-    background-attachment:fixed!important;
-    background-position:center top!important;
-  }
-}
-</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

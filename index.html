@@ -55,7 +55,7 @@ body:before{background:linear-gradient(180deg,#00132350 0%,#001323a8 28%,#001323
 .topbar{position:relative;background:transparent;border:0;backdrop-filter:none}
 .nav{height:92px;justify-content:flex-start;position:relative}
 .brand{gap:4px;display:flex;align-items:flex-end}
-.wave-logo{width:125px;height:53px;overflow:visible;margin-right:-122px;transform:translateY(-42px)}
+.wave-logo{width:50px;height:50px;flex:0 0 50px;overflow:visible;margin:0 5px 0 0;transform:none;filter:drop-shadow(0 3px 9px #27d8e866)}
 .brand-word{font-size:clamp(2rem,7vw,2.7rem);font-style:italic;font-weight:450;letter-spacing:-.07em;padding-left:8px;white-space:nowrap}
 .brand-word span{color:#18c7e4}
 .logo{display:none}
@@ -510,7 +510,7 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
-<a class="brand" href="#" data-page="home"><svg class="wave-logo" viewBox="0 0 190 58" aria-hidden="true"><path d="M5 38C36 3 65 4 91 23c22 16 42 17 89-11-25 28-53 40-84 23C63 17 42 20 5 38Z" fill="#13c5e7"/><path d="M15 49C45 26 65 27 88 39c20 11 43 9 75-7-31 27-58 31-84 17C56 37 39 39 15 49Z" fill="#36dce9"/></svg><span class="brand-word">Aqua<span>Guide</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
+<a class="brand" href="#" data-page="home"><svg class="wave-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="jellyLogoFill" x1="15" y1="8" x2="49" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#b9fff4"/><stop offset="1" stop-color="#13c5e7"/></linearGradient></defs><path d="M10 28C10 15.85 19.85 6 32 6s22 9.85 22 22c0 4.1-1.1 7.5-3.1 10.1H13.1C11.1 35.5 10 32.1 10 28Z" fill="url(#jellyLogoFill)" stroke="#d7fffb" stroke-width="1.8"/><path d="M15 31c5-4 9-4 14 0s9 4 14 0 7-3 9-1" fill="none" stroke="#087e9d" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M17 39c-1 5 2 6 0 11m9-11c2 5-2 8 1 13m10-13c-2 5 2 7 0 12m9-12c1 4-2 7 0 10" fill="none" stroke="#52e9e4" stroke-width="2.8" stroke-linecap="round"/><circle cx="23" cy="21" r="2" fill="#efffff" opacity=".85"/></svg><span class="brand-word">Aqua<span>Guide</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
 <nav class="navlinks" aria-label="Navigation principale"><button class="active" data-page="home">Accueil</button><button data-page="catalogue">Catalogue</button><button data-page="aquariums">Mes aquariums</button><button data-page="favoris">Favoris</button></nav>
 <button class="pillbtn" data-page="catalogue">Explorer <span aria-hidden="true">↗</span></button>
 </div></header>

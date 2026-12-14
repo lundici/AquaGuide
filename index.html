@@ -507,10 +507,16 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 @media(max-width:850px){.jelly-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.jelly-home-grid{grid-template-columns:1fr}.jelly-home-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.jelly-home-card img{height:100%;min-height:145px}.jelly-home-card span{padding:10px}}
 </style>
+
+<style id="aquaguide-jellyfish-brand-logo">
+.brand{align-items:center;gap:9px}
+.jelly-logo{display:block;width:52px;height:52px;flex:0 0 52px;overflow:visible;filter:drop-shadow(0 0 10px #43dfe577)}
+@media(max-width:380px){.jelly-logo{width:46px;height:46px;flex-basis:46px}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
-<a class="brand" href="#" data-page="home"><svg class="wave-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="jellyLogoFill" x1="15" y1="8" x2="49" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#b9fff4"/><stop offset="1" stop-color="#13c5e7"/></linearGradient></defs><path d="M10 28C10 15.85 19.85 6 32 6s22 9.85 22 22c0 4.1-1.1 7.5-3.1 10.1H13.1C11.1 35.5 10 32.1 10 28Z" fill="url(#jellyLogoFill)" stroke="#d7fffb" stroke-width="1.8"/><path d="M15 31c5-4 9-4 14 0s9 4 14 0 7-3 9-1" fill="none" stroke="#087e9d" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M17 39c-1 5 2 6 0 11m9-11c2 5-2 8 1 13m10-13c-2 5 2 7 0 12m9-12c1 4-2 7 0 10" fill="none" stroke="#52e9e4" stroke-width="2.8" stroke-linecap="round"/><circle cx="23" cy="21" r="2" fill="#efffff" opacity=".85"/></svg><span class="brand-word">Aqua<span>Guide</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
+<a class="brand" href="#" data-page="home"><svg class="jelly-logo" viewBox="0 0 64 64" role="img" aria-label="Méduse AquaGuide"><path d="M9 29a23 23 0 0 1 46 0c-5 5-9 5-14 1-5 4-9 4-14 0-5 4-10 4-18-1Z" fill="#42dce8" stroke="#bafcff" stroke-width="2" stroke-linejoin="round"/><path d="M18 34c-1 7 3 9 1 15m10-14c-2 8 2 10 0 17m10-17c2 7-2 11 1 17m9-18c1 7-3 10-1 15" fill="none" stroke="#7cf3ed" stroke-width="3" stroke-linecap="round"/><path d="M23 17c5-5 13-7 19-3" fill="none" stroke="#efffff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></svg><span class="brand-word">Aqua<span>Guide</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
 <nav class="navlinks" aria-label="Navigation principale"><button class="active" data-page="home">Accueil</button><button data-page="catalogue">Catalogue</button><button data-page="aquariums">Mes aquariums</button><button data-page="favoris">Favoris</button></nav>
 <button class="pillbtn" data-page="catalogue">Explorer <span aria-hidden="true">↗</span></button>
 </div></header>

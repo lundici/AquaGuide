@@ -688,6 +688,8 @@ body.terrestrial-theme .jelly-logo{filter:drop-shadow(0 0 10px #9be2a799)}
 <div id="terrestrial-category-detail" class="terrestrial-detail" hidden></div>
 <div class="notice guide-note">Important : cette encyclopédie présente des espèces à titre informatif. La détention dépend de la législation locale, de l’origine légale de l’animal et de ses besoins. Certaines espèces demandent des installations spécialisées ; les tortues terrestres et les petits mammifères, notamment, ne vivent pas dans un petit terrarium standard.</div>
 </div>
+<div id="terrestrial-directory" class="page terrestrial-screen"><button class="back" type="button" data-terrestrial-directory-back>← Retour aux catégories</button><div id="terrestrialDirectoryContent"></div></div>
+<div id="terrestrial-species-detail" class="page terrestrial-screen"><button class="back" type="button" data-terrestrial-detail-back>← Retour au répertoire</button><div id="terrestrialSpeciesDetailContent"></div></div>
 <div id="fish-categories" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Univers des poissons</div><h1 class="page-title">Choisissez votre milieu</h1><p class="muted">Découvrez les espèces adaptées à chaque environnement.</p><div class="category-grid">
 <button class="category" data-category="Poissons d’eau douce"><img loading="lazy" src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt=""><span class="cat-icon">💧</span><strong>Poissons d’eau douce</strong></button>
 <button class="category marine-category" data-category="Poissons d’eau de mer"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amphiprion_ocellaris.jpg?width=900" alt=""><span class="cat-icon">🌊</span><strong>Poissons d’eau de mer</strong></button>
@@ -1006,7 +1008,7 @@ let pendingFishId=null;
 aquariums.forEach(a=>{if(!Array.isArray(a.inhabitants))a.inhabitants=[]});
 function save(){localStorage.setItem('aquaguide-aquariums',JSON.stringify(aquariums));localStorage.setItem('aquaguide-favorites',JSON.stringify(favorites))}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function navigate(id){document.body.classList.toggle('terrestrial-theme',id==='terrestrial-world');$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers BioOréa.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies();if(id==='invertebrate-levels'){const w=$('#invert-water-grid'),f=$('#invert-family-panel'),p=$('#invert-difficulty-panel');if(w){w.hidden=false;w.style.display='';}if(f){f.hidden=true;f.style.display='none';f.innerHTML='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}invertWaterFilter='all';invertGroupFilter='all';}}
+function navigate(id){document.body.classList.toggle('terrestrial-theme',['terrestrial-world','terrestrial-directory','terrestrial-species-detail'].includes(id));$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers BioOréa.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies();if(id==='invertebrate-levels'){const w=$('#invert-water-grid'),f=$('#invert-family-panel'),p=$('#invert-difficulty-panel');if(w){w.hidden=false;w.style.display='';}if(f){f.hidden=true;f.style.display='none';f.innerHTML='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}invertWaterFilter='all';invertGroupFilter='all';}}
 function speciesCard(s){const level=s.group==='Invertébrés'?invertebrateDifficulty[s.id]:(s.group==='Plantes et algues'?plantDifficulty[s.id]:(s.water==='freshwater'?freshwaterDifficulty[s.id]:marineDifficulty[s.id]));return '<article class="species"><div class="photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-species-id="'+s.id+'" onerror="resolveFishImage(this)" alt="'+s.name+'" loading="lazy"></div><div class="body"><h3>'+s.name+'</h3><div class="latin">'+s.latin+'</div>'+(level?'<span class="tag difficulty-tag">'+difficultyLabels[level]+'</span>':'')+'<p>'+s.summary+'</p><div class="species-actions"><button data-detail="'+s.id+'">Voir la fiche ↗</button> <button data-fav="'+s.id+'" aria-label="Ajouter aux favoris">'+(favorites.includes(s.id)?'♥':'♡')+'</button>'+(aquariums.length&&s.group!=='Plantes et algues'?'<button class="secondary" data-add-fish="'+s.id+'">＋ Mon aquarium</button>':'')+'</div></div></article>'}
 function showJellyfishCategory(){
  const list=species.filter(item=>item.group==='Méduses');
@@ -1818,6 +1820,9 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
 
 /* Fiches détaillées du monde terrestre */
 .terrestrial-species-links{display:grid;gap:8px;margin-top:12px}.terrestrial-species-link{width:100%;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;text-align:left;padding:11px 12px;border:1px solid #6fbd8a55;border-radius:13px;background:#123c2c;color:#e7f6e9;cursor:pointer;font:inherit}.terrestrial-species-link b{font-size:.78rem;color:#a9e7b7;white-space:nowrap}.terrestrial-topic{padding:8px 10px;color:#d1e8d5;font-size:.9rem;border-bottom:1px solid #ffffff15}.terrestrial-profile{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:22px;align-items:center;margin:18px 0}.terrestrial-profile-photo{position:relative;min-height:230px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#235b3d,#102d22);display:grid;place-items:center}.terrestrial-profile-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.terrestrial-profile-photo span{font-size:5rem;z-index:0}.terrestrial-profile-photo img:not([src=""]){z-index:1}.terrestrial-profile-heading h2{margin:8px 0}.terrestrial-latin{font-style:italic;color:#a9d7b2}.terrestrial-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.terrestrial-stats article,.terrestrial-care-grid article{padding:15px;border:1px solid #80bd8c44;border-radius:15px;background:#123c2caa;display:grid;gap:6px}.terrestrial-stats small{color:#b5d9bc}.terrestrial-stats strong{line-height:1.35}.terrestrial-care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.terrestrial-care-grid h3{margin:0;color:#b8ebc2;font-size:1rem}.terrestrial-care-grid p{margin:0;color:#e0eee2;line-height:1.55}.terrestrial-profile-photo.photo-fallback span{display:block}@media(max-width:650px){.terrestrial-profile{grid-template-columns:1fr}.terrestrial-profile-photo{min-height:190px}.terrestrial-care-grid{grid-template-columns:1fr}.terrestrial-species-link{grid-template-columns:25px 1fr}.terrestrial-species-link b{grid-column:2}}
+
+/* Navigation plein écran du répertoire terrestre, sur le modèle du catalogue poissons */
+.terrestrial-screen{min-height:70vh}.terrestrial-directory-section{margin:28px 0}.terrestrial-directory-section .section-head{margin-bottom:14px}.terrestrial-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.terrestrial-directory-card{padding:0;overflow:hidden;text-align:left;border:1px solid #80bd8c55;border-radius:20px;background:#103727;color:#edf8ee;cursor:pointer;display:flex;flex-direction:column;min-width:0;font:inherit;transition:transform .18s,border-color .18s}.terrestrial-directory-card:hover{transform:translateY(-3px);border-color:#a7e7b5}.terrestrial-directory-photo{height:175px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#2b6944,#102d22)}.terrestrial-directory-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.terrestrial-directory-photo i{font-style:normal;font-size:3.4rem;z-index:0}.terrestrial-directory-copy{padding:14px;display:grid;gap:7px}.terrestrial-directory-copy strong{font-size:1.02rem;line-height:1.3}.terrestrial-directory-copy small{color:#b7d8bd;font-style:italic;min-height:1.1em}.terrestrial-directory-copy b{font-size:.82rem;color:#a9e7b7;margin-top:4px}.terrestrial-profile-photo img{z-index:1}.terrestrial-profile-photo span{z-index:0}.terrestrial-profile-photo.photo-fallback span{display:block}@media(max-width:800px){.terrestrial-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.terrestrial-directory-photo{height:150px}}@media(max-width:440px){.terrestrial-directory-grid{gap:10px}.terrestrial-directory-photo{height:125px}.terrestrial-directory-copy{padding:11px}.terrestrial-directory-copy strong{font-size:.92rem}}
 </style>
 <script id="aquaguide-navigation-fallback">
 /* Navigation prioritaire pour fiabiliser les cartes sur mobile. */
@@ -1910,43 +1915,52 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     "terrarium-desertique":{name:"Terrarium désertique",latin:"Type d’installation",category:"Habitat",size:"À définir selon l’espèce",life:"Installation durable avec entretien régulier",temperature:"Gradient thermique et zone fraîche indispensables",humidity:"Généralement basse, avec besoins spécifiques selon l’espèce",diet:"Sans objet",habitat:"Milieux arides ou semi-arides",behavior:"L’aménagement dépend du mode de vie de l’espèce",care:"Ne pas appliquer une recette unique : UVB, chauffage, substrat et cachettes doivent être choisis selon l’espèce hébergée.",emoji:"🏜️"}
   };
   let activeTerrestrialCategory = null;
-  async function hydrateTerrestrialPhoto(img){
+  let activeTerrestrialCategory = null;
+  const terrestrialProfileIds = {
+    "Gecko léopard":"gecko-leopard","Gecko à crête":"gecko-crete","Pogona (dragon barbu)":"pogona","Serpent des blés":"serpent-ble","Tortue d’Hermann":"tortue-hermann",
+    "Dendrobate tinctorius":"dendrobate-tinctorius","Rainette de White":"rainette-white","Axolotl":"axolotl",
+    "Phidippus regius":"phidippus-regius","Caribena versicolor":"caribena-versicolor","Phasme bâton":"phasme-baton","Mante orchidée (Hymenopus coronatus)":"mante-orchidee",
+    "Iule géant africain":"iule-geant","Porcellio laevis":"porcellio-laevis","Armadillidium vulgare (souche d’élevage)":"armadillidium-vulgare",
+    "Gerbille":"gerbille","Hamster (habitat adapté à son espèce)":"hamster-syrien","Rat domestique":"rat-domestique",
+    "Fittonia":"fittonia","Ficus pumila":"ficus-pumila","Selaginella":"selaginella","Sphaigne (usage adapté)":"sphaigne",
+    "Terrarium tropical humide":"terrarium-tropical","Terrarium désertique ou semi-aride":"terrarium-desertique"
+  };
+  function terrestrialIdFor(item){
+    return terrestrialProfileIds[item]||('extra-'+item.normalize("NFD").replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+  }
+  function ensureTerrestrialProfile(item,category){
+    const id=terrestrialIdFor(item);
+    if(!terrestrialSpeciesProfiles[id])terrestrialSpeciesProfiles[id]={name:item,latin:"Fiche de découverte à compléter",category:category,size:"À documenter selon l’espèce",life:"À documenter",temperature:"À vérifier selon l’espèce",humidity:"À vérifier selon l’espèce",diet:"À vérifier selon l’espèce",habitat:"Informations à compléter",behavior:"Informations à compléter",care:"Les besoins précis doivent être vérifiés dans une source spécialisée avant tout projet de détention.",emoji:"🌿"};
+    return id;
+  }
+  function terrestrialPhotoSearch(img){
     if(!img||img.dataset.loaded==='1')return;
     img.dataset.loaded='1';
-    try{
-      const q=encodeURIComponent((img.dataset.search||'')+' Wikimedia Commons');
-      const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*';
-      const response=await fetch(endpoint);if(!response.ok)throw new Error('Photo indisponible');
-      const result=await response.json();const pages=Object.values(result.query?.pages||{});
-      const src=pages[0]?.imageinfo?.[0]?.thumburl||pages[0]?.imageinfo?.[0]?.url;
+    const q=encodeURIComponent((img.dataset.search||'')+' Wikimedia Commons');
+    const endpoint='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*';
+    fetch(endpoint).then(response=>{if(!response.ok)throw new Error('Photo indisponible');return response.json()}).then(result=>{
+      const pages=Object.values(result.query?.pages||{}),src=pages[0]?.imageinfo?.[0]?.thumburl||pages[0]?.imageinfo?.[0]?.url;
       if(!src)throw new Error('Aucune photo');
       img.src=src;img.style.display='block';
-    }catch(error){img.style.display='none';img.parentElement?.classList.add('photo-fallback')}
-  }
-  function showTerrestrialSpecies(id){
-    const data=terrestrialSpeciesProfiles[id],panel=document.getElementById('terrestrial-category-detail');
-    if(!data||!panel)return;
-    const photoQuery=encodeURIComponent(data.latin);
-    panel.innerHTML='<button class="back" type="button" data-terrestrial-species-back>← Retour à la catégorie</button><div class="eyebrow">Monde terrestre · Fiche détaillée</div><div class="terrestrial-profile"><div class="terrestrial-profile-photo"><img data-search="'+data.latin+'" alt="'+data.name+'" loading="lazy"><span>'+data.emoji+'</span></div><div class="terrestrial-profile-heading"><span class="tag">'+data.category+'</span><h2 class="page-title">'+data.name+'</h2><p class="terrestrial-latin">'+data.latin+'</p><p class="muted">Fiche de découverte et repères de bien-être. Les valeurs exactes doivent toujours être confirmées pour l’espèce et sa provenance.</p></div></div><div class="terrestrial-stats"><article><small>Taille</small><strong>'+data.size+'</strong></article><article><small>Longévité</small><strong>'+data.life+'</strong></article><article><small>Température</small><strong>'+data.temperature+'</strong></article><article><small>Humidité / milieu</small><strong>'+data.humidity+'</strong></article></div><div class="terrestrial-care-grid"><article><h3>🌍 Habitat naturel</h3><p>'+data.habitat+'</p></article><article><h3>🔎 Comportement</h3><p>'+data.behavior+'</p></article><article><h3>🥬 Alimentation / besoins</h3><p>'+data.diet+'</p></article><article><h3>💚 Bien-être et installation</h3><p>'+data.care+'</p></article></div><p class="notice guide-note">Avant tout projet de détention : vérifier la réglementation locale, l’origine légale, les besoins vétérinaires et la capacité à offrir un habitat adapté. Cette fiche est informative et ne remplace pas un avis spécialisé.</p>';
-    const photo=panel.querySelector('.terrestrial-profile-photo img');if(photo)hydrateTerrestrialPhoto(photo);
-    panel.scrollIntoView({behavior:'smooth',block:'start'});
+    }).catch(()=>{img.style.display='none';img.parentElement?.classList.add('photo-fallback')});
   }
   function showTerrestrialCategory(key){
-    const data=terrestrialCatalog[key],panel=document.getElementById('terrestrial-category-detail');
-    if(!data||!panel)return;
+    const data=terrestrialCatalog[key],root=document.getElementById('terrestrialDirectoryContent');
+    if(!data||!root)return;
     activeTerrestrialCategory=key;
-    const profileIds={
-      "Gecko léopard":"gecko-leopard","Gecko à crête":"gecko-crete","Pogona (dragon barbu)":"pogona","Serpent des blés":"serpent-ble","Tortue d’Hermann":"tortue-hermann",
-      "Dendrobate tinctorius":"dendrobate-tinctorius","Rainette de White":"rainette-white","Axolotl":"axolotl",
-      "Phidippus regius":"phidippus-regius","Caribena versicolor":"caribena-versicolor","Phasme bâton":"phasme-baton","Mante orchidée (Hymenopus coronatus)":"mante-orchidee",
-      "Iule géant africain":"iule-geant","Porcellio laevis":"porcellio-laevis","Armadillidium vulgare (souche d’élevage)":"armadillidium-vulgare",
-      "Gerbille":"gerbille","Hamster (habitat adapté à son espèce)":"hamster-syrien","Rat domestique":"rat-domestique",
-      "Fittonia":"fittonia","Ficus pumila":"ficus-pumila","Selaginella":"selaginella","Sphaigne (usage adapté)":"sphaigne",
-      "Terrarium tropical humide":"terrarium-tropical","Terrarium désertique ou semi-aride":"terrarium-desertique"
-    };
-    panel.hidden=false;
-    panel.innerHTML='<button class="back" type="button" data-terrestrial-back>← Toutes les catégories</button><div class="eyebrow">Monde terrestre · Catégorie</div><h2 class="page-title">'+data.title+'</h2><p class="muted">'+data.intro+'</p><div class="terrestrial-subcategory-grid">'+data.groups.map(group=>'<article class="terrestrial-subcategory"><h3>'+group[0]+'</h3><div class="terrestrial-species-links">'+group.slice(1).map(item=>{const id=profileIds[item]||('extra-'+item.normalize("NFD").replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));if(!terrestrialSpeciesProfiles[id])terrestrialSpeciesProfiles[id]={name:item,latin:"Fiche de découverte à compléter",category:data.title,size:"À documenter selon l’espèce",life:"À documenter",temperature:"À vérifier selon l’espèce",humidity:"À vérifier selon l’espèce",diet:"À vérifier selon l’espèce",habitat:"Informations à compléter",behavior:"Informations à compléter",care:"Les besoins précis doivent être vérifiés dans une source spécialisée avant tout projet de détention.",emoji:"🌿"};return '<button type="button" class="terrestrial-species-link" data-terrestrial-species="'+id+'"><span>📄</span>'+item+'<b>Voir la fiche →</b></button>'}).join('')+'</div></article>').join('')+'</div><p class="notice guide-note">'+data.note+'</p>';
-    panel.scrollIntoView({behavior:'smooth',block:'start'});
+    root.innerHTML='<div class="eyebrow">Monde terrestre · Répertoire</div><h1 class="page-title">'+data.title+'</h1><p class="muted">'+data.intro+'</p>'+data.groups.map(group=>'<section class="terrestrial-directory-section"><div class="section-head"><div><div class="eyebrow">Sous-catégorie</div><h2>'+group[0]+'</h2></div><p>'+Math.max(0,group.length-1)+' entrées</p></div><div class="terrestrial-directory-grid">'+group.slice(1).map(item=>{
+      const id=ensureTerrestrialProfile(item,data.title),profile=terrestrialSpeciesProfiles[id];
+      return '<button type="button" class="terrestrial-directory-card" data-terrestrial-species="'+id+'"><span class="terrestrial-directory-photo"><img data-search="'+(profile.latin==='Fiche de découverte à compléter'?item:profile.latin)+'" alt="'+item+'" loading="lazy"><i>'+profile.emoji+'</i></span><span class="terrestrial-directory-copy"><strong>'+item+'</strong><small>'+profile.latin+'</small><b>Voir la fiche →</b></span></button>';
+    }).join('')+'</div></section>').join('')+'<p class="notice guide-note">'+data.note+'</p>';
+    root.querySelectorAll('.terrestrial-directory-photo img').forEach(terrestrialPhotoSearch);
+    navigate('terrestrial-directory');
+  }
+  function showTerrestrialSpecies(id){
+    const data=terrestrialSpeciesProfiles[id],root=document.getElementById('terrestrialSpeciesDetailContent');
+    if(!data||!root)return;
+    root.innerHTML='<div class="eyebrow">Monde terrestre · Fiche espèce</div><div class="terrestrial-profile"><div class="terrestrial-profile-photo"><img data-search="'+(data.latin==='Fiche de découverte à compléter'?data.name:data.latin)+'" alt="'+data.name+'" loading="lazy"><span>'+data.emoji+'</span></div><div class="terrestrial-profile-heading"><span class="tag">'+data.category+'</span><h1 class="page-title">'+data.name+'</h1><p class="terrestrial-latin">'+data.latin+'</p><p class="muted">Fiche de découverte et repères de bien-être. Les valeurs exactes doivent toujours être confirmées pour l’espèce et sa provenance.</p></div></div><div class="terrestrial-stats"><article><small>Taille</small><strong>'+data.size+'</strong></article><article><small>Longévité</small><strong>'+data.life+'</strong></article><article><small>Température</small><strong>'+data.temperature+'</strong></article><article><small>Humidité / milieu</small><strong>'+data.humidity+'</strong></article></div><div class="terrestrial-care-grid"><article><h3>🌍 Habitat naturel</h3><p>'+data.habitat+'</p></article><article><h3>🔎 Comportement</h3><p>'+data.behavior+'</p></article><article><h3>🥬 Alimentation / besoins</h3><p>'+data.diet+'</p></article><article><h3>💚 Bien-être et installation</h3><p>'+data.care+'</p></article></div><p class="notice guide-note">Avant tout projet de détention : vérifier la réglementation locale, l’origine légale, les besoins vétérinaires et la capacité à offrir un habitat adapté. Cette fiche est informative et ne remplace pas un avis spécialisé.</p>';
+    const photo=root.querySelector('.terrestrial-profile-photo img');if(photo)terrestrialPhotoSearch(photo);
+    navigate('terrestrial-species-detail');
   }
   function handleNavigationEvent(event){
     var element=event.target && event.target.nodeType===1 ? event.target : event.target && event.target.parentElement;
@@ -1954,11 +1968,13 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     var terrestrialCategory=element.closest('[data-terrestrial-category]');
     var terrestrialBack=element.closest('[data-terrestrial-back]');
     var terrestrialSpecies=element.closest('[data-terrestrial-species]');
-    var terrestrialSpeciesBack=element.closest('[data-terrestrial-species-back]');
+    var terrestrialDirectoryBack=element.closest('[data-terrestrial-directory-back]');
+    var terrestrialDetailBack=element.closest('[data-terrestrial-detail-back]');
     if(terrestrialCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();showTerrestrialCategory(terrestrialCategory.getAttribute('data-terrestrial-category'));return;}
     if(terrestrialSpecies){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();showTerrestrialSpecies(terrestrialSpecies.getAttribute('data-terrestrial-species'));return;}
-    if(terrestrialSpeciesBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();if(activeTerrestrialCategory)showTerrestrialCategory(activeTerrestrialCategory);return;}
-    if(terrestrialBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();var detail=document.getElementById('terrestrial-category-detail');if(detail){detail.hidden=true;detail.innerHTML='';}document.getElementById('terrestrial-world').scrollIntoView({behavior:'smooth',block:'start'});return;}
+    if(terrestrialDirectoryBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate('terrestrial-world');return;}
+    if(terrestrialDetailBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate('terrestrial-directory');return;}
+    if(terrestrialBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();var detail=document.getElementById('terrestrial-category-detail');if(detail){detail.hidden=true;detail.innerHTML='';}navigate('terrestrial-world');return;}
     var page=element.closest('[data-page]');
     var category=element.closest('[data-category]');
     if(!page && !category) return;

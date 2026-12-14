@@ -175,4 +175,8 @@ Les données et textes de ces ressources ne doivent pas être copiés en bloc. L
 
 ## 8. État de cette livraison
 
-Ce commit ajoute le rapport d'audit et l'inventaire vérifié par lecture du code. Il ne modifie pas encore les données de maintenance des espèces : les 21 fiches d'invertébrés restent volontairement signalées comme incomplètes tant que leurs paramètres et sources propres à chaque espèce n'ont pas été vérifiés. Cela évite de publier des chiffres inventés ou de transformer des valeurs indicatives en règles absolues.
+Après l'audit initial, les 21 fiches d'invertébrés ont été enrichies dans `index.html` : habitat et origine, taille lorsque documentée, alimentation, comportement, reproduction, aménagement, compatibilités, précautions et liens de référence. Les champs chiffrés insuffisamment documentés sont explicitement signalés comme variables ou à confirmer plutôt que complétés par des valeurs inventées. Les 21 fiches utilisent désormais le parcours de détail normal du site.
+
+Le résolveur d'images a également été adapté aux sous-groupes d'invertébrés (escargots, crevettes, crabes, écrevisses et invertébrés récifaux) au lieu d'ajouter systématiquement le mot « fish » à chaque recherche. L'affichage du crédit photo est masqué lorsqu'aucun crédit vérifié n'est fourni.
+
+Cette mise à jour est un enrichissement documentaire, pas une certification taxonomique ou vétérinaire. Les identifications signalées dans les sections précédentes restent à contrôler, et les images proposées automatiquement doivent être vérifiées individuellement avant d'être considérées comme des illustrations exactes.

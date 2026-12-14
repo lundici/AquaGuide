@@ -1223,3 +1223,26 @@ footer strong, footer span { overflow-wrap: anywhere; }
 
 
 
+
+<style id="aquaguide-betta-static-categories">
+/* Les sections Morphologie et Couleurs restent fixes ; seul le contenu de l’accordéon s’affiche au clic. */
+#detailContent .fish-accordion,
+#detailContent .fish-accordion-panel,
+#detailContent .fish-accordion-panel > summary,
+#detailContent .fish-accordion-panel > summary .accordion-chevron,
+#detailContent .fish-accordion .morph-card,
+#detailContent .fish-accordion .morph-card > img,
+#detailContent .fish-accordion .color-chip,
+#detailContent .fish-accordion .color-bubble {
+  animation: none !important;
+  transition: none !important;
+  translate: none !important;
+  rotate: none !important;
+}
+#detailContent .fish-accordion-panel[open] > summary .accordion-chevron {
+  transform: none !important;
+}
+#detailContent .fish-accordion-panel > summary .accordion-chevron {
+  transform: none !important;
+}
+</style>

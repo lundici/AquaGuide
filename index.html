@@ -668,7 +668,7 @@ const content=blocks.map(x=>'<article class="care-card"><h3>'+x[0]+'</h3><p>'+x[
 const sourceHtml=s.sources.map(x=>'<li><a href="'+x.url+'" target="_blank" rel="noopener">'+x.label+' ↗</a></li>').join('');
 const mapQuery=encodeURIComponent(s.origin||s.latin);
 const mapHtml='<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Dans la nature</div><h2>Habitat naturel</h2><p>'+s.origin+'</p></div><div class="habitat-map"><iframe title="Carte de recherche de l’habitat naturel de '+s.name+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q='+mapQuery+'&output=embed"></iframe></div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query='+mapQuery+'" target="_blank" rel="noopener">Explorer la zone sur la carte ↗</a><p class="map-note">La carte localise la région indiquée dans la fiche ; elle ne représente pas encore une carte scientifique précise de répartition.</p></section>';
-$('#detailContent').innerHTML='<div class="fish-profile-hero"><div class="fish-bubble-photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin+' fish')+'" onerror="resolveFishImage(this)" alt="'+s.name+'"></div><div class="fish-profile-title"><div class="eyebrow">'+s.group+'</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p class="muted">'+s.summary+'</p><button class="primary" data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Ajouter à mon aquarium</button>':'')+'<p class="photo-credit">Photo : <a href="'+s.photoLink+'" target="_blank" rel="noopener">'+s.photoCredit+'</a></p></div></div>'+morphHtml+colorsHtml+(s.id==='betta'?'<section class="fish-section betta-3d-section"><div class="fish-section-heading"><div class="eyebrow">En trois dimensions</div><h2>Modèle 3D du Betta splendens</h2><p>Fais glisser pour observer le poisson sous différents angles.</p></div><div class="betta-3d-frame betta-own-viewer"><canvas id="bettaOwnCanvas" aria-label="Modèle 3D original du Betta splendens, manipulable à la souris ou au doigt"></canvas><div class="betta-3d-controls"><button type="button" id="bettaResetView">Recentrer</button><span>Glisse pour tourner · Pince ou molette pour zoomer</span></div><div class="betta-3d-loading" id="betta3dStatus">Chargement du modèle 3D…</div></div><p class="betta-3d-credit">Modèle 3D procédural original créé pour AquaGuide, généré directement dans le navigateur.</p></section>':'')+'<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Bien-être</div><h2>Tout ce dont il a besoin</h2><p>Paramètres et repères de maintenance.</p></div><div class="stats-grid">'+statHtml+'</div><p class="notice">Valeurs indicatives : les besoins peuvent varier selon la souche, l’origine des poissons et les conditions d’élevage. La stabilité de l’eau et l’absence d’ammoniaque et de nitrites sont essentielles.</p><div class="care-grid">'+content+'</div></section>'+mapHtml+'<section class="detail-panel"><h2>Sources et références</h2><ul class="source-list">'+sourceHtml+'</ul></section>';
+$('#detailContent').innerHTML='<div class="fish-profile-hero"><div class="fish-bubble-photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-commons-query="'+encodeURIComponent(s.latin+' fish')+'" onerror="resolveFishImage(this)" alt="'+s.name+'"></div><div class="fish-profile-title"><div class="eyebrow">'+s.group+'</div><h1 class="page-title">'+s.name+'</h1><div class="latin">'+s.latin+'</div><p class="muted">'+s.summary+'</p><button class="primary" data-fav="'+s.id+'">'+(favorites.includes(s.id)?'♥ Dans vos favoris':'♡ Ajouter aux favoris')+'</button>'+(aquariums.length?'<button class="secondary" data-add-fish="'+s.id+'">＋ Ajouter à mon aquarium</button>':'')+'<p class="photo-credit">Photo : <a href="'+s.photoLink+'" target="_blank" rel="noopener">'+s.photoCredit+'</a></p></div></div>'+morphHtml+colorsHtml+(s.id==='betta'?'<section class="fish-section betta-3d-section"><div class="fish-section-heading"><div class="eyebrow">En trois dimensions</div><h2>Modèle 3D du Betta splendens</h2><p>Fais glisser pour observer le poisson sous différents angles.</p></div><div class="betta-3d-frame betta-own-viewer"><canvas id="bettaOwnCanvas" aria-label="Modèle 3D original du Betta splendens, manipulable à la souris ou au doigt"></canvas><div class="betta-3d-controls"><button type="button" id="bettaResetView">Recentrer</button><span>Glisse pour tourner · Pince ou molette pour zoomer</span></div><div class="betta-3d-loading" id="betta3dStatus">Chargement du modèle 3D…</div></div><p class="betta-3d-credit">Modèle 3D original créé pour AquaGuide à partir de la référence photographique de Betta splendens par ErgoSum88 (domaine public, Wikimedia Commons). <a href="https://commons.wikimedia.org/wiki/File:Betta_splendens_male_with_bubble_nest.jpg" target="_blank" rel="noopener">Voir la photo de référence</a>.</p></section>':'')+'<section class="fish-section"><div class="fish-section-heading"><div class="eyebrow">Bien-être</div><h2>Tout ce dont il a besoin</h2><p>Paramètres et repères de maintenance.</p></div><div class="stats-grid">'+statHtml+'</div><p class="notice">Valeurs indicatives : les besoins peuvent varier selon la souche, l’origine des poissons et les conditions d’élevage. La stabilité de l’eau et l’absence d’ammoniaque et de nitrites sont essentielles.</p><div class="care-grid">'+content+'</div></section>'+mapHtml+'<section class="detail-panel"><h2>Sources et références</h2><ul class="source-list">'+sourceHtml+'</ul></section>';
 hydrateFishPhotos($('#detailContent'));navigate('detail')
 }
 function renderAquariums(){const root=$('#aquariumList');root.innerHTML=aquariums.length?aquariums.map((a,i)=>{const residents=(a.inhabitants||[]).map(item=>{const fish=species.find(s=>s.id===item.speciesId);return fish?'<li>'+escapeHtml(fish.name)+(item.count>1?' × '+item.count:'')+'</li>':''}).join('');return '<article class="aqua-card"><div class="tank">🫧</div><h3>'+escapeHtml(a.name)+'</h3><span class="tag">'+escapeHtml(a.type)+'</span><p class="muted">'+(a.volume?escapeHtml(a.volume)+' L · ':'')+escapeHtml(a.dimensions||'Dimensions non renseignées')+'</p>'+(a.notes?'<p>'+escapeHtml(a.notes)+'</p>':'')+'<div class="aqua-inhabitants"><strong>Poissons enregistrés</strong>'+(residents?'<ul>'+residents+'</ul>':'<p class="muted">Aucun poisson ajouté pour le moment.</p>')+'</div><button class="secondary" data-delete-aqua="'+i+'">Supprimer</button></article>'}).join(''):'<div class="empty">Votre espace est encore vide.<br>Ajoutez votre premier aquarium pour commencer votre carnet.</div>'}
@@ -1261,27 +1261,177 @@ footer strong, footer span { overflow-wrap: anywhere; }
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+
 function initBetta3D(){
- const c=document.getElementById('bettaOwnCanvas');if(!c||c.dataset.ready)return;c.dataset.ready='1';
+ const canvas=document.getElementById('bettaOwnCanvas');
+ if(!canvas||canvas.dataset.ready)return;
+ canvas.dataset.ready='1';
  const status=document.getElementById('betta3dStatus');
  try{
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x08283d);
- const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,.7,7.7);
- const renderer=new THREE.WebGLRenderer({canvas:c,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
- scene.add(new THREE.HemisphereLight(0xc9f7ff,0x10243a,2));const light=new THREE.DirectionalLight(0xffe5d2,3);light.position.set(-3,5,6);scene.add(light);const rim=new THREE.DirectionalLight(0x40dfff,2.4);rim.position.set(2,1,-5);scene.add(rim);
- const fish=new THREE.Group();scene.add(fish);const bodyMat=new THREE.MeshPhysicalMaterial({color:0x176f9d,metalness:.25,roughness:.3,clearcoat:.9});const finMat=new THREE.MeshPhysicalMaterial({vertexColors:true,transparent:true,opacity:.68,side:THREE.DoubleSide,roughness:.35,metalness:.15,depthWrite:false});const rayMat=new THREE.LineBasicMaterial({color:0x8cecf0,transparent:true,opacity:.72});const ball=new THREE.SphereGeometry(1,28,20);
- const p=[],ix=[],nr=56,ns=40;for(let i=0;i<=nr;i++){let t=i/nr,x=-1.72+t*3.2,s=Math.pow(Math.sin(Math.PI*t),.72),ry=.075+.47*s,rz=.09+.35*s;for(let j=0;j<=ns;j++){let a=j/ns*Math.PI*2;p.push(x,Math.cos(a)*ry,Math.sin(a)*rz)}}for(let i=0;i<nr;i++)for(let j=0;j<ns;j++){let a=i*(ns+1)+j,b=a+ns+1;ix.push(a,b,a+1,b,b+1,a+1)}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setIndex(ix);geo.computeVertexNormals();fish.add(new THREE.Mesh(geo,bodyMat));
- const belly=new THREE.Mesh(ball,new THREE.MeshPhysicalMaterial({color:0x3695a8,roughness:.4}));belly.position.set(-.15,-.17,0);belly.scale.set(1.05,.28,.31);fish.add(belly);
- const gold=new THREE.MeshStandardMaterial({color:0xe5c18a,metalness:.5}),black=new THREE.MeshStandardMaterial({color:0x071521});
- for(const side of [-1,1]){let g=new THREE.Mesh(ball,bodyMat);g.position.set(.77,.02,side*.29);g.scale.set(.25,.32,.055);fish.add(g);let eye=new THREE.Group();eye.position.set(1.18,.12,side*.29);let iris=new THREE.Mesh(ball,gold);iris.scale.set(.105,.105,.055);eye.add(iris);let pupil=new THREE.Mesh(ball,black);pupil.position.z=side*.04;pupil.scale.set(.06,.065,.03);eye.add(pupil);fish.add(eye)}
- let mouth=new THREE.Mesh(ball,black);mouth.position.set(1.48,-.02,0);mouth.scale.set(.08,.04,.08);fish.add(mouth);
- function fin(name,o,len,spread,a,b){let v=[],co=[],faces=[],A=new THREE.Color(a),B=new THREE.Color(b),na=32,nb=18;for(let i=0;i<=na;i++){let u=i/na;for(let j=0;j<=nb;j++){let w=j/nb,fan=(w-.5)*2;v.push(o[0]+u*len,o[1]+fan*spread*u+Math.sin(u*Math.PI)*.08,o[2]+Math.sin(u*Math.PI)*.13);let cc=A.clone().lerp(B,w*.75+u*.15);co.push(cc.r,cc.g,cc.b)}}for(let i=0;i<na;i++)for(let j=0;j<nb;j++){let q=i*(nb+1)+j,r=q+nb+1;faces.push(q,r,q+1,r,r+1,q+1)}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('color',new THREE.Float32BufferAttribute(co,3));g.setIndex(faces);g.computeVertexNormals();let m=new THREE.Mesh(g,finMat);m.name=name;fish.add(m);let rays=new THREE.Group();for(let k=0;k<=14;k++){let w=k/14,pts=[];for(let q=0;q<=20;q++){let u=q/20,fan=(w-.5)*2;pts.push(new THREE.Vector3(o[0]+u*len,o[1]+fan*spread*u+Math.sin(u*Math.PI)*.08,o[2]+Math.sin(u*Math.PI)*.13+.008))}rays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),rayMat))}fish.add(rays);return m}
- const tail=fin('caudale',[-1.48,0,0],-1.75,.94,0x087cae,0x54e8dc),dorsal=fin('dorsale',[-.82,.28,0],1.25,.48,0x126eae,0x6be2e5),anal=fin('anale',[-.88,-.28,0],1.55,-.62,0x145c9d,0x43cbd5),pelvic=fin('pelviennes',[.92,-.28,.08],.72,-.36,0x0d719e,0xf16b9c),pectoral=fin('pectorales',[.48,-.02,.31],.54,-.3,0x39c6d0,0xf3a0b9);
- const scales=new THREE.InstancedMesh(new THREE.SphereGeometry(.031,8,6),new THREE.MeshStandardMaterial({color:0x9cecf0,metalness:.5,roughness:.3}),140),dummy=new THREE.Object3D();let n=0;for(let row=0;row<5;row++)for(let col=0;col<28;col++){let t= .23+col/27*.58,s=Math.pow(Math.sin(Math.PI*t),.72),a=(row/4-.5)*1.5;dummy.position.set(-1.72+t*3.2,Math.cos(a)*(.075+.47*s),Math.sin(a)*(.09+.35*s));dummy.scale.set(1,.7,.4);dummy.updateMatrix();scales.setMatrixAt(n++,dummy.matrix)}scales.count=n;fish.add(scales);
- let ry=-.25,rx=.08,zoom=7.7,drag=false,lx=0,ly=0,t=0;c.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.008;rx=Math.max(-.8,Math.min(.8,rx+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY});c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false);c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(4.8,Math.min(11,zoom+e.deltaY*.008))},{passive:false});document.getElementById('bettaResetView')?.addEventListener('click',()=>{ry=-.25;rx=.08;zoom=7.7});
- function resize(){let w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}const ro=new ResizeObserver(resize);ro.observe(c);resize();if(status)status.hidden=true;
- function draw(){if(!c.isConnected){ro.disconnect();renderer.dispose();return}t+=.018;tail.rotation.y=Math.sin(t)*.1;dorsal.rotation.z=Math.sin(t*.7)*.025;anal.rotation.z=-Math.sin(t*.8)*.025;pelvic.rotation.y=Math.sin(t*1.4)*.08;pectoral.rotation.y=Math.sin(t*1.7)*.14;fish.rotation.set(rx,ry,0);camera.position.z=zoom;renderer.render(scene,camera);requestAnimationFrame(draw)}draw();
- }catch(e){if(status)status.textContent='Le rendu 3D n’est pas disponible sur cet appareil.';console.error('AquaGuide 3D',e)}
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x061d32);
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);
+  camera.position.set(0,.12,7.1);
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.12;
+  scene.add(new THREE.HemisphereLight(0xd8f5ff,0x10152c,2.1));
+  const key=new THREE.DirectionalLight(0xffe7df,3.1);key.position.set(-3,4,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x438cff,2.8);rim.position.set(2,1,-4);scene.add(rim);
+  const fill=new THREE.PointLight(0xf34d76,1.1,12);fill.position.set(1,-2,3);scene.add(fill);
+
+  const fish=new THREE.Group();scene.add(fish);
+  const bodyMat=new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.24,roughness:.28,clearcoat:1,clearcoatRoughness:.2});
+  const scaleMat=new THREE.MeshStandardMaterial({color:0x9bcfff,metalness:.55,roughness:.27});
+  const finMat=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.88,roughness:.3,metalness:.18,depthWrite:false});
+  const rayMat=new THREE.LineBasicMaterial({color:0x91dfff,transparent:true,opacity:.78});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x081522,roughness:.2});
+  const irisMat=new THREE.MeshStandardMaterial({color:0xb77b43,metalness:.45,roughness:.22});
+  const sphere=new THREE.SphereGeometry(1,32,24);
+
+  // Corps fuselé, tête à gauche et pédoncule caudal à droite.
+  const positions=[],colors=[],indices=[],nx=72,nAround=48;
+  const bodyBlue=new THREE.Color(0x22517c),bodyViolet=new THREE.Color(0x784b87),belly=new THREE.Color(0xc1a7b4);
+  for(let i=0;i<=nx;i++){
+   const t=i/nx,x=-1.58+t*3.02;
+   const profile=Math.pow(Math.max(.001,Math.sin(Math.PI*t)),.62);
+   const headBulge=1+.16*Math.exp(-Math.pow((t-.17)/.13,2));
+   const ry=(.055+.39*profile)*headBulge,rz=(.07+.31*profile)*headBulge;
+   for(let j=0;j<=nAround;j++){
+    const a=j/nAround*Math.PI*2,cy=Math.cos(a),sz=Math.sin(a);
+    positions.push(x,cy*ry,sz*rz);
+    const dorsalMix=(cy+1)/2;
+    const col=bodyViolet.clone().lerp(bodyBlue,dorsalMix*.82);
+    if(cy<-.35)col.lerp(belly,Math.min(.48,(-cy-.35)*.7));
+    colors.push(col.r,col.g,col.b);
+   }
+  }
+  for(let i=0;i<nx;i++)for(let j=0;j<nAround;j++){
+   const a=i*(nAround+1)+j,b=a+nAround+1;
+   indices.push(a,b,a+1,b,b+1,a+1);
+  }
+  const bodyGeo=new THREE.BufferGeometry();
+  bodyGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  bodyGeo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  bodyGeo.setIndex(indices);bodyGeo.computeVertexNormals();
+  fish.add(new THREE.Mesh(bodyGeo,bodyMat));
+
+  // Joues, opercules et bouche.
+  for(const side of [-1,1]){
+   const gill=new THREE.Mesh(sphere,new THREE.MeshPhysicalMaterial({color:0x39769a,metalness:.25,roughness:.32,clearcoat:.8}));
+   gill.position.set(-.79,-.015,side*.275);gill.scale.set(.28,.34,.075);fish.add(gill);
+   const eyeSocket=new THREE.Mesh(sphere,new THREE.MeshStandardMaterial({color:0x17202d}));
+   eyeSocket.position.set(-1.22,.105,side*.245);eyeSocket.scale.set(.135,.14,.07);fish.add(eyeSocket);
+   const iris=new THREE.Mesh(sphere,irisMat);iris.position.set(-1.245,.11,side*.303);iris.scale.set(.091,.096,.035);fish.add(iris);
+   const pupil=new THREE.Mesh(sphere,darkMat);pupil.position.set(-1.26,.112,side*.333);pupil.scale.set(.056,.063,.025);fish.add(pupil);
+   const glint=new THREE.Mesh(sphere,new THREE.MeshBasicMaterial({color:0xffffff}));glint.position.set(-1.28,.148,side*.354);glint.scale.set(.021,.022,.012);fish.add(glint);
+  }
+  const mouth=new THREE.Mesh(sphere,darkMat);mouth.position.set(-1.57,-.025,0);mouth.scale.set(.075,.045,.09);fish.add(mouth);
+
+  // Écailles en petites pastilles posées sur les deux flancs.
+  const scaleGeo=new THREE.SphereGeometry(1,9,7);
+  const scales=new THREE.InstancedMesh(scaleGeo,scaleMat,240);
+  const dummy=new THREE.Object3D();let count=0;
+  for(let row=0;row<6;row++)for(let col=0;col<20;col++){
+   const t=.19+col/19*.67,ang=-1.18+row/5*2.36;
+   const profile=Math.pow(Math.max(.001,Math.sin(Math.PI*t)),.62);
+   const ry=.055+.39*profile,rz=.07+.31*profile;
+   dummy.position.set(-1.58+t*3.02,Math.cos(ang)*ry,Math.sin(ang)*rz);
+   dummy.scale.set(.075,.043,.018);dummy.rotation.z=-.12;dummy.updateMatrix();
+   scales.setMatrixAt(count++,dummy.matrix);
+  }
+  scales.count=count;fish.add(scales);
+
+  // Nageoires en éventail : membrane courbe et rayons séparés.
+  function fan(name,root,length,a0,a1,inner,outer,rayColor){
+   const verts=[],cols=[],faces=[],segments=48,rings=18;
+   const c0=new THREE.Color(inner),c1=new THREE.Color(outer);
+   for(let r=0;r<=rings;r++){
+    const u=r/rings;
+    for(let k=0;k<=segments;k++){
+     const v=k/segments,angle=a0+(a1-a0)*v;
+     const edgeWave=1+.035*Math.sin(v*Math.PI*12)*u;
+     const radius=length*u*edgeWave;
+     const x=root[0]+Math.cos(angle)*radius;
+     const y=root[1]+Math.sin(angle)*radius;
+     const z=root[2]+Math.sin(u*Math.PI)*.11+Math.sin(v*Math.PI*2)*.035*u;
+     verts.push(x,y,z);
+     const color=c0.clone().lerp(c1,Math.min(1,u*.78+Math.abs(v-.5)*.45));
+     cols.push(color.r,color.g,color.b);
+    }
+   }
+   for(let r=0;r<rings;r++)for(let k=0;k<segments;k++){
+    const a=r*(segments+1)+k,b=a+segments+1;
+    faces.push(a,b,a+1,b,b+1,a+1);
+   }
+   const geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+   geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+   geo.setIndex(faces);geo.computeVertexNormals();
+   const membrane=new THREE.Mesh(geo,finMat);membrane.name=name;fish.add(membrane);
+   const rays=new THREE.Group();
+   for(let k=0;k<=22;k++){
+    const v=k/22,angle=a0+(a1-a0)*v,pts=[];
+    for(let q=0;q<=24;q++){
+     const u=q/24,radius=length*u*(1+.035*Math.sin(v*Math.PI*12)*u);
+     pts.push(new THREE.Vector3(root[0]+Math.cos(angle)*radius,root[1]+Math.sin(angle)*radius,root[2]+Math.sin(u*Math.PI)*.11+Math.sin(v*Math.PI*2)*.035*u+.012));
+    }
+    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.48+.25*(1-Math.abs(v-.5)*2)});
+    rays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),material));
+   }
+   fish.add(rays);
+   return membrane;
+  }
+
+  // Queue caudale ample, dorsale et anale allongées, comme sur la photo de référence.
+  const tail=fan('caudale',[1.28,.015,0],1.48,-1.22,1.22,0x173d8d,0x4c9ff5,0xc5d9ff);
+  const dorsal=fan('dorsale',[.18,.285,0],1.12,.18,1.72,0x254b9b,0x6d9cff,0xd5dfff);
+  const anal=fan('anale',[.05,-.245,0],1.28,-1.75,-.22,0x5b214d,0xd13f64,0xffb1b6);
+  const pectoral=fan('pectorale',[-.57,-.015,.30],.53,-1.2,1.15,0x225a9a,0x67b9e7,0xd3f6ff);
+  const pelvic1=fan('pelvienne gauche',[-.98,-.28,.09],.68,-1.8,-.75,0x6c254f,0xe15b76,0xffc0c5);
+  const pelvic2=fan('pelvienne droite',[-.88,-.28,-.09],.62,-2.05,-.95,0x244a8c,0x66a8dc,0xcceaff);
+
+  // Pectorale visible de l'autre côté, pour donner du volume en rotation.
+  const farPectoral=fan('pectorale opposée',[-.57,-.015,-.30],.49,-1.2,1.15,0x225a9a,0x67b9e7,0xd3f6ff);
+
+  let rotY=-.22,rotX=.04,zoom=7.1,dragging=false,lastX=0,lastY=0;
+  canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(!dragging)return;rotY+=(e.clientX-lastX)*.008;rotX=Math.max(-.75,Math.min(.75,rotX+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
+  canvas.addEventListener('pointerup',()=>dragging=false);
+  canvas.addEventListener('pointercancel',()=>dragging=false);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(4.6,Math.min(10.5,zoom+e.deltaY*.008))},{passive:false});
+  document.getElementById('bettaResetView')?.addEventListener('click',()=>{rotY=-.22;rotX=.04;zoom=7.1});
+  function resize(){
+   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  }
+  const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
+  if(status)status.hidden=true;
+  let frame=0;
+  function render(){
+   if(!canvas.isConnected){observer.disconnect();renderer.dispose();return}
+   frame+=.016;
+   tail.rotation.y=Math.sin(frame*.8)*.035;
+   dorsal.rotation.z=Math.sin(frame*.65)*.018;
+   anal.rotation.z=-Math.sin(frame*.7)*.018;
+   pectoral.rotation.y=Math.sin(frame*1.4)*.09;
+   farPectoral.rotation.y=-Math.sin(frame*1.4)*.09;
+   pelvic1.rotation.y=Math.sin(frame*1.5)*.06;
+   pelvic2.rotation.y=-Math.sin(frame*1.5)*.06;
+   fish.rotation.set(rotX,rotY,0);
+   camera.position.z=zoom;
+   renderer.render(scene,camera);
+   requestAnimationFrame(render);
+  }
+  render();
+ }catch(error){
+  if(status)status.textContent='Le rendu 3D n’est pas disponible sur cet appareil.';
+  console.error('AquaGuide 3D',error);
+ }
 }
-const watch=new MutationObserver(()=>{if(document.getElementById('bettaOwnCanvas'))initBetta3D()});watch.observe(document.documentElement,{childList:true,subtree:true});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBetta3D);else initBetta3D();
+const watch=new MutationObserver(()=>{if(document.getElementById('bettaOwnCanvas'))initBetta3D()});
+watch.observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initBetta3D);else initBetta3D();
 </script>

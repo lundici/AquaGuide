@@ -538,7 +538,7 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
   background:
     linear-gradient(90deg,rgba(5,28,20,.88) 0%,rgba(7,38,25,.72) 48%,rgba(7,30,22,.35) 100%),
     linear-gradient(0deg,rgba(3,20,15,.58),transparent 65%),
-    url("https://images.unsplash.com/photo-1517174780709-7ea39b5ce33e?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;
+    url("https://images.unsplash.com/photo-1636525653613-2a3a05c00759?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;
   box-shadow:0 22px 65px #0007;
 }
 #terrestrial-world .back{
@@ -575,6 +575,32 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
  #terrestrial-world{padding:18px;min-height:620px;background-position:center}
  #terrestrial-world .terrestrial-intro{margin-top:58px}
 }
+</style>
+<style id="aquaguide-terrestrial-global-theme">
+body.terrestrial-theme{
+ --bg:#092416;--panel:#103b25;--panel2:#1b5733;--ink:#f4fff5;--muted:#c5e8ce;
+ --cyan:#b9efc2;--teal:#65bd79;--coral:#a6e6a9;--line:#d5f5dc45;--glass:#eaffef16;
+ background:linear-gradient(135deg,rgba(4,26,13,.92),rgba(8,46,23,.82)),url("https://images.unsplash.com/photo-1636525653613-2a3a05c00759?auto=format&fit=crop&w=2000&q=90") center/cover fixed;
+ color:#f4fff5;
+}
+body.terrestrial-theme .topbar{background:rgba(5,35,18,.94);border-bottom-color:#b9efc255}
+body.terrestrial-theme .brand-word{color:#fff}
+body.terrestrial-theme .brand-word span{color:#9be2a7}
+body.terrestrial-theme .navlinks button,
+body.terrestrial-theme .profile-button,
+body.terrestrial-theme .pillbtn{color:#f4fff5}
+body.terrestrial-theme .navlinks button.active,
+body.terrestrial-theme .navlinks button:hover{color:#b7efbd}
+body.terrestrial-theme #terrestrial-world,
+body.terrestrial-theme #terrestrial-world *{color:#f4fff5}
+body.terrestrial-theme #terrestrial-world .eyebrow,
+body.terrestrial-theme #terrestrial-world .terrestrial-intro h2{color:#a9e8ae}
+body.terrestrial-theme #terrestrial-world .back{color:#fff}
+body.terrestrial-theme #terrestrial-world .terrestrial-intro p,
+body.terrestrial-theme #terrestrial-world>.muted{color:#effff0}
+body.terrestrial-theme #terrestrial-world .terrestrial-intro{background:rgba(5,38,18,.76);border-color:#b8eac477}
+body.terrestrial-theme .jelly-logo{filter:drop-shadow(0 0 10px #9be2a799)}
+@media(max-width:700px){body.terrestrial-theme{background-attachment:scroll}}
 </style>
 </head>
 <body>
@@ -941,7 +967,7 @@ let pendingFishId=null;
 aquariums.forEach(a=>{if(!Array.isArray(a.inhabitants))a.inhabitants=[]});
 function save(){localStorage.setItem('aquaguide-aquariums',JSON.stringify(aquariums));localStorage.setItem('aquaguide-favorites',JSON.stringify(favorites))}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function navigate(id){$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers BioOréa.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies();if(id==='invertebrate-levels'){const w=$('#invert-water-grid'),f=$('#invert-family-panel'),p=$('#invert-difficulty-panel');if(w){w.hidden=false;w.style.display='';}if(f){f.hidden=true;f.style.display='none';f.innerHTML='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}invertWaterFilter='all';invertGroupFilter='all';}}
+function navigate(id){document.body.classList.toggle('terrestrial-theme',id==='terrestrial-world');$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers BioOréa.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies();if(id==='invertebrate-levels'){const w=$('#invert-water-grid'),f=$('#invert-family-panel'),p=$('#invert-difficulty-panel');if(w){w.hidden=false;w.style.display='';}if(f){f.hidden=true;f.style.display='none';f.innerHTML='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}invertWaterFilter='all';invertGroupFilter='all';}}
 function speciesCard(s){const level=s.group==='Invertébrés'?invertebrateDifficulty[s.id]:(s.group==='Plantes et algues'?plantDifficulty[s.id]:(s.water==='freshwater'?freshwaterDifficulty[s.id]:marineDifficulty[s.id]));return '<article class="species"><div class="photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-species-id="'+s.id+'" onerror="resolveFishImage(this)" alt="'+s.name+'" loading="lazy"></div><div class="body"><h3>'+s.name+'</h3><div class="latin">'+s.latin+'</div>'+(level?'<span class="tag difficulty-tag">'+difficultyLabels[level]+'</span>':'')+'<p>'+s.summary+'</p><div class="species-actions"><button data-detail="'+s.id+'">Voir la fiche ↗</button> <button data-fav="'+s.id+'" aria-label="Ajouter aux favoris">'+(favorites.includes(s.id)?'♥':'♡')+'</button>'+(aquariums.length&&s.group!=='Plantes et algues'?'<button class="secondary" data-add-fish="'+s.id+'">＋ Mon aquarium</button>':'')+'</div></div></article>'}
 function showJellyfishCategory(){
  const list=species.filter(item=>item.group==='Méduses');

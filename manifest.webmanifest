@@ -12,7 +12,7 @@
   "theme_color": "#031526",
   "icons": [
     {
-      "src": "./assets/biorea-icon.svg",
+      "src": "./assets/aquaguide-logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

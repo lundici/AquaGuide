@@ -1346,21 +1346,21 @@ function initBetta3D(){
   }
   scales.count=count;fish.add(scales);
 
-  // Nageoires en éventail : membrane courbe et rayons séparés.
-  function fan(name,root,length,a0,a1,inner,outer,rayColor){
-   const verts=[],cols=[],faces=[],segments=48,rings=18;
+  // Nageoires anatomiques du Betta Halfmoon : membranes larges, bord arrondi et rayons fins.
+  function fan(name,root,length,a0,a1,inner,outer,rayColor,options={}){
+   const verts=[],cols=[],faces=[],segments=64,rings=24;
    const c0=new THREE.Color(inner),c1=new THREE.Color(outer);
    for(let r=0;r<=rings;r++){
     const u=r/rings;
     for(let k=0;k<=segments;k++){
      const v=k/segments,angle=a0+(a1-a0)*v;
-     const edgeWave=1+.035*Math.sin(v*Math.PI*12)*u;
-     const radius=length*u*edgeWave;
+     const edgeShape=options.halfmoon ? (1-.055*Math.pow(Math.abs(v-.5)*2,4)) : (1+.018*Math.sin(v*Math.PI*10)*u);
+     const radius=length*u*edgeShape;
      const x=root[0]+Math.cos(angle)*radius;
      const y=root[1]+Math.sin(angle)*radius;
-     const z=root[2]+Math.sin(u*Math.PI)*.11+Math.sin(v*Math.PI*2)*.035*u;
+     const z=root[2]+Math.sin(u*Math.PI)*.075+Math.sin(v*Math.PI*2)*.018*u;
      verts.push(x,y,z);
-     const color=c0.clone().lerp(c1,Math.min(1,u*.78+Math.abs(v-.5)*.45));
+     const color=c0.clone().lerp(c1,Math.min(1,.12+u*.72+Math.abs(v-.5)*.24));
      cols.push(color.r,color.g,color.b);
     }
    }
@@ -1374,29 +1374,69 @@ function initBetta3D(){
    geo.setIndex(faces);geo.computeVertexNormals();
    const membrane=new THREE.Mesh(geo,finMat);membrane.name=name;fish.add(membrane);
    const rays=new THREE.Group();
-   for(let k=0;k<=34;k++){
-    const v=k/34,angle=a0+(a1-a0)*v,pts=[];
-    for(let q=0;q<=24;q++){
-     const u=q/24,radius=length*u*(1+.035*Math.sin(v*Math.PI*12)*u);
-     pts.push(new THREE.Vector3(root[0]+Math.cos(angle)*radius,root[1]+Math.sin(angle)*radius,root[2]+Math.sin(u*Math.PI)*.11+Math.sin(v*Math.PI*2)*.035*u+.012));
+   const rayCount=options.halfmoon?46:34;
+   for(let k=0;k<=rayCount;k++){
+    const v=k/rayCount,angle=a0+(a1-a0)*v,pts=[];
+    for(let q=0;q<=28;q++){
+     const u=q/28,edgeShape=options.halfmoon?(1-.055*Math.pow(Math.abs(v-.5)*2,4)):(1+.018*Math.sin(v*Math.PI*10)*u);
+     const radius=length*u*edgeShape;
+     pts.push(new THREE.Vector3(root[0]+Math.cos(angle)*radius,root[1]+Math.sin(angle)*radius,root[2]+Math.sin(u*Math.PI)*.075+Math.sin(v*Math.PI*2)*.018*u+.009));
     }
-    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.42+.38*(1-Math.abs(v-.5)*2)});
+    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.3+.36*(1-Math.abs(v-.5)*2)});
     rays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),material));
    }
    fish.add(rays);
    return membrane;
   }
-
-  // Queue caudale ample, dorsale et anale allongées, comme sur la photo de référence.
-  const tail=fan('caudale',[1.28,.015,0],1.62,-1.55,1.55,0x10247e,0x145dff,0xa9d2ff);
-  const dorsal=fan('dorsale',[.18,.285,0],1.18,.05,1.78,0x10277f,0x185bfa,0xb7d7ff);
-  const anal=fan('anale',[.05,-.245,0],1.35,-1.78,-.12,0x10247e,0x1558ed,0xa7cfff);
-  const pectoral=fan('pectorale',[-.57,-.015,.30],.48,-1.2,1.15,0x173c9a,0x64baff,0xe0f6ff);
-  const pelvic1=fan('pelvienne gauche',[-.98,-.28,.09],.62,-1.8,-.75,0x8c1f46,0xe13d67,0xffc8d2);
-  const pelvic2=fan('pelvienne droite',[-.88,-.28,-.09],.58,-2.05,-.95,0x17418f,0x75caff,0xe2f8ff);
-
-  // Pectorale visible de l'autre côté, pour donner du volume en rotation.
-  const farPectoral=fan('pectorale opposée',[-.57,-.015,-.30],.46,-1.2,1.15,0x173c9a,0x64baff,0xe0f6ff);
+  // Caudale Halfmoon : éventail presque semi-circulaire, bord extérieur doux et régulier.
+  const tail=fan('caudale Halfmoon',[1.24,.012,0],1.48,-1.56,1.56,0x101c72,0x174fff,0xc0e2ff,{halfmoon:true});
+  // Les nageoires dorsale et anale suivent le dos et le ventre, au lieu de former des éventails latéraux.
+  function ribbonFin(name,x0,x1,baseY,reach,direction,inner,outer,rayColor){
+   const verts=[],cols=[],faces=[],steps=56,layers=18;
+   const c0=new THREE.Color(inner),c1=new THREE.Color(outer);
+   function edge(t){
+    const arch=Math.pow(Math.max(0,Math.sin(Math.PI*t)),.62);
+    const wave=.025*Math.sin(t*Math.PI*12);
+    return baseY+direction*(.055+reach*arch+wave);
+   }
+   for(let j=0;j<=layers;j++){
+    const u=j/layers;
+    for(let i=0;i<=steps;i++){
+     const t=i/steps,x=x0+(x1-x0)*t;
+     const y=baseY+(edge(t)-baseY)*u;
+     const z=.018+Math.sin(u*Math.PI)*.09+Math.sin(t*Math.PI*3)*.018*u;
+     verts.push(x,y,z);
+     const color=c0.clone().lerp(c1,.12+u*.72+Math.abs(t-.5)*.2);
+     cols.push(color.r,color.g,color.b);
+    }
+   }
+   for(let j=0;j<layers;j++)for(let i=0;i<steps;i++){
+    const a=j*(steps+1)+i,b=a+steps+1;
+    faces.push(a,a+1,b,a+1,b+1,b);
+   }
+   const geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+   geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+   geo.setIndex(faces);geo.computeVertexNormals();
+   const mesh=new THREE.Mesh(geo,finMat);mesh.name=name;fish.add(mesh);
+   const rays=new THREE.Group();
+   for(let i=0;i<=34;i++){
+    const t=i/34,x=x0+(x1-x0)*t,pts=[];
+    for(let j=0;j<=20;j++){
+     const u=j/20;
+     pts.push(new THREE.Vector3(x,baseY+(edge(t)-baseY)*u,.03+Math.sin(u*Math.PI)*.095));
+    }
+    rays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.38})));
+   }
+   fish.add(rays);
+   return mesh;
+  }
+  const dorsal=ribbonFin('dorsale Halfmoon',-.22,1.22,.30,.78,1,0x111f75,0x1b5bff,0xc4e4ff);
+  const anal=ribbonFin('anale Halfmoon',-.28,1.18,-.30,.88,-1,0x101d70,0x1550e8,0xb7dcff);
+  const pectoral=fan('pectorale',[-.62,-.015,.30],.34,-1.25,1.12,0x173c9a,0x64baff,0xe0f6ff);
+  const pelvic1=fan('pelvienne gauche',[-.98,-.29,.10],.55,-1.82,-.78,0x8c1f46,0xe13d67,0xffc8d2);
+  const pelvic2=fan('pelvienne droite',[-.88,-.29,-.10],.50,-2.05,-.95,0x17418f,0x75caff,0xe2f8ff);
+  const farPectoral=fan('pectorale opposée',[-.62,-.015,-.30],.33,-1.25,1.12,0x173c9a,0x64baff,0xe0f6ff);
 
   let rotY=-.22,rotX=.04,zoom=7.1,dragging=false,lastX=0,lastY=0;
   canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});

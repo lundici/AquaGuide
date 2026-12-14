@@ -10,7 +10,7 @@ Important : cet audit n'est pas une validation vétérinaire ni une expertise ta
 Le tableau `species` contient 56 entrées :
 
 - 35 entrées classées `Poissons` (toutes en eau douce dans les données examinées).
-- 21 entrées classées `Invertébrés` (16 eau douce, 5 marines).
+- 21 entrées classées `Invertébrés` (12 eau douce, 9 marines).
 
 Il n'y a pas d'entrée de poisson marin ni de vertébré aquatique autre qu'un poisson dans le tableau actuel. Les pages de présentation qui parlent de poissons marins ou de vertébrés aquatiques doivent donc être comprises comme des guides généraux, pas comme la preuve que ces groupes sont déjà représentés dans le catalogue.
 

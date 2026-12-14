@@ -773,6 +773,38 @@ function renderOtherCategory(category){
  $('#otherCards').innerHTML=guide.cards.map(card=>'<article class="guide-card"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'"><div class="guide-card-body"><h2>'+escapeHtml(card.title)+'</h2><p>'+escapeHtml(card.desc)+'</p><p class="guide-tip"><strong>À retenir :</strong> '+escapeHtml(card.tip)+'</p></div></article>').join('')||'<div class="empty">Cette rubrique sera enrichie prochainement.</div>';
 }
 
+// Navigation prioritaire en phase capture : évite qu'un autre composant bloque les catégories.
+document.addEventListener('click',function(e){
+ const el=e.target instanceof Element?e.target:null;
+ if(!el)return;
+ const page=el.closest('[data-page]');
+ const category=el.closest('[data-category]');
+ const level=el.closest('[data-difficulty]');
+ if(!page&&!category&&!level)return;
+ if(category){
+  e.preventDefault();e.stopImmediatePropagation();
+  const value=(category.dataset.category||'').trim();
+  if(value==='Poissons d’eau douce')navigate('freshwater-levels');
+  else if(value==='Poissons d’eau de mer'){
+   navigate('catalogue');
+   const type=document.getElementById('typeFilter'),diff=document.getElementById('difficultyFilter'),search=document.getElementById('catalogSearch');
+   if(type)type.value='marine';if(diff)diff.value='all';if(search)search.value='';
+   renderSpecies();
+  } else if(value==='Poissons'||value==='Vertébrés')navigate('fish-categories');
+  else {renderOtherCategory(value);navigate('other');}
+  return;
+ }
+ if(level){
+  e.preventDefault();e.stopImmediatePropagation();
+  navigate('catalogue');
+  const type=document.getElementById('typeFilter'),diff=document.getElementById('difficultyFilter'),search=document.getElementById('catalogSearch');
+  if(type)type.value='freshwater';if(diff)diff.value=level.dataset.difficulty||'all';if(search)search.value='';
+  renderSpecies();return;
+ }
+ if(page){
+  e.preventDefault();e.stopImmediatePropagation();navigate(page.dataset.page);return;
+ }
+},true);
 document.addEventListener('click',e=>{const p=e.target.closest('[data-page]');if(p){e.preventDefault();navigate(p.dataset.page);return}const c=e.target.closest('[data-category]');if(c){e.preventDefault();const category=(c.dataset.category||'').trim();if(category==='Poissons'||category==='Vertébrés'){navigate('fish-categories')}else if(category==='Poissons d’eau douce'){navigate('freshwater-levels')}else if(category==='Poissons d’eau de mer'){navigate('catalogue');$('#typeFilter').value='marine';$('#difficultyFilter').value='all';$('#catalogSearch').value='';renderSpecies()}else{renderOtherCategory(category);navigate('other')}return}const level=e.target.closest('[data-difficulty]');if(level){e.preventDefault();const value=level.dataset.difficulty;navigate('catalogue');$('#typeFilter').value='freshwater';$('#difficultyFilter').value=value;$('#catalogSearch').value='';renderSpecies();return}const d=e.target.closest('[data-detail]');if(d){showDetail(d.dataset.detail);return}const addFish=e.target.closest('[data-add-fish]');if(addFish){openAddFish(addFish.dataset.addFish);return}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderSpecies();renderFavorites();if($('#detail').classList.contains('active'))showDetail(id);toast(favorites.includes(id)?'Ajouté aux favoris':'Retiré des favoris');return}const del=e.target.closest('[data-delete-aqua]');if(del){const i=Number(del.dataset.deleteAqua);if(confirm('Supprimer cet aquarium ?')){aquariums.splice(i,1);save();renderAquariums();toast('Aquarium supprimé')}return}});
 $('#searchBtn').addEventListener('click',()=>{navigate('catalogue');$('#catalogSearch').value=$('#homeSearch').value;renderSpecies()});
 $('#homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});

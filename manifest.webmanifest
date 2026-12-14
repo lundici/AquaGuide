@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "BioOréa — Le monde vivant",
+  "short_name": "BioOréa",
+  "description": "Explorez les espèces et les écosystèmes du monde vivant.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#031526",
+  "theme_color": "#031526",
+  "icons": [
+    {
+      "src": "./assets/biorea-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

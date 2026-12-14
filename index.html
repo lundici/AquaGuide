@@ -508,39 +508,11 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 @media(max-width:480px){.jelly-home-grid{grid-template-columns:1fr}.jelly-home-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.jelly-home-card img{height:100%;min-height:145px}.jelly-home-card span{padding:10px}}
 </style>
 
-<style id="aquaguide-jellyfish-brand-logo">
-.brand{align-items:center;gap:9px}
-.jelly-logo{display:block;width:68px;height:52px;flex:0 0 68px;overflow:visible;filter:drop-shadow(0 0 10px #43dfe577)}
-@media(max-width:380px){.jelly-logo{width:60px;height:46px;flex-basis:60px}}
-</style>
+<style id="aquaguide-waterdrop-brand-logo">.jelly-logo{display:block;width:58px;height:58px;flex:0 0 58px;object-fit:contain;filter:drop-shadow(0 0 10px #43dfe577)}@media(max-width:380px){.jelly-logo{width:52px;height:52px;flex-basis:52px}}</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
-<a class="brand" href="#" data-page="home"><svg class="jelly-logo" viewBox="0 0 80 64" role="img" aria-label="Logo BioOréa — méduse lumineuse">
-<defs>
-  <linearGradient id="biorea-jelly-bell" x1="20" y1="8" x2="57" y2="43" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#8af5ef"/><stop offset=".55" stop-color="#35d1df"/><stop offset="1" stop-color="#1689ad"/>
-  </linearGradient>
-  <linearGradient id="biorea-jelly-tentacles" x1="18" y1="38" x2="61" y2="62" gradientUnits="userSpaceOnUse">
-    <stop stop-color="#8af5ef"/><stop offset="1" stop-color="#36c8d8"/>
-  </linearGradient>
-</defs>
-<!-- Bell: the main, unmistakable jellyfish silhouette -->
-<path d="M12 30C13 15 25 7 39 7C54 7 67 17 68 31C63 36 58 38 52 33C46 39 40 39 34 34C27 40 20 38 12 30Z"
-  fill="url(#biorea-jelly-bell)" stroke="#c5fffb" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M24 19C30 12 42 11 50 16" fill="none" stroke="#efffff" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
-<path d="M17 29C22 32 27 33 33 29C39 34 45 34 52 29C57 33 61 33 66 30" fill="none" stroke="#a9fff5" stroke-width="1.2" opacity=".8"/>
-<!-- Five tentacles start directly at the bell's rim and flow down with distinct rhythms -->
-<g fill="none" stroke="url(#biorea-jelly-tentacles)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M19 35C14 41 21 46 16 52C13 56 14 60 18 62"/>
-  <path d="M29 36C25 42 29 47 27 52C25 57 27 60 29 62"/>
-  <path d="M39 36C45 42 37 47 41 52C45 57 42 60 39 63"/>
-  <path d="M50 35C55 40 49 45 54 50C59 55 56 59 53 62"/>
-  <path d="M61 35C67 40 62 44 66 48C69 52 67 56 64 58"/>
-</g>
-<circle cx="68" cy="13" r="2" fill="#b7fff5" opacity=".9"/>
-<circle cx="72" cy="21" r="1.2" fill="#72e8e7" opacity=".8"/>
-</svg><span class="brand-word">Bio<span>Oréa</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
+<a class="brand" href="#" data-page="home"><img class="jelly-logo" src="./assets/aquaguide-logo.svg" alt="Logo AquaGuide — goutte d’eau et feuille"><span class="brand-word">Bio<span>Oréa</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
 <nav class="navlinks" aria-label="Navigation principale"><button class="active" data-page="home">Accueil</button><button data-page="catalogue">Catalogue</button><button data-page="aquariums">Mes aquariums</button><button data-page="favoris">Favoris</button></nav>
 <button class="pillbtn" data-page="catalogue">Explorer <span aria-hidden="true">↗</span></button>
 </div></header>

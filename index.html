@@ -550,15 +550,17 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  min-height:clamp(520px,72vh,780px);
+  width:calc(100% + 48px);
+  margin-left:-24px;
+  min-height:calc(100svh - 92px);
   padding:clamp(22px,4vw,46px);
-  border:1px solid #d5efc455;
-  border-radius:30px;
+  border:0;
+  border-radius:0;
   background:
     linear-gradient(90deg,rgba(5,28,20,.88) 0%,rgba(7,38,25,.72) 48%,rgba(7,30,22,.35) 100%),
     linear-gradient(0deg,rgba(3,20,15,.58),transparent 65%),
     url("https://images.unsplash.com/photo-1636525653613-2a3a05c00759?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;
-  box-shadow:0 22px 65px #0007;
+  box-shadow:none;
 }
 #terrestrial-world .back{
   color:#f3ffe9;
@@ -590,8 +592,18 @@ main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,
 }
 #terrestrial-world .terrestrial-intro h2{color:#d9f5b8;text-shadow:0 2px 8px #00150d}
 #terrestrial-world .terrestrial-intro p{color:#f0f7e9}
+@media(max-width:800px){
+ #terrestrial-world{
+  width:calc(100% + 34px);
+  margin-left:-17px;
+  min-height:calc(100svh - 92px);
+  padding:18px 17px 90px;
+  background-position:center center;
+ }
+ #terrestrial-world .terrestrial-intro{margin-top:58px}
+}
 @media(max-width:600px){
- #terrestrial-world{padding:18px;min-height:620px;background-position:center}
+ #terrestrial-world{min-height:calc(100svh - 92px)}
  #terrestrial-world .terrestrial-intro{margin-top:58px}
 }
 </style>

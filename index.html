@@ -1965,7 +1965,9 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   function handleNavigationEvent(event){
     var element=event.target && event.target.nodeType===1 ? event.target : event.target && event.target.parentElement;
     if(!element || !element.closest) return;
-    var terrestrialCategory=element.closest('[data-terrestrial-category]');
+    /* Résout aussi les clics issus d’éléments imbriqués ou d’un chemin DOM composé. */
+    var eventPath=typeof event.composedPath==='function'?event.composedPath():[];
+    var terrestrialCategory=element.closest('[data-terrestrial-category]') || eventPath.find(function(node){return node && node.matches && node.matches('[data-terrestrial-category]');});
     var terrestrialBack=element.closest('[data-terrestrial-back]');
     var terrestrialSpecies=element.closest('[data-terrestrial-species]');
     var terrestrialDirectoryBack=element.closest('[data-terrestrial-directory-back]');

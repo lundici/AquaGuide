@@ -1730,55 +1730,40 @@ footer strong, footer span { overflow-wrap: anywhere; }
 
 
 <style id="aquaguide-bubble-contour-motion">
-/* Animation douce des contours : la taille des bulles et leur espacement ne changent pas.
-   Les fiches descriptives des poissons (.species) restent volontairement exclues. */
-@keyframes aquaBubbleContour {
-  0%, 100% { border-radius: 28px 34px 30px 26px / 30px 27px 35px 31px; }
-  25%      { border-radius: 34px 27px 32px 30px / 26px 34px 29px 35px; }
-  50%      { border-radius: 30px 32px 26px 36px / 35px 29px 32px 26px; }
-  75%      { border-radius: 26px 36px 34px 28px / 31px 35px 26px 33px; }
+/* Contours organiques plus rapides, avec des déformations irrégulières. */
+@keyframes aquaBubbleContourFast {
+  0%   { border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%; border-color:#b9fff4d9; box-shadow:inset 0 0 20px #d8ffff42,0 0 8px #42d8d755; }
+  13%  { border-radius: 49% 51% 42% 58% / 59% 39% 61% 41%; border-color:#e0fffb; box-shadow:inset 0 0 28px #d8ffff62,0 0 17px #42d8d799; }
+  29%  { border-radius: 38% 62% 59% 41% / 43% 64% 36% 57%; border-color:#75f5e9; box-shadow:inset 0 0 16px #d8ffff38,0 0 10px #42d8d766; }
+  46%  { border-radius: 57% 43% 36% 64% / 62% 44% 56% 38%; border-color:#d7fffb; box-shadow:inset 0 0 32px #d8ffff70,0 0 20px #42d8d9aa; }
+  63%  { border-radius: 42% 58% 65% 35% / 37% 56% 44% 63%; border-color:#7df8ed; box-shadow:inset 0 0 18px #d8ffff48,0 0 12px #42d8d988; }
+  81%  { border-radius: 66% 34% 43% 57% / 54% 35% 65% 46%; border-color:#eaffff; box-shadow:inset 0 0 30px #d8ffff68,0 0 19px #42d8d9aa; }
+  100% { border-radius: 62% 38% 55% 45% / 45% 58% 42% 55%; border-color:#b9fff4d9; box-shadow:inset 0 0 20px #d8ffff42,0 0 8px #42d8d755; }
 }
-.category-grid > .category,
-.freshwater-level-grid .difficulty-category,
-.feature,
-.aqua-card,
-.morph-card,
-.color-chip,
-.stat,
-.care-card {
-  animation: aquaBubbleContour 6s ease-in-out infinite;
-  will-change: border-radius;
+#home .category-section .category-grid > button.category:before,
+.category-grid > .category:before,
+.freshwater-level-grid .difficulty-category:before {
+  animation: aquaBubbleContourFast 2.15s cubic-bezier(.45,0,.55,1) infinite !important;
+  border-width: 2px;
+  will-change: border-radius, border-color, box-shadow;
 }
-.category-grid > .category:nth-child(3n),
-.freshwater-level-grid .difficulty-category:nth-child(3n),
-.feature:nth-child(3n),
-.aqua-card:nth-child(3n),
-.morph-card:nth-child(3n),
-.color-chip:nth-child(3n),
-.stat:nth-child(3n),
-.care-card:nth-child(3n) {
-  animation-delay: -3.7s;
+#home .category-section .category-grid > button.category:nth-child(2n):before,
+.category-grid > .category:nth-child(2n):before,
+.freshwater-level-grid .difficulty-category:nth-child(2n):before {
+  animation-duration: 1.75s !important;
+  animation-delay: -.83s !important;
 }
-.category-grid > .category:nth-child(3n + 1),
-.freshwater-level-grid .difficulty-category:nth-child(3n + 1),
-.feature:nth-child(3n + 1),
-.aqua-card:nth-child(3n + 1),
-.morph-card:nth-child(3n + 1),
-.color-chip:nth-child(3n + 1),
-.stat:nth-child(3n + 1),
-.care-card:nth-child(3n + 1) {
-  animation-delay: -7.1s;
+#home .category-section .category-grid > button.category:nth-child(3n):before,
+.category-grid > .category:nth-child(3n):before,
+.freshwater-level-grid .difficulty-category:nth-child(3n):before {
+  animation-duration: 2.45s !important;
+  animation-delay: -1.3s !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .category-grid > .category,
-  .freshwater-level-grid .difficulty-category,
-  .feature,
-  .aqua-card,
-  .morph-card,
-  .color-chip,
-  .stat,
-  .care-card {
-    animation: none;
+  #home .category-section .category-grid > button.category:before,
+  .category-grid > .category:before,
+  .freshwater-level-grid .difficulty-category:before {
+    animation: none !important;
     will-change: auto;
   }
 }

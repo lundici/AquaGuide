@@ -1773,3 +1773,59 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
  body.terrestrial-theme:before{background-attachment:scroll!important}
 }
 </style>
+<script id="aquaguide-navigation-fallback">
+/* Navigation prioritaire pour fiabiliser les cartes sur mobile. */
+(function(){
+  function openPage(id){
+    document.querySelectorAll('.page').forEach(function(page){page.classList.remove('active');});
+    var target=document.getElementById(id)||document.getElementById('other');
+    if(target) target.classList.add('active');
+    document.body.classList.toggle('terrestrial-theme',id==='terrestrial-world');
+    document.querySelectorAll('[data-page]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-page')===id);
+    });
+    if(id==='catalogue' && typeof renderSpecies==='function') renderSpecies();
+    if(id==='aquariums' && typeof renderAquariums==='function') renderAquariums();
+    if(id==='favoris' && typeof renderFavorites==='function') renderFavorites();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('click',function(event){
+    var element=event.target && event.target.nodeType===1 ? event.target : event.target && event.target.parentElement;
+    if(!element || !element.closest) return;
+    var page=element.closest('[data-page]');
+    var category=element.closest('[data-category]');
+    if(!page && !category) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    if(page){
+      var pageId=page.getAttribute('data-page');
+      try{if(typeof navigate==='function') navigate(pageId);else openPage(pageId);}
+      catch(error){openPage(pageId);}
+      return;
+    }
+    var value=(category.getAttribute('data-category')||'').trim();
+    var destination='other';
+    if(value==='Méduses'){
+      if(typeof showJellyfishCategory==='function'){
+        try{showJellyfishCategory();return;}catch(error){}
+      }
+      if(typeof renderOtherCategory==='function') renderOtherCategory(value);
+    }else if(value==='Plantes et algues'){
+      destination='plant-levels';
+      if(typeof plantCo2Filter!=='undefined') plantCo2Filter='all';
+      var grid=document.getElementById('plant-co2-grid');
+      var panel=document.getElementById('plant-difficulty-panel');
+      if(grid){grid.hidden=false;grid.style.display='';}
+      if(panel){panel.hidden=true;panel.style.display='none';panel.innerHTML='';}
+    }else if(value==='Poissons d’eau douce') destination='freshwater-levels';
+    else if(value==='Poissons d’eau de mer') destination='marine-levels';
+    else if(value==='Invertébrés') destination='invertebrate-levels';
+    else if(value==='Poissons' || value==='Vertébrés') destination='fish-categories';
+    else if(typeof renderOtherCategory==='function') renderOtherCategory(value);
+    try{if(typeof navigate==='function') navigate(destination);else openPage(destination);}
+    catch(error){openPage(destination);}
+  },true);
+})();
+</script>
+

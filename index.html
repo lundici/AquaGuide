@@ -801,7 +801,8 @@ async function resolveFishImage(img){
  const fish=species.find(s=>s.id===id);if(!fish)return;
  img.dataset.photoLookup='1';
  try{
-  const imageTerm=fish.group==='Invertébrés'?({snails:'snail',shrimp:'shrimp',crabs:'crab',crayfish:'crayfish',reef:({ 'benitier-maxima':'giant clam','etoile-linckia':'sea star','oursin-boule':'sea urchin','anemone-bulle':'sea anemone','corail-marteau':'coral' }[fish.id]||'marine invertebrate')}[fish.subgroup]||'invertebrate'): 'fish';\n  const q=encodeURIComponent(fish.latin+' '+imageTerm);
+  const imageTerm=fish.group==='Invertébrés'?({snails:'snail',shrimp:'shrimp',crabs:'crab',crayfish:'crayfish',reef:({ 'benitier-maxima':'giant clam','etoile-linckia':'sea star','oursin-boule':'sea urchin','anemone-bulle':'sea anemone','corail-marteau':'coral' }[fish.id]||'marine invertebrate')}[fish.subgroup]||'invertebrate'): 'fish';
+  const q=encodeURIComponent(fish.latin+' '+imageTerm);
   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=900&format=json&origin=*';
   const response=await fetch(url);if(!response.ok)throw new Error('Photo indisponible');
   const data=await response.json();const pages=Object.values(data.query?.pages||{});const src=pages[0]?.imageinfo?.[0]?.thumburl||pages[0]?.imageinfo?.[0]?.url;

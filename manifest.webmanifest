@@ -12,10 +12,16 @@
   "theme_color": "#031526",
   "icons": [
     {
-      "src": "./assets/aquaguide-logo.svg?v=2",
+      "src": "./assets/aquaguide-icon-180.png?v=3",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/aquaguide-logo.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

@@ -1030,6 +1030,15 @@ document.addEventListener('click',function(e){
  if(category){
   e.preventDefault();e.stopImmediatePropagation();
   const value=(category.dataset.category||'').trim();
+  if(value==='Méduses'){
+   const jellySpecies=species.filter(item=>item.group==='Méduses');
+   $('#otherTitle').textContent='Méduses';
+   $('#otherText').textContent='Découvrez les espèces de méduses et ouvrez leur fiche détaillée pour consulter leur morphologie, leurs couleurs et leurs besoins spécifiques.';
+   $('#otherCards').innerHTML=jellySpecies.map(item=>speciesCard(item)).join('')||'<div class="empty">Les fiches des méduses seront bientôt disponibles.</div>';
+   hydrateFishPhotos($('#otherCards'));
+   navigate('other');
+   return;
+  }
   if(value==='Plantes et algues'){plantCo2Filter='all';const g=$('#plant-co2-grid'),p=$('#plant-difficulty-panel');if(g){g.hidden=false;g.style.display='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}navigate('plant-levels');return;}
   else if(value==='Poissons d’eau douce')navigate('freshwater-levels');
   else if(value==='Poissons d’eau de mer'){navigate('marine-levels');} else if(value==='Invertébrés'){navigate('invertebrate-levels');} else if(value==='Poissons'||value==='Vertébrés')navigate('fish-categories');

@@ -1245,4 +1245,20 @@ footer strong, footer span { overflow-wrap: anywhere; }
 #detailContent .fish-accordion-panel > summary .accordion-chevron {
   transform: none !important;
 }
+/* Neutralise aussi les déplacements déclenchés au survol ou à l’ouverture. */
+#detailContent .fish-accordion,
+#detailContent .fish-accordion *,
+#detailContent .fish-accordion *::before,
+#detailContent .fish-accordion *::after {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+}
+/* Le modèle 3D reste placé après les deux rubriques Morphologie et Couleurs. */
+#detailContent .betta-3d-section {
+  animation: none !important;
+  transform: none !important;
+}
 </style>

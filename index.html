@@ -1284,16 +1284,16 @@ function initBetta3D(){
 
   const fish=new THREE.Group();scene.add(fish);
   const bodyMat=new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.24,roughness:.28,clearcoat:1,clearcoatRoughness:.2});
-  const scaleMat=new THREE.MeshStandardMaterial({color:0x9bcfff,metalness:.55,roughness:.27});
+  const scaleMat=new THREE.MeshStandardMaterial({color:0x579bff,metalness:.62,roughness:.22});
   const finMat=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.88,roughness:.3,metalness:.18,depthWrite:false});
-  const rayMat=new THREE.LineBasicMaterial({color:0x91dfff,transparent:true,opacity:.78});
+  const rayMat=new THREE.LineBasicMaterial({color:0x9fcaff,transparent:true,opacity:.82});
   const darkMat=new THREE.MeshStandardMaterial({color:0x081522,roughness:.2});
   const irisMat=new THREE.MeshStandardMaterial({color:0xb77b43,metalness:.45,roughness:.22});
   const sphere=new THREE.SphereGeometry(1,32,24);
 
   // Corps fuselé, tête à gauche et pédoncule caudal à droite.
   const positions=[],colors=[],indices=[],nx=72,nAround=48;
-  const bodyBlue=new THREE.Color(0x22517c),bodyViolet=new THREE.Color(0x784b87),belly=new THREE.Color(0xc1a7b4);
+  const bodyBlue=new THREE.Color(0x123fd0),bodyViolet=new THREE.Color(0x071c79),belly=new THREE.Color(0x183a9a);
   for(let i=0;i<=nx;i++){
    const t=i/nx,x=-1.58+t*3.02;
    const profile=Math.pow(Math.max(.001,Math.sin(Math.PI*t)),.62);
@@ -1372,13 +1372,13 @@ function initBetta3D(){
    geo.setIndex(faces);geo.computeVertexNormals();
    const membrane=new THREE.Mesh(geo,finMat);membrane.name=name;fish.add(membrane);
    const rays=new THREE.Group();
-   for(let k=0;k<=22;k++){
+   for(let k=0;k<=34;k++){
     const v=k/22,angle=a0+(a1-a0)*v,pts=[];
     for(let q=0;q<=24;q++){
      const u=q/24,radius=length*u*(1+.035*Math.sin(v*Math.PI*12)*u);
      pts.push(new THREE.Vector3(root[0]+Math.cos(angle)*radius,root[1]+Math.sin(angle)*radius,root[2]+Math.sin(u*Math.PI)*.11+Math.sin(v*Math.PI*2)*.035*u+.012));
     }
-    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.48+.25*(1-Math.abs(v-.5)*2)});
+    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.55+.3*(1-Math.abs(v-.5)*2)});
     rays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),material));
    }
    fish.add(rays);
@@ -1386,15 +1386,15 @@ function initBetta3D(){
   }
 
   // Queue caudale ample, dorsale et anale allongées, comme sur la photo de référence.
-  const tail=fan('caudale',[1.28,.015,0],1.48,-1.22,1.22,0x173d8d,0x4c9ff5,0xc5d9ff);
-  const dorsal=fan('dorsale',[.18,.285,0],1.12,.18,1.72,0x254b9b,0x6d9cff,0xd5dfff);
-  const anal=fan('anale',[.05,-.245,0],1.28,-1.75,-.22,0x5b214d,0xd13f64,0xffb1b6);
-  const pectoral=fan('pectorale',[-.57,-.015,.30],.53,-1.2,1.15,0x225a9a,0x67b9e7,0xd3f6ff);
-  const pelvic1=fan('pelvienne gauche',[-.98,-.28,.09],.68,-1.8,-.75,0x6c254f,0xe15b76,0xffc0c5);
-  const pelvic2=fan('pelvienne droite',[-.88,-.28,-.09],.62,-2.05,-.95,0x244a8c,0x66a8dc,0xcceaff);
+  const tail=fan('caudale',[1.28,.015,0],1.62,-1.55,1.55,0x10247e,0x145dff,0xa9d2ff);
+  const dorsal=fan('dorsale',[.18,.285,0],1.18,.05,1.78,0x10277f,0x185bfa,0xb7d7ff);
+  const anal=fan('anale',[.05,-.245,0],1.35,-1.78,-.12,0x10247e,0x1558ed,0xa7cfff);
+  const pectoral=fan('pectorale',[-.57,-.015,.30],.48,-1.2,1.15,0x173c9a,0x64baff,0xe0f6ff);
+  const pelvic1=fan('pelvienne gauche',[-.98,-.28,.09],.62,-1.8,-.75,0x8c1f46,0xe13d67,0xffc8d2);
+  const pelvic2=fan('pelvienne droite',[-.88,-.28,-.09],.58,-2.05,-.95,0x17418f,0x75caff,0xe2f8ff);
 
   // Pectorale visible de l'autre côté, pour donner du volume en rotation.
-  const farPectoral=fan('pectorale opposée',[-.57,-.015,-.30],.49,-1.2,1.15,0x225a9a,0x67b9e7,0xd3f6ff);
+  const farPectoral=fan('pectorale opposée',[-.57,-.015,-.30],.46,-1.2,1.15,0x173c9a,0x64baff,0xe0f6ff);
 
   let rotY=-.22,rotX=.04,zoom=7.1,dragging=false,lastX=0,lastY=0;
   canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});

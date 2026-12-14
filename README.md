@@ -1,19 +1,25 @@
-# AquaGuide
+# BioOréa
 
-Prototype web responsive de l'application AquaGuide, conçu à partir du cahier des charges V2 et du complément V3.
+Application Web responsive de découverte du monde vivant, publiée avec GitHub Pages.
 
-## Lancer le site
-Ouvrir `index.html` dans un navigateur moderne. Aucun outil de compilation n'est nécessaire.
+## Ouvrir l’application
+- Site publié : https://lundici.github.io/AquaGuide/
+- Pour le développement local, servir le dossier avec un serveur HTTP local (le mode hors ligne et l’installation nécessitent HTTPS ou localhost).
 
-## Publication avec GitHub Pages
-Dans le dépôt, ouvrir **Settings → Pages**, choisir **Deploy from a branch**, sélectionner **main** et le dossier **/(root)**, puis enregistrer. GitHub Pages indiquera ensuite l'URL publique du site.
+## Installer sur l’écran d’accueil
+- **Android / Chrome** : ouvrir le site, puis utiliser « Installer l’application » ou « Ajouter à l’écran d’accueil » dans le menu du navigateur.
+- **iPhone / iPad** : ouvrir le site dans Safari, toucher **Partager**, puis **Sur l’écran d’accueil**.
 
-## Fonctionnalités présentes
-- Accueil mobile-first bleu nuit avec catégories illustrées.
-- Catalogue de 43 poissons d’eau douce et d’eau de mer, avec recherche, photos et fiches détaillées.
-- Paramètres d’eau, tailles, comportements, alimentation, compatibilité, morphologies et couleurs pour les nouvelles fiches.
-- Fiches détaillées Betta, Guppy, Discus et nouvelles espèces marines et d’eau douce.
-- Gestion locale de plusieurs aquariums et des favoris.
+BioOréa comprend un manifeste Web et un service worker pour permettre l’installation et mettre en cache la structure de l’application. La première visite nécessite une connexion Internet ; certaines images et ressources externes peuvent rester indisponibles hors ligne.
 
-## Limites
-Les fiches sont des exemples de structure, pas une base de maintenance validée. Les paramètres et recommandations restent en attente de sources vérifiées. Aquariums et favoris sont conservés dans le navigateur, sans compte ni synchronisation. Les images de catégories sont chargées depuis Unsplash. L'identification photo et le conseiller de peuplement ne sont pas encore implémentés.
+## Profil et données
+Le profil proposé utilise uniquement un pseudo enregistré dans le navigateur. Il ne s’agit pas d’une authentification : aucun mot de passe, aucune adresse e-mail et aucune synchronisation entre appareils. Les aquariums et favoris sont aussi conservés localement.
+
+## Fonctionnalités
+- Univers aquatique et terrestre.
+- Catalogue d’espèces, recherche et fiches détaillées.
+- Gestion locale des aquariums et des favoris.
+- Interface responsive pour téléphone, tablette et ordinateur.
+
+## Publication GitHub Pages
+Dans **Settings → Pages**, sélectionner **Deploy from a branch**, choisir la branche et le dossier racine correspondant au déploiement souhaité.

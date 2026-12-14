@@ -1730,22 +1730,34 @@ footer strong, footer span { overflow-wrap: anywhere; }
 
 
 <style id="aquaguide-bubble-contour-motion">
-/* Contours très visibles : morphing ample, légère rotation et halo pulsé. */
-@keyframes aquaBubbleContourFast {
-  0%   { border-radius: 68% 32% 61% 39% / 38% 64% 36% 62%; transform:rotate(0deg) scale(.98); border-color:#8fffee; box-shadow:inset 0 0 18px #d8ffff55,0 0 8px #42d8d988; }
-  14%  { border-radius: 35% 65% 42% 58% / 66% 31% 69% 34%; transform:rotate(5deg) scale(1.035); border-color:#efffff; box-shadow:inset 0 0 34px #d8ffff88,0 0 22px #42d8d9dd; }
-  31%  { border-radius: 62% 38% 31% 69% / 42% 70% 30% 58%; transform:rotate(-4deg) scale(.99); border-color:#52e9dc; box-shadow:inset 0 0 14px #d8ffff55,0 0 12px #42d8d9aa; }
-  49%  { border-radius: 29% 71% 67% 33% / 70% 39% 61% 30%; transform:rotate(6deg) scale(1.045); border-color:#ffffff; box-shadow:inset 0 0 38px #d8ffff99,0 0 26px #42d8d9ee; }
-  67%  { border-radius: 73% 27% 39% 61% / 31% 59% 41% 69%; transform:rotate(-5deg) scale(.985); border-color:#5ff2e5; box-shadow:inset 0 0 16px #d8ffff66,0 0 15px #42d8d9bb; }
-  84%  { border-radius: 39% 61% 72% 28% / 63% 30% 70% 37%; transform:rotate(4deg) scale(1.03); border-color:#efffff; box-shadow:inset 0 0 34px #d8ffff88,0 0 23px #42d8d9dd; }
-  100% { border-radius: 68% 32% 61% 39% / 38% 64% 36% 62%; transform:rotate(0deg) scale(.98); border-color:#8fffee; box-shadow:inset 0 0 18px #d8ffff55,0 0 8px #42d8d988; }
+/* Le contenu des bulles reste immobile ; seul le liseré extérieur se déforme. */
+@keyframes aquaBubbleContourOnly {
+  0%   { border-radius:68% 32% 61% 39% / 38% 64% 36% 62%; border-color:#8fffee; box-shadow:0 0 8px #42d8d988; }
+  14%  { border-radius:35% 65% 42% 58% / 66% 31% 69% 34%; border-color:#efffff; box-shadow:0 0 22px #42d8d9dd; }
+  31%  { border-radius:62% 38% 31% 69% / 42% 70% 30% 58%; border-color:#52e9dc; box-shadow:0 0 12px #42d8d9aa; }
+  49%  { border-radius:29% 71% 67% 33% / 70% 39% 61% 30%; border-color:#ffffff; box-shadow:0 0 26px #42d8d9ee; }
+  67%  { border-radius:73% 27% 39% 61% / 31% 59% 41% 69%; border-color:#5ff2e5; box-shadow:0 0 15px #42d8d9bb; }
+  84%  { border-radius:39% 61% 72% 28% / 63% 30% 70% 37%; border-color:#efffff; box-shadow:0 0 23px #42d8d9dd; }
+  100% { border-radius:68% 32% 61% 39% / 38% 64% 36% 62%; border-color:#8fffee; box-shadow:0 0 8px #42d8d988; }
 }
+/* On neutralise les animations appliquées aux bulles elles-mêmes et à leur image intérieure. */
+#home .category-section .category-grid > button.category,
+#home .category-section .category-grid > button.category img,
+.category-grid > .category,
+.category-grid > .category img,
+.freshwater-level-grid .difficulty-category,
+.freshwater-level-grid .difficulty-category img {
+  animation: none !important;
+  transform: none !important;
+}
+/* Animation réservée au contour pseudo-élément : aucun déplacement ni zoom. */
 #home .category-section .category-grid > button.category:before,
 .category-grid > .category:before,
 .freshwater-level-grid .difficulty-category:before {
-  animation: aquaBubbleContourFast 1.35s cubic-bezier(.45,0,.55,1) infinite !important;
+  animation: aquaBubbleContourOnly 1.35s cubic-bezier(.45,0,.55,1) infinite !important;
   border-width: 3px !important;
-  will-change: border-radius, border-color, box-shadow, transform;
+  transform: none !important;
+  will-change: border-radius, border-color, box-shadow;
 }
 #home .category-section .category-grid > button.category:nth-child(2n):before,
 .category-grid > .category:nth-child(2n):before,

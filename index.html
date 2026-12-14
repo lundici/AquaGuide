@@ -982,9 +982,25 @@ function renderOtherCategory(category){
  const guide=aquaticGuides[category]||{title:category,intro:'Cette rubrique rassemble des repères pour découvrir cet univers aquatique.',cards:[]};
  $('#otherTitle').textContent=guide.title;
  $('#otherText').textContent=guide.intro;
- $('#otherCards').innerHTML=guide.cards.map(card=>'<article class="guide-card"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'" onerror="this.style.display=\'none\'"><div class="guide-card-body"><h2>'+escapeHtml(card.title)+'</h2><p>'+escapeHtml(card.desc)+'</p>'+(card.imageCredit?'<p class="guide-credit">'+escapeHtml(card.imageCredit)+'</p>':'')+(card.appearance?'<section class="jelly-info"><h3>🫧 Morphologie</h3><p>'+escapeHtml(card.appearance)+'</p></section>':'')+(card.colors?'<section class="jelly-info"><h3>🎨 Couleurs</h3><p>'+escapeHtml(card.colors)+'</p></section>':'')+(card.habitat?'<section class="jelly-info"><h3>🌊 Habitat naturel</h3><p>'+escapeHtml(card.habitat)+'</p></section>':'')+(card.maintenance?'<section class="jelly-info"><h3>🏠 Conditions de maintien</h3><p>'+escapeHtml(card.maintenance)+'</p></section>':'')+(card.conditions?'<section class="jelly-info"><h3>🌡️ Paramètres et précautions</h3><p>'+escapeHtml(card.conditions)+'</p></section>':'')+(card.feeding?'<section class="jelly-info"><h3>🍽️ Alimentation</h3><p>'+escapeHtml(card.feeding)+'</p></section>':'')+(card.difficulty?'<section class="jelly-info"><h3>📘 Niveau de maintenance</h3><p>'+escapeHtml(card.difficulty)+'</p></section>':'')+'<p class="guide-tip"><strong>À retenir :</strong> '+escapeHtml(card.tip)+'</p>'+(card.sources&&card.sources.length?'<div class="jelly-sources"><strong>Sources et crédits</strong><ul>'+card.sources.map(source=>'<li><a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.label)+'</a></li>').join('')+'</ul></div>':'')+'</div></article>').join('')||'<div class="empty">Cette rubrique sera enrichie prochainement.</div>';
+ if(category==='Méduses'){
+  $('#otherCards').innerHTML=guide.cards.map((card,index)=>'<article class="guide-card jelly-species-tile"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'" onerror="this.style.display=\\'none\\'"><div class="guide-card-body"><h2>'+escapeHtml(card.title)+'</h2><button class="primary" type="button" data-jellyfish-index="'+index+'">Ouvrir la fiche de l’espèce ↗</button></div></article>').join('')||'<div class="empty">Cette rubrique sera enrichie prochainement.</div>';
+  return;
+ }
+ $('#otherCards').innerHTML=guide.cards.map(card=>'<article class="guide-card"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'" onerror="this.style.display=\\'none\\'"><div class="guide-card-body"><h2>'+escapeHtml(card.title)+'</h2><p>'+escapeHtml(card.desc)+'</p></div></article>').join('')||'<div class="empty">Cette rubrique sera enrichie prochainement.</div>';
+}
+function showJellyfishSheet(index){
+ const guide=aquaticGuides['Méduses'],card=guide&&guide.cards[index];if(!card)return;
+ const info=(icon,title,value)=>value?'<section class="jelly-info"><h3>'+icon+' '+title+'</h3><p>'+escapeHtml(value)+'</p></section>':'';
+ $('#otherTitle').textContent=card.title;
+ $('#otherText').textContent='Fiche détaillée de cette espèce.';
+ $('#otherCards').innerHTML='<button class="back" type="button" data-jellyfish-back>← Retour aux méduses</button><article class="guide-card jelly-species-sheet"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'"><div class="guide-card-body"><p>'+escapeHtml(card.desc)+'</p>'+(card.imageCredit?'<p class="guide-credit">'+escapeHtml(card.imageCredit)+'</p>':'')+info('🫧','Morphologie',card.appearance)+info('🎨','Couleurs',card.colors)+info('🌊','Habitat naturel',card.habitat)+info('🏠','Conditions de maintien',card.maintenance)+info('🌡️','Paramètres et précautions',card.conditions)+info('🍽️','Alimentation',card.feeding)+info('📘','Niveau de maintenance',card.difficulty)+'<p class="guide-tip"><strong>À retenir :</strong> '+escapeHtml(card.tip)+'</p>'+(card.sources&&card.sources.length?'<div class="jelly-sources"><strong>Sources et crédits</strong><ul>'+card.sources.map(source=>'<li><a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.label)+'</a></li>').join('')+'</ul></div>':'')+'</div></article>';
 }
 
+document.addEventListener('click',function(e){
+ const tile=e.target.closest('[data-jellyfish-index]');
+ if(tile){e.preventDefault();e.stopPropagation();showJellyfishSheet(Number(tile.dataset.jellyfishIndex));return;}
+ if(e.target.closest('[data-jellyfish-back]')){e.preventDefault();e.stopPropagation();renderOtherCategory('Méduses');return;}
+});
 // Navigation prioritaire en phase capture : évite qu'un autre composant bloque les catégories.
 document.addEventListener('click',function(e){
  const el=e.target instanceof Element?e.target:null;
@@ -1573,3 +1589,11 @@ footer strong, footer span { overflow-wrap: anywhere; }
 
 
 
+
+<style id="aquaguide-jellyfish-species-navigation">
+.jelly-species-tile .guide-card-body{text-align:center}
+.jelly-species-tile .guide-card-body h2{margin-bottom:14px}
+.jelly-species-tile .guide-card-body button{display:inline-flex;justify-content:center}
+.jelly-species-sheet>img{max-height:360px;object-fit:cover}
+.jelly-species-sheet .guide-card-body>p:first-child{font-size:1rem}
+</style>

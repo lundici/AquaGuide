@@ -1001,7 +1001,7 @@ function renderOtherCategory(category){
   hydrateFishPhotos($('#otherCards'));
   return;
  }
- $('#otherCards').innerHTML=guide.cards.map(card=>'<article class="guide-card"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'" onerror="this.style.display=\\'none\\'"><div class="guide-card-body"><h2>'+escapeHtml(card.title)+'</h2><p>'+escapeHtml(card.desc)+'</p></div></article>').join('')||'<div class="empty">Cette rubrique sera enrichie prochainement.</div>';
+ $('#otherCards').innerHTML=guide.cards.map(card=>'<article class="guide-card"><img loading="lazy" src="'+card.photo+'" alt="'+escapeHtml(card.title)+'" onerror="this.style.display=\'none\'"><div class="guide-card-body"><h2>'+escapeHtml(card.title)+'</h2><p>'+escapeHtml(card.desc)+'</p></div></article>').join('')||'<div class="empty">Cette rubrique sera enrichie prochainement.</div>';
 }
 function showJellyfishSheet(index){
  const guide=aquaticGuides['Méduses'],card=guide&&guide.cards[index];if(!card)return;

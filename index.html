@@ -656,6 +656,25 @@ body.terrestrial-theme #terrestrial-world{
  body.terrestrial-theme{background-attachment:scroll}
 }
 </style>
+
+<style id="terrestrial-single-continuous-background">
+/* Une seule photo couvre toute la page, y compris l'en-tête situé au-dessus du contenu. */
+body.terrestrial-theme{
+  background-color:#062313!important;
+  background-image:linear-gradient(180deg,rgba(2,20,9,.42),rgba(3,27,12,.70) 55%,rgba(2,20,9,.86)),url("https://images.unsplash.com/photo-1636525653613-2a3a05c00759?auto=format&fit=crop&w=2200&q=90")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body.terrestrial-theme:before{content:none!important;display:none!important}
+body.terrestrial-theme .topbar{background:transparent!important;border:0!important;backdrop-filter:none!important}
+body.terrestrial-theme #terrestrial-world{background:transparent!important;background-image:none!important}
+@media(max-width:700px){
+  body.terrestrial-theme{background-attachment:scroll!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

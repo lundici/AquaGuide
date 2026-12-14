@@ -836,7 +836,8 @@ document.addEventListener('click',function(e){
  const page=el.closest('[data-page]');
  const category=el.closest('[data-category]');
  const level=el.closest('[data-difficulty]');
- if(!page&&!category&&!level)return;
+ const marineLevel=el.closest('[data-marine-difficulty]');
+ if(!page&&!category&&!level&&!marineLevel)return;
  if(category){
   e.preventDefault();e.stopImmediatePropagation();
   const value=(category.dataset.category||'').trim();
@@ -845,7 +846,6 @@ document.addEventListener('click',function(e){
   else {renderOtherCategory(value);navigate('other');}
   return;
  }
- const marineLevel=el.closest('[data-marine-difficulty]');
  if(marineLevel){
   e.preventDefault();e.stopImmediatePropagation();navigate('catalogue');
   const type=document.getElementById('typeFilter'),diff=document.getElementById('difficultyFilter'),search=document.getElementById('catalogSearch');

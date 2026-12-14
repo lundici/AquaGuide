@@ -1714,3 +1714,62 @@ footer strong, footer span { overflow-wrap: anywhere; }
 .jelly-species-sheet>img{max-height:360px;object-fit:cover}
 .jelly-species-sheet .guide-card-body>p:first-child{font-size:1rem}
 </style>
+
+
+<style id="aquaguide-terrestrial-fullscreen-theme">
+/* Thème forêt : appliqué à toute l'interface, pas seulement au panneau central. */
+body.terrestrial-theme{
+  background:#062313!important;
+  color:#f4fff5!important;
+  --bg:#062313;--panel:#103b25;--panel2:#1b5733;--ink:#f4fff5;--muted:#c5e8ce;
+  --cyan:#b9efc2;--teal:#65bd79;--coral:#a6e6a9;--line:#d5f5dc55;--glass:#eaffef16;
+}
+body.terrestrial-theme:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,20,9,.48),rgba(3,27,12,.72) 55%,rgba(2,20,9,.88)),
+    url("https://images.unsplash.com/photo-1636525653613-2a3a05c00759?auto=format&fit=crop&w=2200&q=90") center center/cover no-repeat!important;
+}
+body.terrestrial-theme .topbar{
+  background:rgba(4, thirty, 14, .88)!important;
+  background:rgba(4,30,14,.88)!important;
+  border-bottom:1px solid rgba(181,239,190,.45)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+body.terrestrial-theme .brand-word{color:#fff!important}
+body.terrestrial-theme .brand-word span{color:#a7e8ad!important}
+body.terrestrial-theme .jelly-logo{filter:hue-rotate(65deg) saturate(.8) brightness(1.18)!important}
+body.terrestrial-theme .navlinks button,
+body.terrestrial-theme .profile-button,
+body.terrestrial-theme .pillbtn{color:#f4fff5!important;border-color:#a9e8ae88!important}
+body.terrestrial-theme .profile-button{background:rgba(17,75,37,.78)!important}
+body.terrestrial-theme .bottomnav{
+  background:rgba(5,43,20,.96)!important;
+  border:1px solid #a9e8ae99!important;
+  box-shadow:0 0 30px rgba(0,0,0,.48),inset 0 1px #eaffef35!important;
+  backdrop-filter:blur(18px);
+}
+body.terrestrial-theme .bottomnav button{
+  color:#d5f3d9!important;border-color:#a9e8ae55!important;
+}
+body.terrestrial-theme .bottomnav button.active{
+  color:#a9e8ae!important;text-shadow:0 0 14px #65bd79!important;
+}
+body.terrestrial-theme #terrestrial-world,
+body.terrestrial-theme #terrestrial-world *{color:#f4fff5}
+body.terrestrial-theme #terrestrial-world .eyebrow,
+body.terrestrial-theme #terrestrial-world h1,
+body.terrestrial-theme #terrestrial-world h2,
+body.terrestrial-theme #terrestrial-world h3{color:#c8f2ce!important}
+body.terrestrial-theme #terrestrial-world .back,
+body.terrestrial-theme #terrestrial-world button{color:#f4fff5!important;border-color:#a9e8ae88!important}
+body.terrestrial-theme #terrestrial-world .terrestrial-intro,
+body.terrestrial-theme #terrestrial-world .feature,
+body.terrestrial-theme #terrestrial-world .guide-card{
+  background:rgba(5,43,20,.84)!important;border-color:#a9e8ae88!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.32)!important;
+}
+body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff5!important}
+@media(max-width:700px){
+ body.terrestrial-theme:before{background-attachment:scroll!important}
+}
+</style>

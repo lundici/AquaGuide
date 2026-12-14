@@ -872,7 +872,9 @@ document.addEventListener('click',function(e){
  const level=el.closest('[data-difficulty]');
  const marineLevel=el.closest('[data-marine-difficulty]');
  const invertGroup=el.closest('[data-invert-group]');
- if(!page&&!category&&!level&&!marineLevel&&!invertGroup)return;
+ const invertDifficulty=el.closest('[data-invert-difficulty]');
+ const invertBack=el.closest('[data-invert-back]');
+ if(!page&&!category&&!level&&!marineLevel&&!invertGroup&&!invertDifficulty&&!invertBack)return;
  if(category){
   e.preventDefault();e.stopImmediatePropagation();
   const value=(category.dataset.category||'').trim();
@@ -881,9 +883,7 @@ document.addEventListener('click',function(e){
   else {renderOtherCategory(value);navigate('other');}
   return;
  }
- const invertDifficulty=e.target.closest('[data-invert-difficulty]');
  if(invertDifficulty){e.preventDefault();e.stopImmediatePropagation();const type=document.getElementById('typeFilter'),diff=document.getElementById('difficultyFilter'),search=document.getElementById('catalogSearch');if(type)type.value='Invertébrés';if(diff)diff.value=invertDifficulty.dataset.invertDifficulty;if(search)search.value='';renderSpecies();navigate('catalogue');return;}
- const invertBack=e.target.closest('[data-invert-back]');
  if(invertBack){e.preventDefault();e.stopImmediatePropagation();const grid=document.querySelector('#invertebrate-levels .category-grid'),panel=$('#invert-difficulty-panel');if(grid)grid.hidden=false;if(panel){panel.hidden=true;panel.innerHTML='';}return;}
  if(invertGroup){e.preventDefault();e.stopImmediatePropagation();invertGroupFilter=invertGroup.dataset.invertGroup||'all';showInvertDifficulty(invertGroupFilter);return;}
  if(marineLevel){

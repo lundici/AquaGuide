@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 246" role="img" aria-labelledby="title desc">
+<title id="title">AquaGuide</title><desc id="desc">Goutte d’eau avec une feuille et des vagues.</desc>
+<defs><linearGradient id="water" x1="30" y1="18" x2="206" y2="224" gradientUnits="userSpaceOnUse"><stop stop-color="#43d8d8"/><stop offset="1" stop-color="#1595ad"/></linearGradient></defs>
+<path d="M123 14C101 44 43 118 39 154c-5 49 32 84 84 84s89-35 84-84c-4-36-62-110-84-140Z" fill="#062b43" stroke="url(#water)" stroke-width="10" stroke-linejoin="round"/>
+<path d="M119 153C119 126 134 99 154 78" fill="none" stroke="#91dfa0" stroke-width="10" stroke-linecap="round"/>
+<path d="M143 101C148 70 177 53 207 55c-1 29-19 52-47 51-7 0-13-2-17-5Z" fill="#a9e9a1" stroke="#d4ffc2" stroke-width="5" stroke-linejoin="round"/>
+<path d="M150 98 184 65" fill="none" stroke="#397e69" stroke-width="5" stroke-linecap="round"/>
+<path d="M49 138c20-27 49-28 68-4-19 23-47 28-68 4Z" fill="#062b43" stroke="#2b776f" stroke-width="5" stroke-linejoin="round"/>
+<path d="M61 165c19-16 34-13 52 0 20 15 34 15 54 0 19-14 31-13 40-3" fill="none" stroke="#80eee5" stroke-width="10" stroke-linecap="round"/>
+</svg>

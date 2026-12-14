@@ -1278,22 +1278,24 @@ function initBetta3D(){
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.12;
   scene.add(new THREE.HemisphereLight(0xd8f5ff,0x10152c,2.1));
-  const key=new THREE.DirectionalLight(0xffe7df,3.1);key.position.set(-3,4,6);scene.add(key);
+  const key=new THREE.DirectionalLight(0xe4f4ff,3.5);key.position.set(-3,4,6);scene.add(key);
+  const softbox=new THREE.DirectionalLight(0x6d9cff,1.7);softbox.position.set(0,-3,5);scene.add(softbox);
+  const sparkle=new THREE.PointLight(0x73caff,1.25,9);sparkle.position.set(-2,1.5,2.5);scene.add(sparkle);
   const rim=new THREE.DirectionalLight(0x438cff,2.8);rim.position.set(2,1,-4);scene.add(rim);
   const fill=new THREE.PointLight(0xf34d76,1.1,12);fill.position.set(1,-2,3);scene.add(fill);
 
   const fish=new THREE.Group();scene.add(fish);
-  const bodyMat=new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.24,roughness:.28,clearcoat:1,clearcoatRoughness:.2});
-  const scaleMat=new THREE.MeshStandardMaterial({color:0x579bff,metalness:.62,roughness:.22});
-  const finMat=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.88,roughness:.3,metalness:.18,depthWrite:false});
-  const rayMat=new THREE.LineBasicMaterial({color:0x9fcaff,transparent:true,opacity:.82});
+  const bodyMat=new THREE.MeshPhysicalMaterial({vertexColors:true,metalness:.32,roughness:.22,clearcoat:1,clearcoatRoughness:.12, iridescence:.82, iridescenceIOR:1.28, iridescenceThicknessRange:[120,420]});
+  const scaleMat=new THREE.MeshPhysicalMaterial({color:0x579bff,metalness:.38,roughness:.2,clearcoat:1,clearcoatRoughness:.12,iridescence:.9,iridescenceIOR:1.3,iridescenceThicknessRange:[180,520]});
+  const finMat=new THREE.MeshPhysicalMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.76,roughness:.24,metalness:.12,clearcoat:1,clearcoatRoughness:.18,depthWrite:false});
+  const rayMat=new THREE.LineBasicMaterial({color:0xb8dcff,transparent:true,opacity:.7});
   const darkMat=new THREE.MeshStandardMaterial({color:0x081522,roughness:.2});
   const irisMat=new THREE.MeshStandardMaterial({color:0xb77b43,metalness:.45,roughness:.22});
   const sphere=new THREE.SphereGeometry(1,32,24);
 
   // Corps fuselé, tête à gauche et pédoncule caudal à droite.
   const positions=[],colors=[],indices=[],nx=72,nAround=48;
-  const bodyBlue=new THREE.Color(0x123fd0),bodyViolet=new THREE.Color(0x071c79),belly=new THREE.Color(0x183a9a);
+  const bodyBlue=new THREE.Color(0x174dff),bodyViolet=new THREE.Color(0x071653),belly=new THREE.Color(0x173b87);
   for(let i=0;i<=nx;i++){
    const t=i/nx,x=-1.58+t*3.02;
    const profile=Math.pow(Math.max(.001,Math.sin(Math.PI*t)),.62);
@@ -1334,12 +1336,12 @@ function initBetta3D(){
   const scaleGeo=new THREE.SphereGeometry(1,9,7);
   const scales=new THREE.InstancedMesh(scaleGeo,scaleMat,240);
   const dummy=new THREE.Object3D();let count=0;
-  for(let row=0;row<6;row++)for(let col=0;col<20;col++){
+  for(const side of [-1,1])for(let row=0;row<6;row++)for(let col=0;col<20;col++){
    const t=.19+col/19*.67,ang=-1.18+row/5*2.36;
    const profile=Math.pow(Math.max(.001,Math.sin(Math.PI*t)),.62);
    const ry=.055+.39*profile,rz=.07+.31*profile;
-   dummy.position.set(-1.58+t*3.02,Math.cos(ang)*ry,Math.sin(ang)*rz);
-   dummy.scale.set(.075,.043,.018);dummy.rotation.z=-.12;dummy.updateMatrix();
+   dummy.position.set(-1.58+t*3.02,Math.cos(ang)*ry,side*Math.sin(ang)*rz);
+   dummy.scale.set(.072,.041,.012);dummy.rotation.z=-.12;dummy.updateMatrix();
    scales.setMatrixAt(count++,dummy.matrix);
   }
   scales.count=count;fish.add(scales);
@@ -1373,12 +1375,12 @@ function initBetta3D(){
    const membrane=new THREE.Mesh(geo,finMat);membrane.name=name;fish.add(membrane);
    const rays=new THREE.Group();
    for(let k=0;k<=34;k++){
-    const v=k/22,angle=a0+(a1-a0)*v,pts=[];
+    const v=k/34,angle=a0+(a1-a0)*v,pts=[];
     for(let q=0;q<=24;q++){
      const u=q/24,radius=length*u*(1+.035*Math.sin(v*Math.PI*12)*u);
      pts.push(new THREE.Vector3(root[0]+Math.cos(angle)*radius,root[1]+Math.sin(angle)*radius,root[2]+Math.sin(u*Math.PI)*.11+Math.sin(v*Math.PI*2)*.035*u+.012));
     }
-    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.55+.3*(1-Math.abs(v-.5)*2)});
+    const material=new THREE.LineBasicMaterial({color:rayColor,transparent:true,opacity:.42+.38*(1-Math.abs(v-.5)*2)});
     rays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),material));
    }
    fish.add(rays);

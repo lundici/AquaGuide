@@ -683,6 +683,11 @@ const fishDisplayData={
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let aquariums=safeRead('aquaguide-aquariums',[]),favorites=safeRead('aquaguide-favorites',[]);
+// Sécurise les données locales : une ancienne valeur mal formée ne doit jamais bloquer tout le JavaScript.
+if(!Array.isArray(aquariums))aquariums=[];
+aquariums=aquariums.filter(a=>a&&typeof a==='object');
+if(!Array.isArray(favorites))favorites=[];
+favorites=favorites.filter(id=>typeof id==='string');
 let pendingFishId=null;
 aquariums.forEach(a=>{if(!Array.isArray(a.inhabitants))a.inhabitants=[]});
 function save(){localStorage.setItem('aquaguide-aquariums',JSON.stringify(aquariums));localStorage.setItem('aquaguide-favorites',JSON.stringify(favorites))}

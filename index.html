@@ -705,7 +705,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <div id="home" class="page active">
 <section class="hero">
 <div><div class="eyebrow">Bienvenue dans votre</div><h1>monde <span>vivant</span></h1><p class="lead">Explorez les plantes, les animaux et les écosystèmes. Apprenez à mieux connaître chaque espèce.</p>
-<div class="searchbox"><span class="search-symbol">⌕</span><input id="homeSearch" type="search" placeholder="Rechercher une espèce, un biotope…" aria-label="Rechercher une espèce"><button class="filter-btn" id="searchBtn" aria-label="Rechercher">☷</button></div>
+<div class="searchbox"><span class="search-symbol">⌕</span><input id="homeSearch" type="search" placeholder="Rechercher une espèce aquatique ou terrestre…" aria-label="Rechercher une espèce"><button class="filter-btn" id="searchBtn" aria-label="Rechercher">☷</button></div>
 </div>
 <div class="hero-art" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="hero-fish">🐠</div><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></div>
 </section>
@@ -1283,7 +1283,7 @@ document.addEventListener('click',function(e){
  }
 },true);
 document.addEventListener('click',e=>{const p=e.target.closest('[data-page]');if(p){e.preventDefault();navigate(p.dataset.page);return}const c=e.target.closest('[data-category]');if(c){e.preventDefault();const category=(c.dataset.category||'').trim();if(category==='Méduses'){showJellyfishCategory()}else if(category==='Poissons'||category==='Vertébrés'){navigate('fish-categories')}else if(category==='Poissons d’eau douce'){navigate('freshwater-levels')}else if(category==='Poissons d’eau de mer'){navigate('catalogue');$('#typeFilter').value='marine';$('#difficultyFilter').value='all';$('#catalogSearch').value='';renderSpecies()}else{renderOtherCategory(category);navigate('other')}return}const level=e.target.closest('[data-difficulty]');if(level){e.preventDefault();const value=level.dataset.difficulty;navigate('catalogue');$('#typeFilter').value='freshwater';$('#difficultyFilter').value=value;$('#catalogSearch').value='';renderSpecies();return}const d=e.target.closest('[data-detail]');if(d){showDetail(d.dataset.detail);return}const addFish=e.target.closest('[data-add-fish]');if(addFish){openAddFish(addFish.dataset.addFish);return}const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderSpecies();renderFavorites();if($('#detail').classList.contains('active'))showDetail(id);toast(favorites.includes(id)?'Ajouté aux favoris':'Retiré des favoris');return}const del=e.target.closest('[data-delete-aqua]');if(del){const i=Number(del.dataset.deleteAqua);if(confirm('Supprimer cet aquarium ?')){aquariums.splice(i,1);save();renderAquariums();toast('Aquarium supprimé')}return}});
-$('#searchBtn').addEventListener('click',()=>{navigate('catalogue');$('#catalogSearch').value=$('#homeSearch').value;renderSpecies()});
+$('#searchBtn').addEventListener('click',()=>{const type=$('#typeFilter'),difficulty=$('#difficultyFilter');if(type)type.value='all';if(difficulty)difficulty.value='all';invertGroupFilter='all';invertWaterFilter='all';plantCo2Filter='all';navigate('catalogue');$('#catalogSearch').value=$('#homeSearch').value;renderSpecies()});
 $('#homeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click()});
 $('#catalogSearch').addEventListener('input',renderSpecies);$('#typeFilter').addEventListener('change',()=>{if($('#typeFilter').value!=='Invertébrés')invertGroupFilter='all';renderSpecies()});$('#difficultyFilter').addEventListener('change',renderSpecies);
 $('#addAquarium').addEventListener('click',openModal);$('#cancelModal').addEventListener('click',closeModal);
@@ -2125,7 +2125,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
           group.slice(1).forEach(item => {
             const id = ensureTerrestrialProfile(item, data.title);
             const profile = terrestrialSpeciesProfiles[id];
-            const label = (profile.name + ' ' + profile.latin).toLocaleLowerCase('fr');
+            const label = (item + ' ' + profile.name + ' ' + profile.latin).toLocaleLowerCase('fr');
             if (search && !label.includes(search)) return;
             cards.push(
               '<button type="button" class="terrestrial-directory-card" data-terrestrial-species="' + id + '">' +

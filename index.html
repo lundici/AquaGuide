@@ -972,6 +972,86 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 }
 </style>
 
+
+<style id="biorea-global-organic-contours-v15">
+/* Contours plus visibles : déformation plus rapide, léger mouvement et halo. */
+#home .world-entry-card,
+#aquatic-world .category,
+#terrestrial-world .category,
+#aerial-world .category,
+.category,
+.fish-bubble-photo,
+.terrestrial-directory-photo,
+.terrestrial-profile-photo,
+#detailContent .morph-card > img,
+#detailContent .color-bubble,
+#detailContent .color-chip,
+.species .photo,
+.detail-photo,
+.jelly-home-card,
+.jelly-species-tile,
+.guide-card {
+  animation: biorea-contour-bold 6s ease-in-out infinite !important;
+  transform-origin: center;
+  will-change: border-radius, transform, box-shadow;
+}
+#home .world-entry-card:nth-child(even),
+#aquatic-world .category:nth-child(even),
+#terrestrial-world .category:nth-child(even),
+#aerial-world .category:nth-child(even),
+.category:nth-child(even),
+.terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
+.terrestrial-profile:nth-child(even) .terrestrial-profile-photo,
+.jelly-home-card:nth-child(even),
+.guide-card:nth-child(even) {
+  animation-name: biorea-contour-bold-alt !important;
+  animation-duration: 7s !important;
+}
+.terrestrial-directory-photo::after,
+.terrestrial-profile-photo::after,
+#terrestrial-world .category::after,
+.fish-bubble-photo::after {
+  animation: biorea-contour-line 6s ease-in-out infinite alternate !important;
+  will-change: border-radius;
+}
+@keyframes biorea-contour-bold {
+  0%,100% {
+    border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%;
+    transform: scale(1);
+    box-shadow: 0 0 0 2px rgba(255,255,255,.72), 0 0 12px rgba(90,190,150,.22);
+  }
+  25% { border-radius: 36% 58% 39% 55% / 54% 35% 58% 42%; transform: scale(1.018); }
+  50% {
+    border-radius: 59% 35% 56% 38% / 37% 59% 40% 56%;
+    transform: scale(1.028);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 0 25px rgba(90,190,150,.42);
+  }
+  75% { border-radius: 40% 55% 34% 60% / 58% 41% 55% 37%; transform: scale(1.012); }
+}
+@keyframes biorea-contour-bold-alt {
+  0%,100% { border-radius: 42% 56% 38% 53% / 55% 39% 57% 41%; transform: scale(1); box-shadow: 0 0 0 2px rgba(255,255,255,.72), 0 0 12px rgba(90,190,150,.22); }
+  25% { border-radius: 58% 37% 55% 40% / 38% 57% 42% 58%; transform: scale(1.02); }
+  50% { border-radius: 35% 60% 42% 56% / 57% 36% 59% 40%; transform: scale(1.03); box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 0 25px rgba(90,190,150,.42); }
+  75% { border-radius: 55% 39% 59% 36% / 40% 58% 37% 56%; transform: scale(1.01); }
+}
+@keyframes biorea-contour-line {
+  0%,100% { border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%; }
+  50% { border-radius: 35% 60% 42% 56% / 57% 36% 59% 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .world-entry-card, #aquatic-world .category, #terrestrial-world .category,
+  #aerial-world .category, .category, .fish-bubble-photo, .terrestrial-directory-photo,
+  .terrestrial-profile-photo, #detailContent .morph-card > img, #detailContent .color-bubble,
+  #detailContent .color-chip, .species .photo, .detail-photo, .jelly-home-card,
+  .jelly-species-tile, .guide-card, .terrestrial-directory-photo::after,
+  .terrestrial-profile-photo::after, #terrestrial-world .category::after, .fish-bubble-photo::after {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

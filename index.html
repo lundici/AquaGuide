@@ -694,6 +694,65 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 </style>
 
 
+
+<style id="biorea-organic-world-ovals">
+/* Ovales plus naturels et textes contenus dans leur zone de lecture */
+#home .world-entry-card{
+  border-radius:46% 54% 43% 57% / 39% 46% 54% 61%;
+  transform:rotate(-1.2deg);
+  overflow:hidden;
+}
+#home .world-entry-card:nth-child(even){
+  border-radius:54% 46% 57% 43% / 46% 39% 61% 54%;
+  transform:rotate(1.3deg);
+}
+#home .world-entry-card strong{
+  left:9%!important;right:9%!important;width:82%!important;
+  bottom:22%!important;top:auto!important;
+  display:flex;justify-content:center;align-items:center;
+  min-height:2.2em;padding:0 5px;
+  font-size:clamp(1rem,2.15vw,1.5rem)!important;
+  line-height:1.12!important;letter-spacing:-.025em;
+  text-align:center!important;text-wrap:balance;
+  overflow-wrap:break-word;hyphens:auto;
+}
+#home .world-entry-card small{
+  left:50%!important;right:auto!important;
+  bottom:10%!important;transform:translateX(-50%);
+  width:max-content;max-width:78%;
+  white-space:normal!important;text-wrap:balance;
+  font-size:clamp(.65rem,1.1vw,.82rem)!important;
+  line-height:1.18!important;text-align:center;
+  padding:3px 7px;border-radius:12px;
+}
+#home .world-entry-card .cat-icon{
+  top:17%;left:50%;transform:translateX(-50%);
+}
+#home .world-entry-card:hover{transform:translateY(-5px) rotate(0deg)}
+@media(max-width:800px){
+  #home .world-entry-card{
+    border-radius:44% 56% 47% 53% / 38% 45% 55% 62%;
+  }
+  #home .world-entry-card:nth-child(even){
+    border-radius:56% 44% 53% 47% / 45% 38% 62% 55%;
+  }
+  #home .world-entry-card strong{
+    left:8%!important;right:8%!important;width:84%!important;
+    bottom:22%!important;font-size:clamp(.88rem,3.6vw,1.08rem)!important;
+    line-height:1.1!important;padding:0 3px;
+  }
+  #home .world-entry-card small{
+    max-width:78%;bottom:9%!important;
+    font-size:clamp(.62rem,2.25vw,.72rem)!important;
+    line-height:1.15!important;
+  }
+}
+@media(max-width:380px){
+  #home .world-entry-card strong{font-size:.84rem!important}
+  #home .world-entry-card small{font-size:.6rem!important;max-width:76%}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

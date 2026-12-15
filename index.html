@@ -817,7 +817,50 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 </style>
 
 </head>
-<body>
+<style id="biorea-jelly-loader-style">
+#biorea-jelly-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#12536b 0%,#082b43 48%,#031626 100%);color:#effffb;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#biorea-jelly-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#biorea-jelly-loader .loader-content{display:grid;justify-items:center;gap:17px;text-align:center}
+#biorea-jelly-loader .loader-jelly{font-size:clamp(4rem,16vw,6rem);line-height:1;display:block;filter:drop-shadow(0 0 22px #80f5e7a8);animation:biorea-jelly-spin 2.4s ease-in-out infinite}
+#biorea-jelly-loader .loader-brand{font-size:1.65rem;font-weight:850;letter-spacing:-.045em}
+#biorea-jelly-loader .loader-brand span{color:#83eee0}
+#biorea-jelly-loader .loader-caption{margin:0;color:#c2e7e8;font-size:.92rem;letter-spacing:.025em}
+#biorea-jelly-loader .loader-dots{display:flex;gap:7px;margin-top:2px}
+#biorea-jelly-loader .loader-dots i{width:6px;height:6px;border-radius:50%;background:#83eee0;opacity:.35;animation:biorea-loader-pulse 1s ease-in-out infinite}
+#biorea-jelly-loader .loader-dots i:nth-child(2){animation-delay:.16s}
+#biorea-jelly-loader .loader-dots i:nth-child(3){animation-delay:.32s}
+@keyframes biorea-jelly-spin{0%{transform:rotate(-12deg) scale(.96)}50%{transform:rotate(348deg) scale(1.06)}100%{transform:rotate(708deg) scale(.96)}}
+@keyframes biorea-loader-pulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){#biorea-jelly-loader .loader-jelly,#biorea-jelly-loader .loader-dots i{animation:none}#biorea-jelly-loader{transition:none}}
+</style>
+<body><div id="biorea-jelly-loader" role="status" aria-live="polite" aria-label="Chargement de BioOréa">
+  <div class="loader-content">
+    <span class="loader-jelly" aria-hidden="true">🪼</span>
+    <div class="loader-brand">Bio<span>Oréa</span></div>
+    <p class="loader-caption">Préparation de votre univers…</p>
+    <div class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var screen=document.getElementById('biorea-jelly-loader');
+  if(!screen)return;
+  var started=Date.now(),closed=false;
+  function closeLoader(){
+    if(closed)return;
+    closed=true;
+    var wait=Math.max(0,650-(Date.now()-started));
+    window.setTimeout(function(){
+      screen.classList.add('is-hidden');
+      screen.setAttribute('aria-hidden','true');
+    },wait);
+  }
+  document.addEventListener('DOMContentLoaded',closeLoader,{once:true});
+  window.addEventListener('load',closeLoader,{once:true});
+  window.setTimeout(closeLoader,5500);
+})();
+</script>
+
 <header class="topbar"><div class="shell nav">
 <a class="brand" href="#" data-page="home"><img class="jelly-logo" src="./assets/aquaguide-logo.svg" alt="Logo AquaGuide — goutte d’eau et feuille"><span class="brand-word">Bio<span>Oréa</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
 <nav class="navlinks" aria-label="Navigation principale"><button class="active" data-page="home">Accueil</button><button data-page="catalogue">Catalogue</button><button data-page="aquariums">Mes aquariums</button><button data-page="favoris">Favoris</button></nav>

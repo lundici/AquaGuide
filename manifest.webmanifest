@@ -12,7 +12,7 @@
   "theme_color": "#031526",
   "icons": [
     {
-      "src": "./assets/biorea-icon-180.png?v=4",
+      "src": "./assets/biorea-icon-180.png?v=5",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"

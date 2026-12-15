@@ -800,6 +800,62 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 #home .aerial-entry-card small{color:#d8efff!important}
 </style>
 
+
+<style id="biorea-aerial-directory-sky">
+/* Univers bleu ciel pour le répertoire et les fiches des oiseaux */
+body.aerial-theme #terrestrial-directory,
+body.aerial-theme #terrestrial-species-detail{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:calc(100% + 48px);margin-left:-24px;
+  min-height:calc(100svh - 92px);
+  padding:clamp(22px,4vw,46px);
+  background:
+    linear-gradient(180deg,rgba(9,48,83,.52),rgba(17,74,116,.72)),
+    url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=2400&q=90") center/cover fixed no-repeat;
+  box-shadow:none;
+}
+body.aerial-theme #terrestrial-directory .back,
+body.aerial-theme #terrestrial-species-detail .back{
+  color:#f5fbff;background:rgba(25,91,139,.72);border:1px solid #c7eaffaa;
+}
+body.aerial-theme #terrestrial-directory .eyebrow,
+body.aerial-theme #terrestrial-species-detail .eyebrow{color:#d9f1ff;text-shadow:0 2px 10px #16466a}
+body.aerial-theme #terrestrial-directory .page-title,
+body.aerial-theme #terrestrial-species-detail .page-title{color:#f5fbff;text-shadow:0 2px 14px #17466a}
+body.aerial-theme #terrestrial-directory .muted,
+body.aerial-theme #terrestrial-species-detail .muted{color:#e4f4ff}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-section{
+  padding:clamp(14px,2vw,22px);margin:24px 0;
+  border:1px solid #c8eaff77;border-radius:24px;
+  background:rgba(17,67,105,.48);backdrop-filter:blur(5px);
+}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-section h2{color:#e9f7ff}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-section .section-head p{color:#d5edff}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-card{
+  border:1px solid #bde5ff99!important;
+  background:linear-gradient(145deg,rgba(72,145,190,.82),rgba(17,69,111,.94))!important;
+  box-shadow:0 12px 30px #082c4b66,inset 0 0 24px #d5efff22!important;
+}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-copy strong{color:#f5fbff}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-copy small{color:#d9efff}
+body.aerial-theme #terrestrial-directory .terrestrial-directory-copy b{color:#bfe6ff}
+body.aerial-theme #terrestrial-directory .notice,
+body.aerial-theme #terrestrial-species-detail .notice{
+  color:#f1f9ff;background:rgba(13,57,91,.78);border-color:#c5eaff88;
+}
+body.aerial-theme #terrestrial-species-detail .terrestrial-profile,
+body.aerial-theme #terrestrial-species-detail .terrestrial-stats article,
+body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid article{
+  background:rgba(15,66,105,.78);border-color:#c4e8ff88;
+}
+body.aerial-theme #terrestrial-species-detail .terrestrial-stats strong,
+body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid h3,
+body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid p{color:#eff9ff}
+@media(max-width:700px){
+ body.aerial-theme #terrestrial-directory,
+ body.aerial-theme #terrestrial-species-detail{width:calc(100% + 32px);margin-left:-16px;padding:20px 16px}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -2029,6 +2085,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     var target=document.getElementById(id)||document.getElementById('other');
     if(target) target.classList.add('active');
     document.body.classList.toggle('terrestrial-theme',id==='terrestrial-world');
+    document.body.classList.toggle('aerial-theme',(id==='terrestrial-directory'||id==='terrestrial-species-detail')&&activeTerrestrialCategory==='birds');
     document.querySelectorAll('[data-page]').forEach(function(button){
       button.classList.toggle('active',button.getAttribute('data-page')===id);
     });
@@ -2162,7 +2219,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   function showTerrestrialSpecies(id){
     const data=terrestrialSpeciesProfiles[id],root=document.getElementById('terrestrialSpeciesDetailContent');
     if(!data||!root)return;
-    root.innerHTML='<div class="eyebrow">Monde terrestre · Fiche espèce</div><div class="terrestrial-profile"><div class="terrestrial-profile-photo"><img data-search="'+(data.latin==='Fiche de découverte à compléter'?data.name:data.latin)+'" alt="'+data.name+'" loading="lazy"><span>'+data.emoji+'</span></div><div class="terrestrial-profile-heading"><span class="tag">'+data.category+'</span><h1 class="page-title">'+data.name+'</h1><p class="terrestrial-latin">'+data.latin+'</p><p class="muted">Fiche de découverte et repères de bien-être. Les valeurs exactes doivent toujours être confirmées pour l’espèce et sa provenance.</p></div></div><div class="terrestrial-stats"><article><small>Taille</small><strong>'+data.size+'</strong></article><article><small>Longévité</small><strong>'+data.life+'</strong></article><article><small>Température</small><strong>'+data.temperature+'</strong></article><article><small>Humidité / milieu</small><strong>'+data.humidity+'</strong></article></div><div class="terrestrial-care-grid"><article><h3>🌍 Habitat naturel</h3><p>'+data.habitat+'</p></article><article><h3>🔎 Comportement</h3><p>'+data.behavior+'</p></article><article><h3>🥬 Alimentation / besoins</h3><p>'+data.diet+'</p></article><article><h3>💚 Bien-être et installation</h3><p>'+data.care+'</p></article></div><p class="notice guide-note">Avant tout projet de détention : vérifier la réglementation locale, l’origine légale, les besoins vétérinaires et la capacité à offrir un habitat adapté. Cette fiche est informative et ne remplace pas un avis spécialisé.</p>';
+    root.innerHTML='<div class="eyebrow">'+(activeTerrestrialCategory==='birds'?'Monde aérien':'Monde terrestre')+' · Fiche espèce</div><div class="terrestrial-profile"><div class="terrestrial-profile-photo"><img data-search="'+(data.latin==='Fiche de découverte à compléter'?data.name:data.latin)+'" alt="'+data.name+'" loading="lazy"><span>'+data.emoji+'</span></div><div class="terrestrial-profile-heading"><span class="tag">'+data.category+'</span><h1 class="page-title">'+data.name+'</h1><p class="terrestrial-latin">'+data.latin+'</p><p class="muted">Fiche de découverte et repères de bien-être. Les valeurs exactes doivent toujours être confirmées pour l’espèce et sa provenance.</p></div></div><div class="terrestrial-stats"><article><small>Taille</small><strong>'+data.size+'</strong></article><article><small>Longévité</small><strong>'+data.life+'</strong></article><article><small>Température</small><strong>'+data.temperature+'</strong></article><article><small>Humidité / milieu</small><strong>'+data.humidity+'</strong></article></div><div class="terrestrial-care-grid"><article><h3>🌍 Habitat naturel</h3><p>'+data.habitat+'</p></article><article><h3>🔎 Comportement</h3><p>'+data.behavior+'</p></article><article><h3>🥬 Alimentation / besoins</h3><p>'+data.diet+'</p></article><article><h3>💚 Bien-être et installation</h3><p>'+data.care+'</p></article></div><p class="notice guide-note">Avant tout projet de détention : vérifier la réglementation locale, l’origine légale, les besoins vétérinaires et la capacité à offrir un habitat adapté. Cette fiche est informative et ne remplace pas un avis spécialisé.</p>';
     const photo=root.querySelector('.terrestrial-profile-photo img');if(photo)terrestrialPhotoSearch(photo);
     navigate('terrestrial-species-detail');
   }

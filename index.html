@@ -1,3 +1,985 @@
+<!-- BioOréa Pages deployment refresh: 2026-12-13 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b32">
+<meta name="description" content="BioOréa : découvrez les animaux, poissons, plantes et écosystèmes aquatiques et terrestres grâce à des répertoires et fiches espèces.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://lundici.github.io/AquaGuide/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="BioOréa">
+<meta property="og:title" content="BioOréa — Explorez le monde vivant">
+<meta property="og:description" content="Explorez les espèces, les plantes et les écosystèmes aquatiques et terrestres avec BioOréa.">
+<meta property="og:url" content="https://lundici.github.io/AquaGuide/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BioOréa — Explorez le monde vivant">
+<meta name="twitter:description" content="Découvrez les espèces et les écosystèmes du monde vivant.">
+<title>BioOréa — Le monde vivant à découvrir</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/aquaguide-logo.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/biorea-icon-180.png?v=5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BioOréa">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#06182c;--panel:#0d2943;--panel2:#123651;--ink:#effaff;--muted:#a9c5d5;--cyan:#69e0df;--teal:#35bdb8;--coral:#ff987e;--line:#ffffff20;--glass:#ffffff12;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#124766 0,transparent 35%),radial-gradient(ellipse at 90% 40%,#0a3850 0,transparent 28%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:0 24px}.topbar{position:sticky;top:0;z-index:20;background:#06182ce8;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:1.2rem;letter-spacing:-.04em}.logo{width:39px;height:39px;border-radius:15px 18px 14px 20px;background:linear-gradient(145deg,#8af4e5,#1b9ca9);display:grid;place-items:center;color:#052239;font-size:22px;box-shadow:0 0 25px #49d9d477}.navlinks{display:flex;gap:7px;align-items:center}.navlinks button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:99px}.navlinks button:hover,.navlinks button.active{background:#ffffff12;color:white}.pillbtn,.primary{border:0;border-radius:99px;background:linear-gradient(135deg,#83eee0,#43c6c5);color:#062339;padding:12px 18px;font-weight:800;box-shadow:0 8px 25px #35c4bd30}.hero{padding:62px 0 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;font-weight:800}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan)}h1{font-size:clamp(2.5rem,5vw,4.7rem);line-height:1.02;letter-spacing:-.065em;margin:16px 0 18px;max-width:700px}h1 span{color:var(--cyan)}.lead{color:var(--muted);font-size:1.08rem;max-width:560px}.searchbox{display:flex;gap:10px;margin-top:27px;max-width:590px;background:#ffffff0d;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow)}.searchbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:8px 12px}.searchbox input::placeholder{color:#91adbf}.hero-art{position:relative;min-height:330px;display:grid;place-items:center}.orb{position:absolute;border-radius:50%;filter:blur(1px);border:1px solid #a4fff55c;background:radial-gradient(circle at 30% 25%,#b5fff555,#39c6c333 35%,#0a456855 75%);box-shadow:inset 0 0 45px #9fffff22,0 0 55px #31c9bd24;animation:float 7s ease-in-out infinite}.orb.one{width:260px;height:260px;left:8%;top:10%}.orb.two{width:145px;height:145px;right:5%;top:5%;animation-delay:-2s}.orb.three{width:105px;height:105px;right:17%;bottom:3%;animation-delay:-4s}.hero-fish{position:relative;font-size:clamp(7rem,18vw,13rem);filter:drop-shadow(0 18px 25px #0007);transform:rotate(-8deg);z-index:2}.bubble{position:absolute;border:1px solid #c5fffa55;border-radius:50%;background:#c9fff51c;animation:rise 8s linear infinite}.b1{width:13px;height:13px;left:10%;bottom:2%}.b2{width:8px;height:8px;left:25%;bottom:0;animation-delay:2s}.b3{width:18px;height:18px;right:9%;bottom:5%;animation-delay:4s}@keyframes float{50%{transform:translateY(-13px)}}@keyframes rise{to{transform:translateY(-300px);opacity:0}}section{padding:34px 0 54px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.045em;margin:7px 0 0}.section-head p{margin:0;color:var(--muted)}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.category{position:relative;overflow:hidden;min-height:205px;border:1px solid #b9fff42b;border-radius:28px 36px 29px 39px;background:linear-gradient(145deg,#ffffff18,#ffffff06);box-shadow:inset 0 1px #ffffff20,var(--shadow);text-align:left;color:white;padding:0;transition:.25s}.category:hover{transform:translateY(-5px);border-color:#7ce9df99}.category img{width:100%;height:145px;object-fit:cover;display:block;opacity:.82;mask-image:linear-gradient(#000 45%,transparent 100%)}.category .cat-icon{position:absolute;top:13px;left:15px;font-size:1.6rem;text-shadow:0 2px 12px #000}.category strong{position:absolute;left:18px;bottom:15px;font-size:1.05rem;text-shadow:0 2px 12px #000}.category small{position:absolute;right:15px;bottom:18px;color:#c5f8f2}.feature-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.feature{border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#123650,#0a243b);padding:26px;box-shadow:var(--shadow)}.feature h3{font-size:1.45rem;margin:5px 0 8px}.feature p{color:var(--muted);margin:0 0 17px}.tag{display:inline-flex;padding:6px 10px;border:1px solid #7de8dc44;background:#5edbc41a;border-radius:99px;color:#a8f4e8;font-size:.78rem}.species-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.species{border:1px solid var(--line);background:#ffffff0b;border-radius:24px;overflow:hidden}.species .photo{height:160px;background:linear-gradient(135deg,#1d6477,#0b3049);display:grid;place-items:center;font-size:4rem}.species .body{padding:17px}.species h3{margin:0 0 2px}.latin{font-style:italic;color:var(--muted);font-size:.9rem}.species p{color:var(--muted);font-size:.9rem}.species button{background:#ffffff12;color:var(--cyan);border:1px solid var(--line);padding:9px 13px;border-radius:99px}.notice{border-left:3px solid var(--coral);padding:12px 15px;background:#ff987e12;border-radius:0 13px 13px 0;color:#f4c8bd;font-size:.88rem}.page{display:none;min-height:65vh;padding:38px 0 70px}.page.active{display:block}.back{background:#ffffff12;color:var(--cyan);border:1px solid var(--line);padding:9px 14px;border-radius:99px;margin-bottom:20px}.page-title{font-size:2.4rem;letter-spacing:-.05em;margin:0 0 8px}.muted{color:var(--muted)}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select,.field input,.field select{background:#0b2942;color:white;border:1px solid var(--line);border-radius:13px;padding:12px 14px;outline:0}.toolbar input{flex:1;min-width:200px}.empty{padding:35px;border:1px dashed #ffffff35;border-radius:24px;text-align:center;color:var(--muted)}.aquarium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.aqua-card{border:1px solid var(--line);background:#ffffff0b;border-radius:22px;padding:19px}.aqua-card .tank{font-size:2rem}.aqua-card h3{margin:8px 0 2px}.modal{position:fixed;inset:0;z-index:50;background:#0009;display:none;place-items:center;padding:18px}.modal.open{display:grid}.dialog{width:min(540px,100%);background:#0c2942;border:1px solid #ffffff30;border-radius:25px;padding:24px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}.dialog h2{margin-top:0}.field{display:grid;gap:6px;margin:13px 0}.field label{color:var(--muted);font-size:.9rem}.field input,.field select{width:100%}.dialog-actions{display:flex;justify-content:end;gap:10px;margin-top:18px}.secondary{border:1px solid var(--line);border-radius:99px;background:#ffffff10;color:white;padding:11px 16px}.detail-hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center;margin-bottom:25px}.detail-photo{min-height:240px;border-radius:28px;background:linear-gradient(145deg,#236d7e,#0b2d49);display:grid;place-items:center;font-size:7rem}.detail-panel{background:#ffffff0b;border:1px solid var(--line);border-radius:23px;padding:22px}.detail-panel h2{margin-top:0}.detail-panel h3{margin-bottom:5px}.detail-panel p{color:var(--muted)}.variety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.variety{border:1px solid var(--line);background:#ffffff0b;border-radius:20px;padding:15px}.variety .sample{height:85px;border-radius:14px;background:linear-gradient(135deg,#256b78,#14334f);display:grid;place-items:center;font-size:2.5rem;margin-bottom:10px}.variety p{font-size:.85rem;color:var(--muted)}.bottomnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#06182cf2;border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;backdrop-filter:blur(15px)}.bottomnav button{background:none;border:0;color:var(--muted);font-size:.73rem;display:grid;gap:2px;justify-items:center}.bottomnav span{font-size:1.25rem}.bottomnav button.active{color:var(--cyan)}footer{border-top:1px solid var(--line);padding:25px 0 90px;color:var(--muted);font-size:.85rem}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#c4fff2;color:#063042;padding:10px 16px;border-radius:99px;font-weight:750;opacity:0;pointer-events:none;transition:.2s;z-index:80}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:230px;grid-row:1}.hero-fish{font-size:8rem}.orb.one{width:190px;height:190px}.category-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.species-grid,.aquarium-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.bottomnav{display:flex}.shell{padding:0 17px}.detail-hero{grid-template-columns:1fr}.detail-photo{min-height:180px}}
+@media(max-width:480px){.category{min-height:175px}.category img{height:130px}.species-grid,.aquarium-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero{padding-bottom:18px}.hero-art{min-height:195px}.hero-fish{font-size:7rem}.searchbox .primary{padding:10px 13px}.variety-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Direction artistique immersive et maximaliste — inspiration aquatique */
+body{background:#031526 url('https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1800&q=85') center top/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#031526b8,#031526df 52%,#031526f5)}
+.topbar{background:#031526b8;border-bottom:1px solid #9af9f044}
+.brand{font-size:1.55rem;letter-spacing:-.055em}.logo{width:46px;height:46px;border-radius:50%;font-size:27px;box-shadow:0 0 30px #43e6e4aa}
+.hero{padding-top:46px;gap:12px}.hero h1{font-size:clamp(2.7rem,6vw,5.2rem);text-shadow:0 5px 25px #00101c}.hero .lead{color:#d2f3f5}
+.hero-art{min-height:370px}.hero-fish{font-size:clamp(9rem,20vw,15rem);filter:drop-shadow(0 15px 25px #00101c)}
+.orb{background:radial-gradient(circle at 30% 20%,#c9ffff70,#2cc9c34c 40%,#052e4d99 78%);border:2px solid #a6fff77a;box-shadow:inset 0 0 50px #c7ffff35,0 0 45px #36d9d477}
+section{padding:42px 0 58px}.section-head h2{font-size:clamp(1.9rem,4vw,2.7rem)}.eyebrow{color:#7df7ed}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.category{min-height:245px;border-radius:48% 42% 45% 38% / 39% 45% 38% 48%;isolation:isolate;border:2px solid #b9fff4a8;background:#06334b;box-shadow:inset 0 0 30px #d6ffff45,0 12px 35px #00101d99,0 0 25px #42d8d766;transform:rotate(-1.5deg)}
+.category:nth-child(even){transform:rotate(1.7deg);border-radius:43% 48% 39% 47% / 46% 38% 49% 42%}
+.category:nth-child(3n){transform:rotate(-2.2deg)}
+.category:hover{transform:translateY(-7px) rotate(0);box-shadow:inset 0 0 38px #d6ffff55,0 18px 42px #00101dcc,0 0 35px #42d8d799}
+.category:after{content:"";position:absolute;inset:7px;border-radius:inherit;border:1px solid #e1ffff80;pointer-events:none;z-index:2;box-shadow:inset 0 0 24px #d8ffff30}
+.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94;mask-image:linear-gradient(180deg,#000 0%,#0009 62%,#000 100%);transition:transform .5s}
+.category:hover img{transform:scale(1.08)}
+.category .cat-icon{top:22px;left:25px;font-size:1.8rem;filter:drop-shadow(0 3px 8px #001)}
+.category strong{left:28px;bottom:25px;font-size:clamp(1.05rem,2vw,1.35rem);text-shadow:0 3px 14px #001}.category small{right:25px;bottom:28px;color:#d8ffff}
+.category:nth-child(6){border-color:#6df9e5;box-shadow:inset 0 0 40px #d6ffff66,0 0 0 5px #46e9dc33,0 0 38px #46e9dcaa}
+.feature{background:linear-gradient(145deg,#0b4961dc,#071f38ed);border:1px solid #9bf7eb55;box-shadow:0 18px 45px #00101d99,inset 0 1px #ffffff30}
+.bottomnav{background:#041a2bea;border:1px solid #8ceee866;border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 -8px 35px #00101d99}
+.bottomnav button.active{color:#64f5e8;text-shadow:0 0 15px #48e6df}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:24px}.hero-art{grid-row:auto;min-height:215px}.hero-fish{font-size:8rem}.orb.one{width:180px;height:180px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.category{min-height:205px}.category img{height:100%}.shell{padding:0 16px}.hero h1{font-size:clamp(2.5rem,10vw,3.8rem)}}
+@media(max-width:480px){.category{min-height:178px}.category strong{left:18px;bottom:19px;font-size:1rem}.category small{right:17px;bottom:21px;font-size:.7rem}.category .cat-icon{left:18px;top:15px}.hero-art{min-height:190px}.section-head{align-items:flex-start}}
+
+
+/* Ajustements fidèles à la maquette mobile BioOréa */
+.brand{gap:10px}.brand-word{font-size:clamp(1.7rem,5vw,2.4rem);font-style:italic;font-weight:500;letter-spacing:-.07em}.brand-word span{color:#23c9df}.logo{background:transparent;color:#29d6ec;border-radius:0;box-shadow:none;font-size:3.3rem;line-height:.7;transform:rotate(-8deg);width:48px}
+.hero{display:block;padding:28px 0 16px}.hero-art{display:none}.hero h1{font-size:clamp(2.25rem,8vw,3.15rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0}.hero .eyebrow{display:block;text-transform:none;letter-spacing:0;font-size:clamp(1.25rem,4vw,1.8rem);color:#e8faff;font-weight:650}.hero .eyebrow:before{display:none}.hero h1 span{display:block;font-style:italic;color:#56e6ed}.hero .lead{font-size:1rem;margin:14px 0 0}
+.searchbox{max-width:none;margin:24px 0 10px;border-radius:999px;padding:8px 13px;background:linear-gradient(110deg,#0d4563df,#071d32e8);border:1px solid #aaf9f4a8;box-shadow:inset 0 2px 12px #baffff26,0 8px 25px #0007;align-items:center}.search-symbol{font-size:2rem;color:#efffff;line-height:1}.searchbox input{padding:9px 5px;font-size:.95rem}.searchbox input::placeholder{color:#c1d9e3}.filter-btn{border:0;background:transparent;color:#e8ffff;font-size:1.9rem;padding:3px 8px}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.category{min-height:205px;border-radius:48% 42% 45% 38% / 39% 45% 38% 48%;border:2px solid #c1fff4a8;background:#06334b;box-shadow:inset 0 0 30px #d6ffff45,0 12px 35px #00101d99,0 0 25px #42d8d766}.category img{opacity:.98;mask-image:linear-gradient(180deg,#000 0%,#0007 65%,#000 100%)}.category strong{font-size:1.08rem;bottom:22px;text-shadow:0 3px 12px #000}.category small{font-size:.72rem;background:#087d91b8;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;right:17px;bottom:14px;color:white}
+.category:nth-child(6){border-color:#67fff0;box-shadow:inset 0 0 35px #d6ffff55,0 0 0 5px #46e9dc33,0 0 35px #46e9dcaa}
+.bottomnav{display:flex;justify-content:space-around;left:3%;right:3%;bottom:10px;border:1px solid #9af9f077;border-radius:32px;background:#041a2bed;padding:9px 5px calc(9px + env(safe-area-inset-bottom));box-shadow:0 0 35px #00101dcc}.bottomnav button{font-size:.78rem;min-width:0;flex:1;border-right:1px solid #b8e9f044}.bottomnav button:last-child{border:0}.bottomnav span{font-size:1.65rem}.bottomnav button.active{color:#58eff0;text-shadow:0 0 15px #48e6df}
+@media(min-width:801px){.hero{padding-top:48px}.category{min-height:245px}.bottomnav{display:none}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:24px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category{min-height:clamp(165px,29vw,220px)}.shell{padding-left:17px;padding-right:17px}section{padding:27px 0 38px}.section-head{margin-bottom:18px}}
+@media(max-width:390px){.category{min-height:158px}.category strong{font-size:.94rem;left:15px}.category small{width:30px;height:30px;right:12px;bottom:12px}.brand-word{font-size:1.75rem}}
+
+/* Composition de l'accueil calquée sur la référence visuelle fournie */
+body{background:#03172a url('https://images.unsplash.com/photo-1689832097085-43f8f645ebcb?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2200') center top/cover fixed no-repeat}
+body:before{background:linear-gradient(180deg,#00132350 0%,#001323a8 28%,#001323e8 72%,#001323f5 100%)}
+.topbar{position:relative;background:transparent;border:0;backdrop-filter:none}
+.nav{height:92px;justify-content:flex-start;position:relative}
+.brand{gap:4px;display:flex;align-items:flex-end}
+.wave-logo{width:50px;height:50px;flex:0 0 50px;overflow:visible;margin:0 5px 0 0;transform:none;filter:drop-shadow(0 3px 9px #27d8e866)}
+.brand-word{font-size:clamp(2rem,7vw,2.7rem);font-style:italic;font-weight:450;letter-spacing:-.07em;padding-left:8px;white-space:nowrap}
+.brand-word span{color:#18c7e4}
+.logo{display:none}
+.profile-button{margin-left:auto;width:58px;height:58px;border-radius:50%;border:1px solid #c8f7ff88;background:radial-gradient(circle at 30% 20%,#b5efff55,#123958aa);color:#e8faff;font-size:1.9rem;box-shadow:inset 0 0 16px #b7ffff22,0 5px 20px #0007}
+.navlinks,.nav>.pillbtn{display:none}
+.hero{display:block;padding:12px 0 10px}
+.hero-art{display:none}
+.hero .eyebrow{display:block;text-transform:none;letter-spacing:0;font-size:clamp(1.35rem,4.7vw,1.8rem);font-weight:550;color:#e5f6ff}
+.hero .eyebrow:before{display:none}
+.hero h1{font-size:clamp(2.35rem,8vw,3rem);line-height:1.02;letter-spacing:-.045em;margin:0 0 12px}
+.hero h1 span{display:block;color:#53e6ee;font-style:italic}
+.hero .lead{font-size:1rem;color:#c6e0e9;margin:0}
+.searchbox{margin:23px 0 10px;max-width:none;min-height:68px;padding:7px 15px;border-radius:40px;background:linear-gradient(100deg,#123d58ed,#06243ded);border:1px solid #b9faff99;box-shadow:inset 0 2px 12px #c9ffff36,0 9px 25px #0009;gap:12px}
+.search-symbol{font-size:2.6rem;line-height:1;color:#f4ffff}
+.searchbox input{font-size:1rem;color:#f2ffff}
+.searchbox input::placeholder{color:#c3d6e0}
+.filter-btn{font-size:2rem;color:#eafcff}
+.category-section{padding-top:10px}
+.category-section .section-head{display:none}
+.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 13px}
+.category{height:clamp(185px,30vw,245px);min-height:0;border:2px solid #b8faffbd;border-radius:49% 42% 46% 39% / 39% 47% 38% 49%;background:#06334b;box-shadow:inset 0 0 24px #d9ffff55,0 8px 26px #000a,0 0 22px #48d9e277;overflow:hidden}
+.category:nth-child(even){transform:rotate(1.5deg);border-radius:43% 49% 40% 47% / 46% 38% 49% 42%}
+.category:nth-child(odd){transform:rotate(-1.3deg)}
+.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;mask-image:linear-gradient(180deg,#000 0%,#0007 65%,#000d 100%)}
+.category:before{content:"";position:absolute;inset:5px;border:1px solid #efffff8a;border-radius:inherit;z-index:2;pointer-events:none;box-shadow:inset 0 0 25px #cfffff40}
+.category:after{content:"";position:absolute;left:12%;top:7%;width:35%;height:18%;border-radius:50%;background:#eaffff26;filter:blur(8px);z-index:1;pointer-events:none}
+.category .cat-icon{top:auto;left:19px;bottom:24px;font-size:1.65rem;z-index:3;filter:drop-shadow(0 2px 7px #000)}
+.category strong{left:58px;right:47px;bottom:25px;font-size:clamp(.95rem,3.5vw,1.25rem);font-weight:550;line-height:1.12;z-index:3;text-shadow:0 2px 8px #000}
+.category small{right:12px;bottom:13px;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#087d91d9;color:white;font-size:1.25rem;z-index:3}
+.category:nth-child(6){border-color:#72fff2;box-shadow:inset 0 0 30px #e1ffff66,0 0 0 4px #46e9dc33,0 0 32px #46e9dcaa}
+#home>section:not(.hero):not(.category-section){display:none}
+.bottomnav{display:flex;left:3%;right:3%;bottom:9px;border-radius:30px;border:1px solid #a7f5ff80;background:#03192deF;padding:9px 3px calc(9px + env(safe-area-inset-bottom));box-shadow:0 0 28px #000b,inset 0 1px #fff3;backdrop-filter:blur(16px)}
+.bottomnav button{flex:1;min-width:0;border-right:1px solid #a8d7e455;font-size:.76rem;color:#a8bed2;gap:0}
+.bottomnav button:last-child{border:0}
+.bottomnav span{font-size:1.8rem;line-height:1.2}
+.bottomnav button.active{color:#55ecf1;text-shadow:0 0 14px #4be6ee}
+@media(min-width:801px){.nav{height:100px}.profile-button{width:58px}.hero{max-width:740px}.category-grid{gap:22px}.category{height:245px}.bottomnav{display:none}}
+@media(max-width:800px){.shell{padding-left:19px;padding-right:19px}.hero{padding-top:4px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.category{height:clamp(170px,29vw,220px)}.category .cat-icon{left:14px;bottom:19px;font-size:1.4rem}.category strong{left:48px;bottom:20px;right:39px;font-size:clamp(.9rem,3.4vw,1.12rem)}.category small{width:33px;height:33px;right:9px;bottom:10px}.brand-word{font-size:2.2rem}}
+@media(max-width:380px){.nav{height:82px}.wave-logo{width:105px;margin-right:-103px;transform:translateY(-37px)}.brand-word{font-size:1.9rem}.profile-button{width:50px;height:50px}.category{height:158px}.category .cat-icon{font-size:1.2rem}.category strong{font-size:.87rem;left:42px}.category small{width:29px;height:29px;font-size:1rem}}
+
+/* Fiches techniques illustrées */
+.species .photo{height:190px;overflow:hidden;background:#082c43}
+.species .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.detail-photo{min-height:300px;overflow:hidden;padding:0;background:#092d43}
+.detail-photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+.photo-credit{font-size:.72rem;color:var(--muted);margin-top:16px}
+.photo-credit a,.source-list a{color:#8ceee7;text-decoration:underline;text-underline-offset:3px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{padding:14px;border:1px solid #9af9f044;border-radius:16px;background:#0b3149aa;display:grid;gap:6px;min-width:0}
+.stat span{font-size:.78rem;color:var(--muted)}
+.stat strong{font-size:.98rem;line-height:1.3}
+.care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px 0}
+.care-card{padding:18px;border:1px solid #9af9f044;border-radius:18px;background:#082a42d9}
+.care-card h3{margin:0 0 7px;color:#8ceee7}
+.care-card p{margin:0;color:#d4e8ee;font-size:.94rem}
+.source-list{padding-left:20px;line-height:2}
+@media(max-width:800px){.detail-hero{grid-template-columns:1fr}.detail-photo,.detail-photo img{min-height:230px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.care-grid{grid-template-columns:1fr}}
+.species-placeholder{height:100%;min-height:145px;display:grid;place-items:center;font-size:4rem;background:radial-gradient(circle at 50% 35%,#1b7189,#08243a 70%)}
+/* Correctif fond : voile sombre appliqué directement à l’image sur toute la page, y compris le footer. */
+body{background:linear-gradient(180deg,#00132365 0%,#001323b8 35%,#001323ed 78%,#001323f5 100%),url("https://images.unsplash.com/photo-1689832097085-43f8f645ebcb?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2200") center top/cover fixed no-repeat!important}
+body:before{display:none!important}
+footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
+.marine-category{border-color:#9cecffb8;box-shadow:inset 0 0 30px #d6ffff55,0 12px 35px #00101d99,0 0 27px #44bfe877}
+/* Les deux univers poissons restent visuellement distincts sur mobile. */
+.category[data-category="Poissons d’eau douce"]{border-color:#9df4e6}
+.category[data-category="Poissons d’eau de mer"]{border-color:#9cecff;box-shadow:inset 0 0 30px #d6ffff55,0 12px 35px #00101d99,0 0 27px #44bfe877}
+</style>
+
+
+<style>
+/* Nouvelle présentation des fiches espèces : photo-bulle, morphs, couleurs, soins et habitat. */
+.fish-profile-hero{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:30px;align-items:center;margin:8px 0 34px}
+.fish-bubble-photo{width:min(100%,390px);aspect-ratio:1;border-radius:48% 52% 46% 54% / 52% 44% 56% 48%;overflow:hidden;position:relative;border:2px solid #b9fff4c9;background:radial-gradient(circle at 30% 20%,#b5fff555,#0c6176 48%,#061d35 80%);box-shadow:inset 0 0 38px #cfffff55,0 0 0 9px #55e5df16,0 12px 42px #0009;animation:aquaBubbleContour 13s ease-in-out infinite}
+.fish-bubble-photo:after{content:"";position:absolute;inset:9px;border:1px solid #eaffff99;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 30px #d8ffff30}
+.fish-bubble-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fish-profile-title .page-title{font-size:clamp(2rem,5vw,3.3rem);margin:7px 0}
+.fish-profile-title .latin{font-size:1.05rem}
+.fish-profile-title .photo-credit{font-size:.76rem;color:var(--muted);margin-top:16px}
+.fish-section{padding:24px 0 30px}
+.fish-section-heading{margin-bottom:17px}
+.fish-section-heading h2{font-size:clamp(1.55rem,4vw,2.1rem);margin:5px 0;letter-spacing:-.04em}
+.fish-section-heading p{color:var(--muted);margin:0}
+.morph-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.morph-card{overflow:hidden;display:grid;grid-template-columns:115px minmax(0,1fr);gap:14px;align-items:center;border:1px solid #9af9f044;border-radius:20px;background:#082a42df;padding:11px}
+.morph-card>img,.morph-placeholder{width:115px;height:120px;object-fit:cover;border-radius:15px}
+.morph-placeholder{display:grid;place-items:center;font-size:2.7rem;background:radial-gradient(circle at 50% 35%,#247e91,#08243a 75%)}
+.morph-card-copy{min-width:0}.morph-card-copy strong{display:block;font-size:1.03rem}.morph-card-copy .tag{margin-top:5px}.morph-card-copy p{font-size:.85rem;color:var(--muted);margin:7px 0}.morph-card-copy a,.map-link{color:#8df2e9;font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
+.fish-empty{border:1px dashed #9af9f055;border-radius:17px;padding:18px;color:var(--muted);background:#082a4277}
+.fish-colors{display:flex;flex-wrap:wrap;gap:12px}
+.color-chip{display:flex;align-items:center;gap:9px;border:1px solid #9af9f044;border-radius:99px;background:#082a42d9;padding:8px 13px;color:#e8fbff}
+.color-chip i{width:23px;height:23px;border-radius:50%;background:var(--swatch);border:1px solid #ffffff88;box-shadow:0 0 12px color-mix(in srgb,var(--swatch),transparent 50%)}
+.habitat-map{height:310px;overflow:hidden;border:1px solid #9af9f066;border-radius:22px;background:#082a42}
+.habitat-map iframe{width:100%;height:100%;border:0;filter:saturate(.8) hue-rotate(155deg)}
+.map-link{display:inline-block;margin-top:12px}.map-note{font-size:.8rem;color:var(--muted);margin-top:8px}
+@media(max-width:800px){.fish-profile-hero{grid-template-columns:1fr;gap:20px}.fish-bubble-photo{width:min(78vw,330px);margin:0 auto}.fish-profile-title{text-align:center}.morph-gallery{grid-template-columns:1fr}.habitat-map{height:250px}}
+@media(max-width:420px){.morph-card{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px}.morph-card>img,.morph-placeholder{width:92px;height:105px}}
+</style>
+
+<style>
+/* Accordéons Morphs et Couleurs */
+.fish-accordion{padding-top:14px;padding-bottom:14px}
+.fish-accordion-panel{overflow:hidden;border:1px solid #9af9f066;border-radius:22px;background:linear-gradient(145deg,#0b3854ed,#061f36f2);box-shadow:0 12px 30px #00101d66,inset 0 1px #ffffff20}
+.fish-accordion-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 21px;min-height:84px}
+.fish-accordion-panel>summary::-webkit-details-marker{display:none}
+.fish-accordion-panel>summary>span{display:grid;gap:3px}
+.fish-accordion-panel>summary .eyebrow{font-size:.72rem}
+.fish-accordion-panel>summary strong{font-size:1.28rem;letter-spacing:-.025em}
+.fish-accordion-panel>summary small{font-size:.84rem;color:var(--muted)}
+.accordion-chevron{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#74e9e31b;border:1px solid #9af9f066;color:#a8fff5;font-size:1.35rem;transition:transform .25s}
+.fish-accordion-panel[open]>summary .accordion-chevron{transform:rotate(180deg)}
+.accordion-content{padding:0 18px 19px}
+.fish-accordion-panel:not([open]) .accordion-content{display:none}
+.fish-accordion .morph-gallery{padding-top:2px}
+.fish-accordion .morph-card{background:#031c30a8;border-color:#9af9f044}
+.morph-credit{display:block;color:#9bb9c8;font-size:.72rem;margin-top:5px}
+.fish-accordion .fish-colors{gap:15px;padding:5px 2px 3px}
+.fish-accordion .color-chip{display:flex;flex-direction:column;gap:7px;min-width:76px;padding:10px 12px;border-radius:20px;background:#031c30a8;font-size:.78rem}
+.color-bubble{display:block;width:43px;height:43px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffffffa8 0%,var(--swatch) 37%,color-mix(in srgb,var(--swatch),#00121f 35%) 100%);border:1px solid #eaffff99;box-shadow:inset -5px -7px 12px #001b2b55,inset 3px 3px 8px #ffffff55,0 0 16px color-mix(in srgb,var(--swatch),transparent 48%);position:relative}
+.color-bubble:after{content:"";position:absolute;top:7px;left:9px;width:10px;height:6px;border-radius:50%;background:#ffffffa8;filter:blur(1px);transform:rotate(-25deg)}
+.palette-note{font-size:.8rem;color:var(--muted);margin:13px 2px 0}
+@media(max-width:480px){.fish-accordion-panel>summary{padding:15px 16px}.accordion-content{padding:0 12px 14px}.fish-accordion .morph-card{grid-template-columns:92px minmax(0,1fr)}}
+</style>
+
+<style>
+/* La photo de chaque poisson flotte doucement dans sa bulle. */
+.fish-bubble-photo{
+ animation:aquaBubbleContour 13s ease-in-out infinite,fishPhotoFloat 8.7s ease-in-out infinite;
+ transform-origin:50% 50%;
+}
+.fish-bubble-photo img{transition:transform 1.2s ease,filter 1.2s ease}
+.fish-bubble-photo:hover img{transform:scale(1.055);filter:saturate(1.08)}
+@keyframes fishPhotoFloat{
+ 0%,100%{translate:0 0;rotate:-.4deg}
+ 28%{translate:2px -7px;rotate:.5deg}
+ 63%{translate:-2px -3px;rotate:-.7deg}
+}
+.morph-card>img{display:block;background:radial-gradient(circle at 30% 25%,#8feeea55,#123d57 65%,#071e34);min-height:120px}
+.species .photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:reduce){.fish-bubble-photo{animation:none}.fish-bubble-photo img{transition:none}}
+</style>
+
+
+
+
+
+<style>
+/* Bulles réalistes : volume, réfraction, reflets et contours nacrés sur tout BioOréa. */
+:root{
+  --bubble-edge:#d8ffffc9;
+  --bubble-glow:#62e9e5;
+  --bubble-deep:#062b46;
+}
+.category,
+.freshwater-level-grid .difficulty-category,
+.fish-bubble-photo,
+.color-bubble,
+.hero-art .orb,
+.bubble{
+  position:relative;
+  isolation:isolate;
+  border:1.5px solid var(--bubble-edge);
+  box-shadow:
+    inset 3px 4px 13px #ffffff55,
+    inset -9px -13px 25px #001a326e,
+    inset 0 0 28px #8fffff2b,
+    0 8px 24px #00101d99,
+    0 0 17px #54e6e455;
+}
+.category{
+  background:
+    radial-gradient(ellipse at 29% 17%,#f2ffff55 0 3%,#baffff20 11%,transparent 34%),
+    radial-gradient(ellipse at 72% 82%,#001a385c,transparent 55%),
+    linear-gradient(145deg,#5ad9db55,#06334b 58%,#021b32);
+}
+.category:after{
+  background:
+    radial-gradient(ellipse at 30% 20%,#ffffffa8 0 5%,#ffffff55 12%,#eaffff1c 25%,transparent 65%);
+  filter:blur(2px);
+  opacity:.9;
+  width:44%;
+  height:24%;
+  left:13%;
+  top:8%;
+  transform:rotate(-25deg);
+}
+.category:before{
+  border-color:#effffff0;
+  box-shadow:inset 0 0 20px #eaffff3b,0 0 12px #a9ffff4d;
+}
+.category img{
+  filter:saturate(1.08) contrast(1.04);
+}
+.category:hover{
+  box-shadow:
+    inset 3px 4px 16px #ffffff66,
+    inset -9px -13px 27px #001a327a,
+    inset 0 0 32px #8fffff3b,
+    0 14px 34px #00101dcc,
+    0 0 27px #54e6e488;
+}
+.freshwater-level-grid .difficulty-category{
+  background:
+    radial-gradient(ellipse at 28% 17%,#ffffff75 0 3%,#d7ffff30 12%,transparent 36%),
+    radial-gradient(ellipse at 70% 82%,#001a385c,transparent 55%),
+    linear-gradient(145deg,#3b9fae,#0a3852 62%,#031b31);
+}
+.freshwater-level-grid .difficulty-category:after{
+  border-color:#effffff0;
+  box-shadow:inset 0 0 18px #eaffff45,0 0 14px #a9ffff66;
+}
+.fish-bubble-photo{
+  background:
+    radial-gradient(ellipse at 28% 17%,#ffffff9c 0 3%,#d9ffff4d 12%,transparent 36%),
+    radial-gradient(ellipse at 72% 85%,#001a3877,transparent 54%),
+    linear-gradient(145deg,#56cbd0,#0a4965 62%,#031b31);
+  box-shadow:
+    inset 4px 5px 17px #ffffff70,
+    inset -12px -16px 30px #00182f88,
+    inset 0 0 34px #baffff45,
+    0 0 0 7px #55e5df16,
+    0 14px 38px #000a,
+    0 0 25px #62e9e566;
+}
+.fish-bubble-photo:before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  top:8%;
+  left:16%;
+  width:34%;
+  height:15%;
+  border-radius:50%;
+  transform:rotate(-27deg);
+  background:linear-gradient(180deg,#ffffffb8,#ffffff16);
+  filter:blur(2px);
+}
+.color-bubble{
+  background:
+    radial-gradient(ellipse at 28% 19%,#ffffffdd 0 4%,#ffffff66 12%,transparent 30%),
+    radial-gradient(circle at 68% 78%,color-mix(in srgb,var(--swatch),#00121f 42%),var(--swatch) 64%,#eaffff55 100%);
+}
+.color-bubble:after{
+  top:12%;
+  left:18%;
+  width:30%;
+  height:13%;
+  background:linear-gradient(180deg,#ffffffdf,#ffffff18);
+  filter:blur(1px);
+}
+.orb{
+  background:
+    radial-gradient(circle at 28% 18%,#ffffff8a 0 4%,#d8ffff35 13%,transparent 36%),
+    radial-gradient(circle at 70% 78%,#062b4d99,transparent 55%),
+    radial-gradient(circle,#54d8d766,#0a456855 75%);
+}
+.bubble{
+  background:
+    radial-gradient(circle at 30% 22%,#ffffffd9 0 7%,#eaffff77 15%,#c9fff52c 34%,#c9fff51c 70%);
+  box-shadow:inset 2px 3px 6px #ffffffa8,inset -3px -5px 9px #001d3b55,0 0 12px #83fff088;
+}
+@media(prefers-reduced-motion:reduce){
+  .category,.freshwater-level-grid .difficulty-category,.fish-bubble-photo,.color-bubble,.orb,.bubble{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="aquaguide-fit-text-in-shapes">
+/* Ajustement typographique global : toutes les pages et vues, sans modifier les formes ni les contenus. */
+main .page :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,em,b),
+.modal :is(h1,h2,h3,h4,h5,p,strong,small,label,button,a,span,li,dt,dd,th,td,em,b),
+.bottomnav button,.navlinks button,footer :is(p,a,span,small,strong) {
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-wrap:pretty;
+}
+#home .category-section .category-grid > button.category strong {
+  font-size:clamp(11px, 1.15vw, 16px)!important;
+  line-height:1.15!important;
+}
+#home .category-section .category-grid > button.category small {
+  font-size:clamp(9px, .85vw, 12px)!important;
+  line-height:1.1!important;
+}
+@media(max-width:480px){
+  #home .category-section .category-grid > button.category strong{font-size:clamp(10px,3vw,13px)!important}
+  #home .category-section .category-grid > button.category small{font-size:10px!important}
+}
+</style>
+<script id="aquaguide-fit-shaped-text">
+(function(){
+  /* Parcourt toutes les vues, pas seulement les formes de la page d'accueil. */
+  const textSelector='main .page h1,main .page h2,main .page h3,main .page h4,main .page h5,main .page p,main .page strong,main .page small,main .page label,main .page button,main .page a,main .page span,main .page li,main .page dt,main .page dd,main .page th,main .page td,main .page em,main .page b,.modal h1,.modal h2,.modal h3,.modal h4,.modal h5,.modal p,.modal strong,.modal small,.modal label,.modal button,.modal a,.modal span,.modal li,.modal dt,.modal dd,.modal th,.modal td,.modal em,.modal b,.bottomnav button,.navlinks button,footer p,footer a,footer span,footer small,footer strong';
+  function fitText(){
+    document.querySelectorAll(textSelector).forEach(node=>{
+      if(!node.textContent.trim() || node.matches('.cat-icon,.tank,.hero-fish,[aria-hidden="true"]') || node.dataset.fitTextDone==='1') return;
+      const cs=getComputedStyle(node);
+      if(cs.display==='inline' || cs.visibility==='hidden' || cs.position==='absolute' && !node.matches('.category strong,.category small')) return;
+      const original=parseFloat(cs.fontSize);
+      if(!Number.isFinite(original)) return;
+      let size=original;
+      node.style.fontSize=original+'px';
+      let tries=0;
+      while(tries<24 && size>10.5 && (node.scrollHeight>node.clientHeight+2 || node.scrollWidth>node.clientWidth+2)){
+        size=Math.max(10.5,size-.5);
+        node.style.fontSize=size+'px';
+        tries++;
+      }
+      node.dataset.fitTextDone='1';
+    });
+  }
+  function refit(){
+    document.querySelectorAll('[data-fit-text-done="1"]').forEach(node=>{
+      node.style.fontSize='';
+      delete node.dataset.fitTextDone;
+    });
+    fitText();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fitText,{once:true});
+  else fitText();
+  window.addEventListener('load',fitText,{once:true});
+  window.addEventListener('resize',refit);
+  const observer=new MutationObserver(()=>fitText());
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.addEventListener('click',event=>{
+    if(event.target.closest('[data-page],[data-category],button')) requestAnimationFrame(refit);
+  });
+})();
+</script>
+
+
+<style id="aquaguide-category-label-layout">
+/* Placement des contenus dans les 7 bulles d'accueil.
+   Les dimensions, contours et border-radius des bulles restent strictement inchangés. */
+#home .category-section .category-grid > .category {
+  text-align:center;
+}
+#home .category-section .category-grid > .category .cat-icon {
+  top:19%!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  font-size:clamp(1.45rem,3.2vw,2.15rem)!important;
+  line-height:1!important;
+  z-index:4;
+}
+#home .category-section .category-grid > .category strong {
+  top:52%!important;
+  bottom:auto!important;
+  left:13%!important;
+  right:13%!important;
+  width:74%;
+  display:block;
+  text-align:center!important;
+  white-space:normal;
+  overflow-wrap:break-word!important;
+  font-size:clamp(12px,1.35vw,17px)!important;
+  line-height:1.12!important;
+  letter-spacing:-.02em;
+  text-shadow:0 2px 8px #00101d,0 1px 3px #00101d!important;
+  z-index:4;
+}
+#home .category-section .category-grid > .category small {
+  left:50%!important;
+  right:auto!important;
+  bottom:9%!important;
+  width:auto!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:5px 11px!important;
+  display:inline-block!important;
+  transform:translateX(-50%);
+  text-align:center!important;
+  white-space:nowrap;
+  font-size:clamp(9px,.9vw,11px)!important;
+  line-height:1.1!important;
+  z-index:4;
+  background:#06334bdc!important;
+  border:1px solid #d5ffff70;
+  box-shadow:0 2px 8px #00101d88;
+}
+@media(max-width:480px){
+  #home .category-section .category-grid > .category .cat-icon {
+    top:18%!important;
+    font-size:1.5rem!important;
+  }
+  #home .category-section .category-grid > .category strong {
+    top:51%!important;
+    left:10%!important;
+    right:10%!important;
+    width:80%;
+    font-size:clamp(11px,3.15vw,14px)!important;
+    line-height:1.08!important;
+  }
+  #home .category-section .category-grid > .category small {
+    bottom:8%!important;
+    padding:4px 9px!important;
+    font-size:9px!important;
+  }
+}
+</style>
+
+
+
+
+<style id="aquaguide-invertebrate-levels">#invert-difficulty-panel[hidden]{display:none}#invert-difficulty-panel{width:100%;display:block}#invert-difficulty-panel[hidden]{display:none!important}#invertebrate-levels .category-grid[hidden]{display:none!important}#invert-difficulty-panel .category-grid{margin-top:20px}#invert-difficulty-panel .difficulty-category{background:linear-gradient(145deg,#174e62,#0a2941);border-radius:30px;min-height:180px}#invert-difficulty-panel .difficulty-category strong{left:10%;right:10%;text-align:center}@media(max-width:480px){#invert-difficulty-panel .difficulty-category{min-height:155px}}</style>
+
+<style id="aquaguide-jellyfish-cards">
+.guide-credit{font-size:.78rem!important;color:#9fc6d4!important;margin-top:-3px!important}
+.jelly-info{padding:10px 12px;margin:12px 0;border:1px solid #8bdde522;border-radius:14px;background:#ffffff08}
+.jelly-info h3{font-size:.98rem;margin:0 0 5px;color:#8ce5e4}
+.jelly-info p{margin:0!important}
+.jelly-sources{margin-top:13px;font-size:.84rem;color:#c6e0e9}
+.jelly-sources ul{padding-left:19px;margin:6px 0}
+.jelly-sources li{margin:5px 0}
+.jelly-sources a{color:#8ce5e4;text-decoration:underline}
+</style>
+
+<style id="aquaguide-jellyfish-home">
+.jelly-home-section{margin:28px 0 34px}
+.jelly-home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.jelly-home-card{display:block;text-align:left;padding:0;overflow:hidden;border:1px solid #aaf9f455;border-radius:20px;background:linear-gradient(145deg,#0b3b55ed,#061d32f5);color:#eafaff;cursor:pointer;min-width:0}
+.jelly-home-card img{display:block;width:100%;height:160px;object-fit:cover}
+.jelly-home-card span{display:flex;flex-direction:column;gap:4px;padding:13px}
+.jelly-home-card strong{font-size:1rem}
+.jelly-home-card em{font-size:.82rem;color:#8ce5e4}
+.jelly-home-card small{font-size:.82rem;line-height:1.45;color:#c6e0e9}
+.jelly-home-note{font-size:.88rem;line-height:1.5;color:#c6e0e9;margin-top:12px}
+@media(max-width:850px){.jelly-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.jelly-home-grid{grid-template-columns:1fr}.jelly-home-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.jelly-home-card img{height:100%;min-height:145px}.jelly-home-card span{padding:10px}}
+</style>
+
+<style id="aquaguide-waterdrop-brand-logo">.jelly-logo{display:block;width:58px;height:58px;flex:0 0 58px;object-fit:contain;filter:drop-shadow(0 0 10px #43dfe577)}@media(max-width:380px){.jelly-logo{width:52px;height:52px;flex-basis:52px}}</style>
+<link rel="icon" type="image/svg+xml" href="./assets/aquaguide-logo.svg">
+<style id="aquaguide-world-entry-layout">
+#home .world-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#home .world-entry-card{height:clamp(300px,40vw,390px);min-height:0;border-radius:50% / 38%;}
+#home .world-entry-card strong{left:12%;right:12%;width:76%;bottom:23%;top:auto;font-size:clamp(1.1rem,2.4vw,1.7rem);text-align:center}
+#home .world-entry-card .cat-icon{top:18%;left:50%;bottom:auto;transform:translateX(-50%);font-size:clamp(2rem,4vw,3rem)}
+#home .world-entry-card small{left:50%;right:auto;bottom:11%;transform:translateX(-50%);white-space:nowrap}
+#aquatic-world .aquatic-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#aquatic-world .aquatic-category-grid .category{height:clamp(185px,28vw,245px);min-height:0}
+#aquatic-world .aquatic-category-grid .category strong{left:12%;right:12%;width:76%;bottom:22%;top:auto;text-align:center;font-size:clamp(1rem,2vw,1.3rem)}
+#aquatic-world .aquatic-category-grid .category .cat-icon{top:18%;left:50%;bottom:auto;transform:translateX(-50%);font-size:clamp(1.7rem,3vw,2.2rem)}
+#aquatic-world .aquatic-category-grid .category small{left:50%;right:auto;bottom:9%;transform:translateX(-50%)}
+#terrestrial-world .terrestrial-intro{margin-top:24px;padding:35px;border:1px solid #b9fff455;border-radius:28px;background:linear-gradient(145deg,#123b46dd,#08243bed);text-align:center;box-shadow:0 15px 40px #00101d99}
+#terrestrial-world .terrestrial-intro>span{font-size:4rem}
+#terrestrial-world .terrestrial-intro p{color:var(--muted)}
+@media(max-width:480px){#home .world-entry-grid,#aquatic-world .aquatic-category-grid{gap:12px}#home .world-entry-card{height:clamp(245px,64vw,285px);border-radius:50% / 36%}#aquatic-world .aquatic-category-grid .category{height:175px}#home .world-entry-card strong{font-size:1rem}#home .world-entry-card small{font-size:.65rem;white-space:normal;width:80%}}
+</style>
+<style id="aquaguide-terrestrial-catalogue">
+#terrestrial-world .terrestrial-section-head{margin:34px 0 18px}
+#terrestrial-world .terrestrial-section-head h2{color:#eaffdf}
+#terrestrial-world .terrestrial-section-head p{color:#e0f4df}
+#terrestrial-world .terrestrial-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#terrestrial-world .terrestrial-category{height:clamp(185px,22vw,235px);min-height:0;border-color:#b8eac477}
+#terrestrial-world .terrestrial-category strong{left:10%;right:10%;width:80%;bottom:20%;top:auto;text-align:center;font-size:clamp(1rem,1.8vw,1.25rem)}
+#terrestrial-world .terrestrial-category .cat-icon{top:17%;left:50%;bottom:auto;transform:translateX(-50%);font-size:clamp(1.7rem,3vw,2.2rem)}
+#terrestrial-world .terrestrial-detail{margin-top:34px;padding:clamp(18px,3vw,30px);border:1px solid #b9eac477;border-radius:26px;background:rgba(5,35,18,.86);box-shadow:0 16px 42px #00150d88;scroll-margin-top:20px}
+#terrestrial-world .terrestrial-detail .page-title{font-size:clamp(1.8rem,4vw,2.5rem);margin:8px 0}
+#terrestrial-world .terrestrial-detail .muted{color:#e5f5e5}
+#terrestrial-world .terrestrial-subcategory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+#terrestrial-world .terrestrial-subcategory{padding:18px 20px;border:1px solid #b9eac455;border-radius:20px;background:rgba(17,68,34,.64)}
+#terrestrial-world .terrestrial-subcategory h3{margin:0 0 10px;color:#c8f2ce;font-size:1.08rem}
+#terrestrial-world .terrestrial-subcategory ul{margin:0;padding-left:20px;color:#f0fff0}
+#terrestrial-world .terrestrial-subcategory li{padding:3px 0}
+#terrestrial-world .terrestrial-detail .back{margin-bottom:10px}
+@media(max-width:700px){#terrestrial-world .terrestrial-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#terrestrial-world .terrestrial-category{height:175px}#terrestrial-world .terrestrial-subcategory-grid{grid-template-columns:1fr}}
+</style>
+<style id="aquaguide-terrestrial-world-background">
+#terrestrial-world{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:calc(100% + 48px);
+  margin-left:-24px;
+  min-height:calc(100svh - 92px);
+  padding:clamp(22px,4vw,46px);
+  border:0;
+  border-radius:0;
+  background:
+    linear-gradient(90deg,rgba(5,28,20,.88) 0%,rgba(7,38,25,.72) 48%,rgba(7,30,22,.35) 100%),
+    linear-gradient(0deg,rgba(3,20,15,.58),transparent 65%),
+    url("https://cdn.sanity.io/images/5z5awbll/production/3635dff47a3a6e04b604ba99587f7cfcdb3e17a4-3000x2000.jpg?auto=format&h=1600&w=2400") center/cover no-repeat;
+  box-shadow:none;
+}
+/* L'en-tête reste transparent : il laisse apparaître le fond unique du body. */
+#terrestrial-world .back{
+  color:#f3ffe9;
+  background:rgba(9,43,30,.72);
+  border:1px solid #d9f4c477;
+}
+#terrestrial-world .eyebrow{color:#c6ed9e;text-shadow:0 2px 8px #00150d}
+#terrestrial-world .page-title{
+  color:#f4ffe9;
+  text-shadow:0 3px 16px #00150d,0 1px 3px #00150d;
+}
+#terrestrial-world>.muted{
+  max-width:650px;
+  color:#e4f4d8;
+  font-size:1.08rem;
+  text-shadow:0 2px 9px #00150d;
+}
+#terrestrial-world .terrestrial-intro{
+  max-width:720px;
+  margin-top:clamp(55px,10vh,105px);
+  padding:clamp(24px,4vw,42px);
+  color:#f4ffe9;
+  border:1px solid #d5efc477;
+  border-radius:26px;
+  background:rgba(8,38,27,.72);
+  backdrop-filter:blur(7px);
+  text-align:left;
+  box-shadow:0 16px 42px #00150d77;
+}
+#terrestrial-world .terrestrial-intro h2{color:#d9f5b8;text-shadow:0 2px 8px #00150d}
+#terrestrial-world .terrestrial-intro p{color:#f0f7e9}
+@media(max-width:800px){
+ #terrestrial-world{
+  width:calc(100% + 34px);
+  margin-left:-17px;
+  min-height:calc(100svh - 92px);
+  padding:18px 17px 90px;
+  background-position:center center;
+ }
+ #terrestrial-world .terrestrial-intro{margin-top:58px}
+}
+@media(max-width:600px){
+ #terrestrial-world{min-height:calc(100svh - 92px)}
+ #terrestrial-world .terrestrial-intro{margin-top:58px}
+}
+</style>
+<style id="aquaguide-terrestrial-global-theme">
+body.terrestrial-theme{
+ --bg:#092416;--panel:#103b25;--panel2:#1b5733;--ink:#f4fff5;--muted:#c5e8ce;
+ --cyan:#b9efc2;--teal:#65bd79;--coral:#a6e6a9;--line:#d5f5dc45;--glass:#eaffef16;
+ background:linear-gradient(135deg,rgba(4,26,13,.58),rgba(8,46,23,.42)),url("https://cdn.sanity.io/images/5z5awbll/production/3635dff47a3a6e04b604ba99587f7cfcdb3e17a4-3000x2000.jpg?auto=format&h=1600&w=2400") center/cover fixed;
+ color:#f4fff5;
+}
+body.terrestrial-theme .topbar{background:rgba(5,35,18,.94);border-bottom-color:#b9efc255}
+body.terrestrial-theme .brand-word{color:#fff}
+body.terrestrial-theme .brand-word span{color:#9be2a7}
+body.terrestrial-theme .navlinks button,
+body.terrestrial-theme .profile-button,
+body.terrestrial-theme .pillbtn{color:#f4fff5}
+body.terrestrial-theme .navlinks button.active,
+body.terrestrial-theme .navlinks button:hover{color:#b7efbd}
+body.terrestrial-theme #terrestrial-world,
+body.terrestrial-theme #terrestrial-world *{color:#f4fff5}
+body.terrestrial-theme #terrestrial-world .eyebrow,
+body.terrestrial-theme #terrestrial-world .terrestrial-intro h2{color:#a9e8ae}
+body.terrestrial-theme #terrestrial-world .back{color:#fff}
+body.terrestrial-theme #terrestrial-world .terrestrial-intro p,
+body.terrestrial-theme #terrestrial-world>.muted{color:#effff0}
+body.terrestrial-theme #terrestrial-world .terrestrial-intro{background:rgba(5,38,18,.76);border-color:#b8eac477}
+body.terrestrial-theme .jelly-logo{filter:drop-shadow(0 0 10px #9be2a799)}
+@media(max-width:700px){body.terrestrial-theme{background-attachment:scroll}}
+</style>
+<style id="bioorea-terrestrial-shared-background">
+/* Une seule image portée par body : l'en-tête la laisse visible en mode terrestre. */
+body.terrestrial-theme{
+ background-image:linear-gradient(135deg,rgba(4,26,13,.40),rgba(8,46,23,.28)),url("https://images.unsplash.com/photo-1636525653613-2a3a05c00759?auto=format&fit=crop&w=2000&q=90");
+ background-position:center top;
+ background-size:cover;
+ background-attachment:fixed;
+ background-repeat:no-repeat;
+}
+body.terrestrial-theme .topbar{
+ background:transparent!important;
+ border-bottom-color:transparent!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+body.terrestrial-theme #terrestrial-world{
+ background:transparent!important;
+}
+@media(max-width:700px){
+ body.terrestrial-theme{background-attachment:scroll}
+}
+</style>
+
+<style id="terrestrial-single-continuous-background">
+/* Une seule photo couvre toute la page, y compris l'en-tête situé au-dessus du contenu. */
+body.terrestrial-theme{
+  background-color:#062313!important;
+  background-image:linear-gradient(180deg,rgba(2,20,9,.42),rgba(3,27,12,.70) 55%,rgba(2,20,9,.86)),url("https://cdn.sanity.io/images/5z5awbll/production/3635dff47a3a6e04b604ba99587f7cfcdb3e17a4-3000x2000.jpg?auto=format&h=1600&w=2400")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body.terrestrial-theme:before{content:none!important;display:none!important}
+body.terrestrial-theme .topbar{background:transparent!important;border:0!important;backdrop-filter:none!important}
+body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(5,28,20,.68),rgba(7,38,25,.40) 55%,rgba(7,30,22,.24)),url("https://cdn.sanity.io/images/5z5awbll/production/3635dff47a3a6e04b604ba99587f7cfcdb3e17a4-3000x2000.jpg?auto=format&h=1600&w=2400") center/cover no-repeat!important;}
+@media(max-width:700px){
+  body.terrestrial-theme{background-attachment:scroll!important}
+}
+</style>
+
+
+
+<style id="biorea-organic-world-ovals">
+/* Ovales plus naturels et textes contenus dans leur zone de lecture */
+#home .world-entry-card{
+  height:clamp(345px,45vw,440px)!important;
+  border-radius:46% 54% 43% 57% / 39% 46% 54% 61%;
+  transform:rotate(-1.2deg);
+  overflow:hidden;
+}
+#home .world-entry-card:nth-child(even){
+  border-radius:54% 46% 57% 43% / 46% 39% 61% 54%;
+  transform:rotate(1.3deg);
+}
+#home .world-entry-card strong{
+  left:9%!important;right:9%!important;width:82%!important;
+  bottom:22%!important;top:auto!important;
+  display:flex;justify-content:center;align-items:center;
+  min-height:2.2em;padding:0 5px;
+  font-size:clamp(1rem,2.15vw,1.5rem)!important;
+  line-height:1.12!important;letter-spacing:-.025em;
+  text-align:center!important;text-wrap:balance;
+  overflow-wrap:break-word;hyphens:auto;
+}
+#home .world-entry-card small{
+  left:50%!important;right:auto!important;
+  bottom:10%!important;transform:translateX(-50%);
+  width:max-content;max-width:78%;
+  white-space:normal!important;text-wrap:balance;
+  font-size:clamp(.65rem,1.1vw,.82rem)!important;
+  line-height:1.18!important;text-align:center;
+  padding:3px 7px;border-radius:12px;
+}
+#home .world-entry-card .cat-icon{
+  top:17%;left:50%;transform:translateX(-50%);
+}
+#home .world-entry-card:hover{transform:translateY(-5px) rotate(0deg)}
+@media(max-width:800px){
+  #home .world-entry-card{
+    height:clamp(285px,74vw,330px)!important;
+    border-radius:44% 56% 47% 53% / 38% 45% 55% 62%;
+  }
+  #home .world-entry-card:nth-child(even){
+    border-radius:56% 44% 53% 47% / 45% 38% 62% 55%;
+  }
+  #home .world-entry-card strong{
+    left:8%!important;right:8%!important;width:84%!important;
+    bottom:22%!important;font-size:clamp(.88rem,3.6vw,1.08rem)!important;
+    line-height:1.1!important;padding:0 3px;
+  }
+  #home .world-entry-card small{
+    max-width:78%;bottom:9%!important;
+    font-size:clamp(.62rem,2.25vw,.72rem)!important;
+    line-height:1.15!important;
+  }
+}
+@media(max-width:380px){
+  #home .world-entry-card strong{font-size:.84rem!important}
+  #home .world-entry-card small{font-size:.6rem!important;max-width:76%}
+}
+</style>
+ 
+
+<style id="biorea-terrestrial-organic-shapes">
+/* Monde terrestre : toutes les catégories et les photos d'espèces adoptent une silhouette organique. */
+#terrestrial-world .terrestrial-category {
+  border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%;
+
+  overflow: hidden;
+}
+#terrestrial-world .terrestrial-category:nth-child(even) {
+
+}
+#terrestrial-world .terrestrial-category img {
+  border-radius: inherit;
+}
+.terrestrial-directory-photo,
+.terrestrial-profile-photo {
+  border-radius: 47% 43% 46% 40% / 40% 46% 42% 48%;
+  overflow: hidden;
+
+  isolation: isolate;
+}
+.terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
+.terrestrial-profile:nth-child(even) .terrestrial-profile-photo {
+
+}
+.terrestrial-directory-photo img,
+.terrestrial-profile-photo img {
+  border-radius: inherit;
+}
+</style>
+<style id="biorea-terrestrial-aqua-style-contours">
+/* Même traitement que les bulles photo aquatiques, appliqué au monde terrestre. */
+#terrestrial-world .terrestrial-category,
+.terrestrial-directory-photo,
+.terrestrial-profile-photo {
+  border: 2px solid #b8eac4;
+  box-shadow: inset 0 0 30px #d6ffe055, 0 0 0 8px #8be6a018, 0 12px 35px #00150d88;
+  position: relative;
+}
+.terrestrial-directory-photo,
+.terrestrial-profile-photo { isolation: isolate; }
+.terrestrial-directory-photo::after,
+.terrestrial-profile-photo::after {
+  content: ""; position: absolute; inset: 9px; z-index: 2;
+  border: 1px solid #effff099; border-radius: inherit;
+  pointer-events: none; box-shadow: inset 0 0 28px #e4ffeb30;
+}
+#terrestrial-world .terrestrial-category::after {
+  content: ""; position: absolute; inset: 8px; z-index: 3;
+  border: 1px solid #effff099; border-radius: inherit;
+  pointer-events: none; box-shadow: inset 0 0 25px #e4ffeb25;
+}
+.terrestrial-directory-photo img,
+.terrestrial-profile-photo img { border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  #terrestrial-world .terrestrial-category,
+  .terrestrial-directory-photo,
+  .terrestrial-profile-photo { animation: none !important; }
+}
+</style>
+
+</head>
+<style id="biorea-jelly-loader-style">
+#biorea-jelly-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#12536b 0%,#082b43 48%,#031626 100%);color:#effffb;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#biorea-jelly-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#biorea-jelly-loader .loader-content{display:grid;justify-items:center;gap:17px;text-align:center}
+#biorea-jelly-loader .loader-jelly{font-size:clamp(4rem,16vw,6rem);line-height:1;display:block;filter:drop-shadow(0 0 22px #80f5e7a8);animation:biorea-jelly-spin 2.4s ease-in-out infinite}
+#biorea-jelly-loader .loader-brand{font-size:1.65rem;font-weight:850;letter-spacing:-.045em}
+#biorea-jelly-loader .loader-brand span{color:#83eee0}
+#biorea-jelly-loader .loader-caption{margin:0;color:#c2e7e8;font-size:.92rem;letter-spacing:.025em}
+#biorea-jelly-loader .loader-dots{display:flex;gap:7px;margin-top:2px}
+#biorea-jelly-loader .loader-dots i{width:6px;height:6px;border-radius:50%;background:#83eee0;opacity:.35;animation:biorea-loader-pulse 1s ease-in-out infinite}
+#biorea-jelly-loader .loader-dots i:nth-child(2){animation-delay:.16s}
+#biorea-jelly-loader .loader-dots i:nth-child(3){animation-delay:.32s}
+@keyframes biorea-jelly-spin{0%{transform:rotate(-12deg) scale(.96)}50%{transform:rotate(348deg) scale(1.06)}100%{transform:rotate(708deg) scale(.96)}}
+@keyframes biorea-loader-pulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){#biorea-jelly-loader .loader-jelly,#biorea-jelly-loader .loader-dots i{animation:none}#biorea-jelly-loader{transition:none}}
+</style>
+<body><div id="biorea-jelly-loader" role="status" aria-live="polite" aria-label="Chargement de BioOréa">
+  <div class="loader-content">
+    <span class="loader-jelly" aria-hidden="true">🪼</span>
+    <div class="loader-brand">Bio<span>Oréa</span></div>
+    <p class="loader-caption">Préparation de votre univers…</p>
+    <div class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var screen=document.getElementById('biorea-jelly-loader');
+  if(!screen)return;
+  var started=Date.now(),closed=false;
+  function closeLoader(){
+    if(closed)return;
+    closed=true;
+    var wait=Math.max(0,2000-(Date.now()-started));
+    window.setTimeout(function(){
+      screen.classList.add('is-hidden');
+      screen.setAttribute('aria-hidden','true');
+    },wait);
+  }
+  document.addEventListener('DOMContentLoaded',closeLoader,{once:true});
+  window.addEventListener('load',closeLoader,{once:true});
+  window.setTimeout(closeLoader,8000);
+})();
+</script>
+
+<header class="topbar"><div class="shell nav">
+<a class="brand" href="#" data-page="home"><img class="jelly-logo" src="./assets/aquaguide-logo.svg" alt="Logo AquaGuide — goutte d’eau et feuille"><span class="brand-word">Bio<span>Oréa</span></span></a><button class="profile-button" data-page="parametres" aria-label="Profil">♟</button>
+<nav class="navlinks" aria-label="Navigation principale"><button class="active" data-page="home">Accueil</button><button data-page="catalogue">Catalogue</button><button data-page="mes-equipements">Mes équipements</button></nav>
+<button class="pillbtn" data-page="catalogue">Explorer <span aria-hidden="true">↗</span></button>
+</div></header>
+<main class="shell">
+<div id="home" class="page active">
+<section class="hero">
+<div><div class="eyebrow">Bienvenue dans votre</div><h1>monde <span>vivant</span></h1><p class="lead">Explorez les plantes, les animaux et les écosystèmes. Apprenez à mieux connaître chaque espèce.</p>
+<div class="searchbox"><span class="search-symbol">⌕</span><input id="homeSearch" type="search" placeholder="Rechercher une espèce aquatique ou terrestre…" aria-label="Rechercher une espèce"><button class="filter-btn" id="searchBtn" aria-label="Rechercher">☷</button></div>
+</div>
+<div class="hero-art" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="hero-fish">🐠</div><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></div>
+</section>
+<section class="category-section world-entry-section"><div class="section-head"><div><div class="eyebrow">À explorer</div><h2>Choisissez votre monde</h2></div><p>Deux univers à découvrir.</p></div>
+<div class="category-grid world-entry-grid">
+<button class="category world-entry-card" data-page="aquatic-world"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1000&q=85" alt="Paysage sous-marin"><span class="cat-icon">🌊</span><strong>Monde aquatique</strong><small>8 catégories à explorer</small></button>
+<button class="category world-entry-card" data-page="terrestrial-world"><img loading="lazy" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85" alt="Forêt verdoyante"><span class="cat-icon">🌿</span><strong>Monde terrestre</strong><small>Explorer la biodiversité terrestre</small></button>
+</div></section> 
+<section class="jelly-home-section">
+ <div class="section-head"><div><div class="eyebrow">Nouveau guide</div><h2>À la découverte des méduses</h2></div><p>Deux espèces à observer dans des installations domestiques spécialisées.</p></div>
+ <div class="jelly-home-grid">
+  <button class="jelly-home-card" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jellyfish_Aurelia_aurita.JPG" alt="Méduse lune Aurelia aurita"><span><strong>Méduse lune</strong><em>Aurelia aurita</em><small>Petit aquarium kreisel domestique possible ; maintenance spécialisée et alimentation suivie.</small></span></button>
+  <button class="jelly-home-card" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Cassiopeia_andromeda_(Upside-down_jellyfish).jpg" alt="Méduse renversée Cassiopea andromeda"><span><strong>Méduse renversée</strong><em>Cassiopea andromeda</em><small>Bac marin peu profond et dédié, avec large surface au sol ; environ 75 L ou davantage à valider.</small></span></button>
+ </div>
+ <p class="jelly-home-note">Ces deux espèces peuvent être envisagées chez un particulier avec un aquarium spécialisé de taille domestique. Elles ne conviennent pas à un aquarium classique pour poissons et demandent une maintenance expérimentée.</p>
+</section>
+<section><div class="section-head"><div><div class="eyebrow">Le carnet de bord</div><h2>Votre aventure commence ici</h2></div></div><div class="feature-grid">
+<article class="feature"><span class="tag">Espace personnel</span><h3>Vos aquariums, réunis au même endroit.</h3><p>Enregistrez plusieurs bacs, leurs caractéristiques et leurs habitants. Les données restent dans ce navigateur.</p><button class="primary" data-page="aquariums">Accéder à mes aquariums</button></article>
+<article class="feature"><span class="tag">Catalogue évolutif</span><h3>Apprendre avant d'accueillir.</h3><p>Retrouvez les informations essentielles, les besoins et les particularités des espèces.</p><button class="secondary" data-page="catalogue">Parcourir le catalogue</button></article>
+</div></section>
+</div> 
+
+<div id="aquatic-world" class="page"><button class="back" data-page="home">← Accueil</button><div class="section-head"><div><div class="eyebrow">Monde aquatique</div><h1 class="page-title">Explorez le monde aquatique</h1></div><p class="muted">Choisissez une catégorie pour commencer.</p></div>
+<div class="category-grid aquatic-category-grid">
+<button class="category" data-category="Vertébrés"><img loading="lazy" src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt="Poissons dans un aquarium"><span class="cat-icon">🐠</span><strong>Vertébrés</strong></button>
+<button class="category" data-category="Invertébrés"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lysmata_amboinensis.jpg?width=900" alt="Crevette nettoyeuse"><span class="cat-icon">🦐</span><strong>Invertébrés</strong></button>
+<button class="category" data-category="Méduses"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jellyfish_Aurelia_aurita.JPG" alt="Méduse lune"><span class="cat-icon">🪼</span><strong>Méduses</strong></button>
+<button class="category" data-category="Plantes et algues"><img loading="lazy" src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=700&q=80" alt="Plantes aquatiques"><span class="cat-icon">🌿</span><strong>Plantes et algues</strong></button>
+<button class="category" data-category="Décors et substrats"><img loading="lazy" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="Rochers et substrat aquatique"><span class="cat-icon">🪨</span><strong>Décors et substrats</strong></button>
+<button class="category" data-category="Biotopes"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80" alt="Biotope aquatique"><span class="cat-icon">🌊</span><strong>Biotopes</strong></button>
+<button class="category" data-page="aquariums"><img loading="lazy" src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80" alt="Aquarium"><span class="cat-icon">🫧</span><strong>Mes aquariums</strong><small>Ouvrir ↗</small></button>
+<button class="category" data-category="Autres univers"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80" alt="Paysage sous-marin"><span class="cat-icon">🧭</span><strong>Autres univers</strong><small>Découvrir ↗</small></button>
+</div></div>
+<div id="terrestrial-world" class="page">
+<button class="back" data-page="home">← Accueil</button>
+<div class="eyebrow">🌿 Univers terrariophile</div>
+<h1 class="page-title">Monde terrestre</h1>
+<p class="muted">Explorez les animaux, les invertébrés et les plantes que l’on peut rencontrer en terrarium, vivarium ou dans un habitat terrestre adapté.</p>
+
+<div class="section-head terrestrial-section-head"><div><div class="eyebrow">À découvrir</div><h2>Les catégories terrestres</h2></div><p>9 univers à explorer</p></div>
+<div class="category-grid terrestrial-category-grid">
+<button class="category terrestrial-category" data-terrestrial-category="reptiles"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/EUBLEPHARIS-MACULARIUS_Leopard-Gecko_Leopardgecko_201705276003.jpg?width=1200" alt="Gecko"><span class="cat-icon">🦎</span><strong>Reptiles</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="amphibians"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dendrobates_tinctorius_male.JPG?width=1200" alt="Grenouille"><span class="cat-icon">🐸</span><strong>Amphibiens</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="arachnids"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Female_Jumping_Spider_-_Phidippus_regius_-_Florida.jpg?width=1200" alt="Araignée"><span class="cat-icon">🕷️</span><strong>Arachnides</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="insects"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/2012-09-03_15-12-59-Extatosoma_tiaratum.jpg?width=1200" alt="Insecte"><span class="cat-icon">🪲</span><strong>Insectes</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="myriapods"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Archispirostreptus_gigas.jpg?width=1200" alt="Mille-pattes"><span class="cat-icon">🐛</span><strong>Myriapodes</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="cleanup"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Isopods_consuming_snake_shed.jpg?width=1200" alt="Cloporte"><span class="cat-icon">🍂</span><strong>Cloportes et microfaune</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="mammals"><img loading="lazy" src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=1200&q=90" alt="Petit rongeur"><span class="cat-icon">🐹</span><strong>Petits mammifères</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="plants"><img loading="lazy" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=90" alt="Plantes tropicales"><span class="cat-icon">🌱</span><strong>Plantes de terrarium</strong></button>
+<button class="category terrestrial-category" data-terrestrial-category="habitats"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Inside_the_Terrarium_(Unsplash).jpg?width=1200" alt="Terrarium végétalisé"><span class="cat-icon">🌳</span><strong>Habitats et terrariums</strong></button><button class="category terrestrial-category" data-page="terrariums"><img loading="lazy" src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1200&q=85" alt="Terrarium tropical végétalisé"><span class="cat-icon">🦎</span><strong>Mes terrariums</strong><small>Gérer mes installations ↗</small></button>
+</div>
+<div id="terrestrial-category-detail" class="terrestrial-detail" hidden></div>
+<div class="notice guide-note">Important : cette encyclopédie présente des espèces à titre informatif. La détention dépend de la législation locale, de l’origine légale de l’animal et de ses besoins. Certaines espèces demandent des installations spécialisées ; les tortues terrestres et les petits mammifères, notamment, ne vivent pas dans un petit terrarium standard.</div>
+</div>
+<div id="terrestrial-directory" class="page terrestrial-screen"><button class="back" type="button" data-terrestrial-directory-back>← Retour aux catégories</button><div id="terrestrialDirectoryContent"></div></div>
+<div id="terrestrial-species-detail" class="page terrestrial-screen"><button class="back" type="button" data-terrestrial-detail-back>← Retour au répertoire</button><div id="terrestrialSpeciesDetailContent"></div></div>
+<div id="fish-categories" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Univers des poissons</div><h1 class="page-title">Choisissez votre milieu</h1><p class="muted">Découvrez les espèces adaptées à chaque environnement.</p><div class="category-grid">
+<button class="category" data-category="Poissons d’eau douce"><img loading="lazy" src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt=""><span class="cat-icon">💧</span><strong>Poissons d’eau douce</strong></button>
+<button class="category marine-category" data-category="Poissons d’eau de mer"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amphiprion_ocellaris.jpg?width=900" alt=""><span class="cat-icon">🌊</span><strong>Poissons d’eau de mer</strong></button>
+</div></div>
+<div id="freshwater-levels" class="page"><button class="back" data-page="fish-categories">← Retour aux milieux</button><div class="eyebrow">Poissons d’eau douce</div><h1 class="page-title">Choisissez votre niveau</h1><p class="muted">Retrouvez les espèces classées selon la difficulté générale de leur maintenance.</p><div class="category-grid freshwater-level-grid">
+<button class="category difficulty-category" data-difficulty="all"><img loading="lazy" src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt="Banc de poissons en aquarium"><span class="cat-icon">🐠</span><strong>Tous les poissons</strong><small>50 espèces</small></button>
+<button class="category difficulty-category easy-level" data-difficulty="easy"><img loading="lazy" src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=700&q=80" alt="Poissons tropicaux en aquarium"><span class="cat-icon">🌱</span><strong>Facile</strong><small>15 espèces</small></button>
+<button class="category difficulty-category medium-level" data-difficulty="medium"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=700&q=80" alt="Milieu aquatique naturel"><span class="cat-icon">🫧</span><strong>Moyennement difficile</strong><small>29 espèces</small></button>
+<button class="category difficulty-category hard-level" data-difficulty="hard"><img loading="lazy" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="Eau et récif aquatique"><span class="cat-icon">🧪</span><strong>Difficile</strong><small>6 espèces</small></button>
+</div><p class="notice" style="margin-top:20px">Classement indicatif pour l’aquariophilie marine : les poissons marins demandent généralement une eau salée stable, un bac cyclé et un suivi régulier. « Facile » reste relatif et ne signifie pas adapté à un petit aquarium.</p></div>
+<div id="marine-levels" class="page"><button class="back" data-page="fish-categories">← Retour aux milieux</button><div class="eyebrow">Poissons d’eau de mer</div><h1 class="page-title">Choisissez votre niveau</h1><p class="muted">Les espèces marines sont classées selon la difficulté générale de leur maintenance.</p><div class="category-grid freshwater-level-grid">
+<button class="category difficulty-category" data-marine-difficulty="all"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Amphiprion_ocellaris.jpg?width=900" alt="Poisson-clown"><span class="cat-icon">🌊</span><strong>Tous les poissons marins</strong><small>45 espèces</small></button>
+<button class="category difficulty-category easy-level" data-marine-difficulty="easy"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gramma_loreto.jpg?width=900" alt="Gramma royal"><span class="cat-icon">🌱</span><strong>Facile</strong><small>14 espèces</small></button>
+<button class="category difficulty-category medium-level" data-marine-difficulty="medium"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Zebrasoma_flavescens.jpg?width=900" alt="Chirurgien jaune"><span class="cat-icon">🫧</span><strong>Moyennement difficile</strong><small>21 espèces</small></button>
+<button class="category difficulty-category hard-level" data-marine-difficulty="hard"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Synchiropus_splendidus.jpg?width=900" alt="Poisson mandarin"><span class="cat-icon">🧪</span><strong>Difficile</strong><small>10 espèces</small></button>
+</div><p class="notice" style="margin-top:20px">Le niveau dépend de la stabilité de l’eau, du régime alimentaire, de la taille adulte, du comportement et de la disponibilité de nourriture adaptée. Certains poissons demandent un aquarium spécialisé.</p></div>
+<div id="invertebrate-levels" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Univers des invertébrés</div><h1 class="page-title">Explorez les familles</h1><p class="muted">Choisissez une famille pour découvrir les espèces d’eau douce et d’eau de mer.</p><div id="invert-water-grid" class="category-grid freshwater-level-grid">
+<button class="category difficulty-category" data-invert-water="freshwater"><span class="cat-icon">💧</span><strong>Invertébrés d’eau douce</strong><small>Escargots, crevettes, crabes et écrevisses</small></button>
+<button class="category difficulty-category" data-invert-water="marine"><span class="cat-icon">🌊</span><strong>Invertébrés d’eau de mer</strong><small>Crevettes, crabes et espèces récifales</small></button>
+</div><div id="invert-family-panel" hidden></div><div id="invert-difficulty-panel" hidden></div><p class="notice" style="margin-top:20px">Attention : certaines espèces sont réservées aux aquariums récifaux spécialisés ou aux paludariums. Vérifiez toujours les besoins, la provenance, la réglementation et la compatibilité avant toute maintenance.</p></div>
+<div id="plant-levels" class="page">
+<button class="back" data-page="home">← Accueil</button><div class="eyebrow">Univers végétal</div><h1 class="page-title">Choisir ses plantes</h1>
+<p class="muted">Commencez par le type de culture, puis choisissez le niveau de difficulté.</p>
+<div id="plant-co2-grid" class="category-grid freshwater-level-grid">
+<button class="category difficulty-category" data-plant-co2="without"><span class="cat-icon">🌱</span><strong>Sans CO₂ ajouté</strong><small>Plantes adaptées à une culture sans injection de CO₂</small></button>
+<button class="category difficulty-category" data-plant-co2="with"><span class="cat-icon">🫧</span><strong>Avec CO₂ recommandé</strong><small>Plantes qui profitent d’un apport de CO₂ pour mieux pousser</small></button>
+</div><div id="plant-difficulty-panel" hidden></div>
+<p class="notice" style="margin-top:20px">« Sans CO₂ » signifie sans injection dédiée : les plantes utilisent le CO₂ naturellement présent dans l’eau. Lumière, nutriments et entretien restent importants. Les catégories indiquent une tendance de culture, pas une obligation absolue.</p></div>
+<div id="catalogue" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">La bibliothèque vivante</div><h1 class="page-title">Explorer le catalogue</h1><p class="muted">Retrouvez dans un seul catalogue les espèces aquatiques et terrestres, les plantes et les autres formes de vie présentées sur BioOréa.</p><div class="toolbar"><input id="catalogSearch" type="search" placeholder="Nom courant ou scientifique…"><select id="difficultyFilter" aria-label="Filtrer par difficulté"><option value="all">Tous les niveaux</option><option value="easy">Facile</option><option value="medium">Moyennement difficile</option><option value="hard">Difficile</option></select><select id="typeFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option value="freshwater">Poissons d’eau douce</option><option value="marine">Poissons d’eau de mer</option><option value="Poissons">Tous les poissons</option><option value="Invertébrés">Invertébrés</option><option value="Plantes et algues">Plantes aquatiques</option></select></div><div id="speciesList" class="species-grid"></div><p class="notice" style="margin-top:20px">Prototype : les fiches de démonstration ne constituent pas encore une base de données validée. Les paramètres de maintenance ne sont volontairement pas renseignés sans sources vérifiées.</p></div>
+<div id="detail" class="page"><button class="back" data-page="catalogue">← Retour au catalogue</button><div id="detailContent"></div></div>
+<div id="mes-equipements" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace personnel</div><h1 class="page-title">Mes équipements</h1><p class="muted">Retrouvez au même endroit vos installations aquatiques et terrestres.</p><div class="feature-grid equipment-choice-grid"><article class="feature"><span class="tag">Monde aquatique</span><h2>🫧 Mes aquariums</h2><p>Enregistrez vos bacs, leurs volumes, leurs dimensions et leurs habitants.</p><button class="primary" data-page="aquariums">Gérer mes aquariums</button></article><article class="feature"><span class="tag">Monde terrestre</span><h2>🌿 Mes terrariums</h2><p>Suivez vos terrariums, leurs dimensions, leurs paramètres et les espèces hébergées.</p><button class="primary" data-page="terrariums">Gérer mes terrariums</button></article></div></div>
+<div id="terrariums" class="page"><button class="back" data-page="mes-equipements">← Mes équipements</button><div class="eyebrow">Votre espace terrariophile</div><h1 class="page-title">Mes terrariums</h1><p class="muted">Gardez une trace de vos installations, de leurs paramètres et de leurs habitants.</p><div class="toolbar"><button class="primary" id="addTerrarium">＋ Ajouter un terrarium</button></div><div id="terrariumList" class="aquarium-grid"></div><p class="muted" style="font-size:.85rem;margin-top:18px">Les terrariums sont enregistrés localement dans ce navigateur.</p></div>
+<div id="aquariums" class="page"><button class="back" data-page="mes-equipements">← Mes équipements</button><div class="eyebrow">Votre espace aquatique</div><h1 class="page-title">Mes aquariums</h1><p class="muted">Gardez les informations de vos différents bacs à portée de main.</p><div class="toolbar"><button class="primary" id="addAquarium">＋ Ajouter un aquarium</button></div><div id="aquariumList" class="aquarium-grid"></div><p class="muted" style="font-size:.85rem;margin-top:18px">Les aquariums sont enregistrés localement dans ce navigateur. Ils ne sont pas synchronisés entre appareils.</p></div>
+<div id="favoris" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre sélection</div><h1 class="page-title">Mes favoris</h1><p class="muted">Les espèces que vous souhaitez retrouver facilement.</p><div id="favoriteList" class="species-grid"></div></div>
+<div id="parametres" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace</div><h1 class="page-title">Profil et installation</h1><p class="muted">Créez votre compte BioOréa avec une adresse e-mail, un mot de passe et un pseudo.</p><div class="feature" style="max-width:620px">
+<div id="accountSignedOut">
+<form id="accountAuthForm">
+<div class="field" id="accountUsernameField"><label for="accountUsername">Votre pseudo</label><input id="accountUsername" name="username" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Ex. AquaFan" pattern="[A-Za-z0-9_-]+" title="3 à 24 caractères : lettres, chiffres, tiret ou tiret bas."></div>
+<div class="field"><label for="accountEmail">Adresse e-mail</label><input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
+<div class="field"><label for="accountPassword">Mot de passe</label><input id="accountPassword" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="8 caractères minimum" required></div>
+<div class="field" id="accountConfirmField"><label for="accountPasswordConfirm">Confirmer le mot de passe</label><input id="accountPasswordConfirm" name="passwordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Retapez le mot de passe"></div>
+<button class="primary" id="accountSubmit" type="submit">Créer mon compte</button>
+</form>
+<form id="accountRecoveryForm" hidden><div class="field"><label for="accountNewPassword">Nouveau mot de passe</label><input id="accountNewPassword" type="password" minlength="8" autocomplete="new-password" required></div><button class="primary" type="submit">Enregistrer le nouveau mot de passe</button></form>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="secondary" id="accountModeToggle" type="button">J’ai déjà un compte</button><button class="secondary" id="accountForgot" type="button">Mot de passe oublié ?</button></div>
+</div>
+<div id="accountSignedIn" hidden><p id="accountIdentity" class="muted"></p><form id="accountProfileForm"><div class="field"><label for="accountProfileUsername">Votre pseudo</label><input id="accountProfileUsername" maxlength="24" minlength="3" autocomplete="nickname" pattern="[A-Za-z0-9_-]+" title="3 à 24 caractères : lettres, chiffres, tiret ou tiret bas." required></div><button class="primary" type="submit">Enregistrer mon pseudo</button></form><button class="secondary" id="accountSignOut" type="button" style="margin-top:14px">Se déconnecter</button></div>
+<p id="accountStatus" class="muted" role="status" aria-live="polite" style="margin:12px 0 0"></p>
+</div><section style="padding-top:28px"><div class="eyebrow">Sur votre écran d’accueil</div><h2>Installer BioOréa</h2><p class="muted">Ajoutez une icône BioOréa sur l’écran d’accueil de votre téléphone pour ouvrir l’application Web en plein écran.</p><button class="primary" id="installAppButton" type="button">＋ Installer BioOréa</button><p id="installHelp" class="muted" aria-live="polite" style="margin-top:12px">Sur iPhone : ouvrez BioOréa dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».</p></section><p class="notice" style="max-width:620px">Votre compte et votre pseudo sont associés à votre adresse e-mail. Pour le moment, les aquariums et les favoris restent enregistrés sur cet appareil et ne sont pas encore synchronisés entre vos appareils.</p></div><div id="other" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Guide aquatique</div><h1 class="page-title" id="otherTitle"></h1><p class="muted" id="otherText"></p><div id="otherCards" class="guide-grid"></div><p class="notice guide-note">Les besoins varient selon les espèces et les origines. Vérifie toujours les paramètres, la provenance et les recommandations spécialisées avant de choisir des animaux ou du matériel.</p></div>
+</main>
+<footer><div class="shell"><strong>BioOréa</strong> · Explorer, comprendre et découvrir le monde vivant.<br><span>Prototype évolutif — les données biologiques doivent être vérifiées et sourcées avant toute utilisation pratique.</span></div></footer>
+<nav class="bottomnav" aria-label="Navigation mobile"><button class="active" data-page="home"><span>⌂</span>Accueil</button><button data-page="catalogue"><span>▤</span>Catalogue</button><button data-page="mes-equipements"><span>▣</span>Mes équipements</button><button data-page="parametres"><span>⚙</span>Paramètres</button></nav>
+<div class="modal" id="aquariumModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="dialog" id="aquariumForm"><h2 id="modalTitle">Ajouter un aquarium</h2><div class="field"><label for="aName">Nom de l'aquarium *</label><input id="aName" required maxlength="60" placeholder="Ex. Le bac du salon"></div><div class="field"><label for="aType">Type d'eau</label><select id="aType"><option>Eau douce</option><option>Eau de mer</option><option>Eau saumâtre</option></select></div><div class="field"><label for="aVolume">Volume (litres)</label><input id="aVolume" type="number" min="1" max="100000" placeholder="Ex. 120"></div><div class="field"><label for="aDimensions">Dimensions (facultatif)</label><input id="aDimensions" maxlength="80" placeholder="Ex. 80 × 35 × 45 cm"></div><div class="field"><label for="aNotes">Notes</label><input id="aNotes" maxlength="240" placeholder="Habitants, plantes, projet…"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancelModal">Annuler</button><button class="primary" type="submit">Enregistrer</button></div></form></div>
 <div class="modal" id="terrariumModal" role="dialog" aria-modal="true" aria-labelledby="terrariumModalTitle"><form class="dialog" id="terrariumForm"><h2 id="terrariumModalTitle">Ajouter un terrarium</h2><div class="field"><label for="tName">Nom du terrarium *</label><input id="tName" required maxlength="60" placeholder="Ex. Le terrarium tropical"></div><div class="field"><label for="tType">Type d’habitat</label><select id="tType"><option>Tropical humide</option><option>Désertique / aride</option><option>Tempéré</option><option>Paludarium</option><option>Autre</option></select></div><div class="field"><label for="tDimensions">Dimensions (L × P × H)</label><input id="tDimensions" maxlength="80" placeholder="Ex. 60 × 45 × 60 cm"></div><div class="field"><label for="tTemperature">Température</label><input id="tTemperature" maxlength="80" placeholder="Ex. 24–28 °C"></div><div class="field"><label for="tHumidity">Humidité</label><input id="tHumidity" maxlength="80" placeholder="Ex. 60–80 %"></div><div class="field"><label for="tNotes">Notes</label><input id="tNotes" maxlength="240" placeholder="Éclairage, substrat, entretien…"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancelTerrarium">Annuler</button><button class="primary" type="submit">Enregistrer</button></div></form></div><div class="modal" id="addTerrariumSpeciesModal" role="dialog" aria-modal="true" aria-labelledby="addTerrariumSpeciesTitle"><form class="dialog" id="addTerrariumSpeciesForm"><h2 id="addTerrariumSpeciesTitle">Ajouter à un terrarium</h2><div class="field"><label for="terrariumSelect">Choisir un terrarium</label><select id="terrariumSelect" required></select></div><div class="field"><label for="terrariumSpeciesCount">Nombre d’individus</label><input id="terrariumSpeciesCount" type="number" min="1" max="200" value="1" required></div><p class="notice">L’enregistrement sert à tenir votre inventaire. Vérifiez séparément que l’installation, les paramètres, la cohabitation et les besoins de l’espèce sont adaptés.</p><div class="dialog-actions"><button type="button" class="secondary" id="cancelAddTerrariumSpecies">Annuler</button><button class="primary" type="submit">Ajouter</button></div></form></div><div class="modal" id="addFishModal" role="dialog" aria-modal="true" aria-labelledby="addFishTitle"><form class="dialog" id="addFishForm"><h2 id="addFishTitle">Ajouter un poisson</h2><div class="field"><label for="fishAquariumSelect">Choisir un aquarium</label><select id="fishAquariumSelect" required></select></div><div class="field"><label for="fishQuantity">Nombre de poissons à ajouter</label><input id="fishQuantity" type="number" min="1" max="200" step="1" value="1" required></div><p class="notice">Cette action enregistre le poisson dans ton carnet. Elle ne vérifie pas automatiquement la compatibilité avec les autres habitants : compare toujours les besoins, le volume, le comportement et les paramètres avant toute cohabitation.</p><div class="dialog-actions"><button type="button" class="secondary" id="cancelAddFish">Annuler</button><button class="primary" type="submit">Ajouter</button></div></form></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -1310,7 +2292,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   function showTerrestrialSpecies(id){
     const data=terrestrialSpeciesProfiles[id],root=document.getElementById('terrestrialSpeciesDetailContent');
     if(!data||!root)return;
-    root.innerHTML='<div class="eyebrow">'+'Monde terrestre'+' · Fiche espèce</div><div class="terrestrial-profile"><div class="terrestrial-profile-photo"><img data-search="'+(data.latin==='Fiche de découverte à compléter'?data.name:data.latin)+'" alt="'+data.name+'" loading="lazy"><span>'+data.emoji+'</span></div><div class="terrestrial-profile-heading"><span class="tag">'+data.category+'</span><h1 class="page-title">'+data.name+'</h1><p class="terrestrial-latin">'+data.latin+'</p><p class="muted">Fiche de découverte et repères de bien-être. Les valeurs exactes doivent toujours être confirmées pour l’espèce et sa provenance.</p></div></div> <button type="button" class="secondary" data-add-terrarium-species="'"+id+"'">＋ Ajouter à mon terrarium</button><div class="terrestrial-stats"><article><small>Volume / dimensions minimales</small><strong>'+(data.minimumEnclosure||data.volume||'À documenter : aucune valeur minimale validée dans cette fiche')+'</strong></article><article><small>Taille</small><strong>'+data.size+'</strong></article><article><small>Longévité</small><strong>'+data.life+'</strong></article><article><small>Température</small><strong>'+data.temperature+'</strong></article><article><small>Humidité / milieu</small><strong>'+data.humidity+'</strong></article></div><div class="terrestrial-care-grid"><article><h3>🌍 Habitat naturel</h3><p>'+data.habitat+'</p></article><article><h3>🔎 Comportement</h3><p>'+data.behavior+'</p></article><article><h3>🥬 Alimentation / besoins</h3><p>'+data.diet+'</p></article><article><h3>💚 Bien-être et installation</h3><p>'+data.care+'</p></article></div><p class="notice guide-note">Avant tout projet de détention : vérifier la réglementation locale, l’origine légale, les besoins vétérinaires et la capacité à offrir un habitat adapté. Cette fiche est informative et ne remplace pas un avis spécialisé.</p>';
+    root.innerHTML='<div class="eyebrow">'+'Monde terrestre'+' · Fiche espèce</div><div class="terrestrial-profile"><div class="terrestrial-profile-photo"><img data-search="'+(data.latin==='Fiche de découverte à compléter'?data.name:data.latin)+'" alt="'+data.name+'" loading="lazy"><span>'+data.emoji+'</span></div><div class="terrestrial-profile-heading"><span class="tag">'+data.category+'</span><h1 class="page-title">'+data.name+'</h1><p class="terrestrial-latin">'+data.latin+'</p><p class="muted">Fiche de découverte et repères de bien-être. Les valeurs exactes doivent toujours être confirmées pour l’espèce et sa provenance.</p></div></div><button type="button" class="secondary" data-add-terrarium-species="'+id+'">＋ Ajouter à mon terrarium</button><div class="terrestrial-stats"><article><small>Volume / dimensions minimales</small><strong>'+(data.minimumEnclosure||data.volume||'À documenter : aucune valeur minimale validée dans cette fiche')+'</strong></article><article><small>Taille</small><strong>'+data.size+'</strong></article><article><small>Longévité</small><strong>'+data.life+'</strong></article><article><small>Température</small><strong>'+data.temperature+'</strong></article><article><small>Humidité / milieu</small><strong>'+data.humidity+'</strong></article></div><div class="terrestrial-care-grid"><article><h3>🌍 Habitat naturel</h3><p>'+data.habitat+'</p></article><article><h3>🔎 Comportement</h3><p>'+data.behavior+'</p></article><article><h3>🥬 Alimentation / besoins</h3><p>'+data.diet+'</p></article><article><h3>💚 Bien-être et installation</h3><p>'+data.care+'</p></article></div><p class="notice guide-note">Avant tout projet de détention : vérifier la réglementation locale, l’origine légale, les besoins vétérinaires et la capacité à offrir un habitat adapté. Cette fiche est informative et ne remplace pas un avis spécialisé.</p>';
     const photo=root.querySelector('.terrestrial-profile-photo img');if(photo)terrestrialPhotoSearch(photo);
     navigate('terrestrial-species-detail');
   }
@@ -1497,32 +2479,15 @@ body.terrestrial-theme .terrestrial-screen .back{color:#fff!important;background
 
 <script id="biorea-terrarium-management">
 (function(){
- let terrariums=safeRead('biorea-terrariums',[]);
- if(!Array.isArray(terrariums))terrariums=[];
- terrariums=terrariums.filter(t=>t&&typeof t==='object');
- terrariums.forEach(t=>{if(!Array.isArray(t.inhabitants))t.inhabitants=[];});
- let pendingSpecies=null;
- const el=id=>document.getElementById(id);
- function persist(){localStorage.setItem('biorea-terrariums',JSON.stringify(terrariums));}
- function render(){const root=el('terrariumList');if(!root)return;root.innerHTML=terrariums.length?terrariums.map((t,i)=>{
- const rows=t.inhabitants.map((x,j)=>'<li class="resident-row"><strong>'+escapeHtml(x.name||'Espèce terrestre')+'</strong><div class="resident-edit"><label>Nombre <input type="number" min="1" max="200" value="'+Math.max(1,Number(x.count)||1)+'" data-terrarium-count="'+i+'|'+j+'"></label><button class="secondary" data-update-terrarium-resident="'+i+'|'+j+'">Modifier</button><button class="secondary resident-remove" data-remove-terrarium-resident="'+i+'|'+j+'">Retirer</button></div></li>').join('');
- return '<article class="aqua-card"><div class="tank">🌿</div><h3>'+escapeHtml(t.name)+'</h3><span class="tag">'+escapeHtml(t.type)+'</span><p class="muted">'+escapeHtml(t.dimensions||'Dimensions non renseignées')+'</p><p class="muted">🌡️ '+escapeHtml(t.temperature||'Température non renseignée')+' · 💧 '+escapeHtml(t.humidity||'Humidité non renseignée')+'</p>'+(t.notes?'<p>'+escapeHtml(t.notes)+'</p>':'')+'<div class="aqua-inhabitants"><strong>Habitants enregistrés · '+t.inhabitants.reduce((n,x)=>n+Math.max(0,Number(x.count)||0),0)+' au total</strong>'+(rows?'<ul>'+rows+'</ul>':'<p class="muted">Aucun habitant ajouté pour le moment.</p>')+'</div><button class="secondary resident-remove" data-delete-terrarium="'+i+'">Supprimer le terrarium</button></article>';
- }).join(''):'<div class="empty">Votre espace est encore vide.<br>Ajoutez votre premier terrarium pour commencer votre carnet.</div>';}
- function openSpecies(id){const p=terrestrialSpeciesProfiles[id];if(!p)return;if(!terrariums.length){toast('Ajoutez d’abord un terrarium à votre espace.');navigate('terrariums');return;}pendingSpecies=id;el('terrariumSelect').innerHTML=terrariums.map((t,i)=>'<option value="'+i+'">'+escapeHtml(t.name)+'</option>').join('');el('addTerrariumSpeciesModal').classList.add('open');}
- document.addEventListener('click',e=>{
- const add=e.target.closest('[data-add-terrarium-species]');if(add){e.preventDefault();openSpecies(add.dataset.addTerrariumSpecies);return;}
- const up=e.target.closest('[data-update-terrarium-resident]');if(up){const [ti,ri]=up.dataset.updateTerrariumResident.split('|').map(Number),t=terrariums[ti],input=document.querySelector('[data-terrarium-count="'+ti+'|'+ri+'"]'),count=Math.floor(Number(input&&input.value));if(!t||!t.inhabitants[ri]||!Number.isInteger(count)||count<1||count>200){toast('Indique un nombre entre 1 et 200.');return;}t.inhabitants[ri].count=count;persist();render();toast('Nombre modifié');return;}
- const rem=e.target.closest('[data-remove-terrarium-resident]');if(rem){const [ti,ri]=rem.dataset.removeTerrariumResident.split('|').map(Number),t=terrariums[ti];if(t&&confirm('Retirer cette espèce du terrarium ?')){t.inhabitants.splice(ri,1);persist();render();toast('Habitant retiré');}return;}
- const del=e.target.closest('[data-delete-terrarium]');if(del){const i=Number(del.dataset.deleteTerrarium);if(confirm('Supprimer ce terrarium et son inventaire ?')){terrariums.splice(i,1);persist();render();toast('Terrarium supprimé');}return;}
- });
- el('addTerrarium').addEventListener('click',()=>el('terrariumModal').classList.add('open'));
- el('cancelTerrarium').addEventListener('click',()=>el('terrariumModal').classList.remove('open'));
- el('terrariumModal').addEventListener('click',e=>{if(e.target.id==='terrariumModal')e.currentTarget.classList.remove('open');});
- el('terrariumForm').addEventListener('submit',e=>{e.preventDefault();terrariums.push({name:el('tName').value.trim(),type:el('tType').value,dimensions:el('tDimensions').value.trim(),temperature:el('tTemperature').value.trim(),humidity:el('tHumidity').value.trim(),notes:el('tNotes').value.trim(),inhabitants:[]});persist();e.target.reset();el('terrariumModal').classList.remove('open');render();toast('Terrarium enregistré');});
- el('cancelAddTerrariumSpecies').addEventListener('click',()=>{el('addTerrariumSpeciesModal').classList.remove('open');pendingSpecies=null;});
- el('addTerrariumSpeciesModal').addEventListener('click',e=>{if(e.target.id==='addTerrariumSpeciesModal')e.currentTarget.classList.remove('open');});
- el('addTerrariumSpeciesForm').addEventListener('submit',e=>{e.preventDefault();const p=terrestrialSpeciesProfiles[pendingSpecies],t=terrariums[Number(el('terrariumSelect').value)],count=Math.floor(Number(el('terrariumSpeciesCount').value));if(!p||!t||!Number.isInteger(count)||count<1||count>200){toast('Vérifiez le terrarium et la quantité.');return;}const found=t.inhabitants.find(x=>x.speciesId===pendingSpecies);if(found)found.count+=count;else t.inhabitants.push({speciesId:pendingSpecies,name:p.name,count});persist();render();el('addTerrariumSpeciesModal').classList.remove('open');pendingSpecies=null;toast(p.name+' ajouté à votre terrarium');});
- const nav=window.navigate;window.navigate=function(id){const result=nav.apply(this,arguments);if(id==='terrariums')render();return result;};render();
+let terrariums=safeRead('biorea-terrariums',[]);if(!Array.isArray(terrariums))terrariums=[];terrariums=terrariums.filter(t=>t&&typeof t==='object');terrariums.forEach(t=>{if(!Array.isArray(t.inhabitants))t.inhabitants=[];});
+let pending=null;const el=id=>document.getElementById(id);function persist(){localStorage.setItem('biorea-terrariums',JSON.stringify(terrariums));}
+function render(){const root=el('terrariumList');if(!root)return;root.innerHTML=terrariums.length?terrariums.map((t,i)=>{const rows=t.inhabitants.map((x,j)=>'<li class="resident-row"><strong>'+escapeHtml(x.name||'Espèce terrestre')+'</strong><div class="resident-edit"><label>Nombre <input type="number" min="1" max="200" value="'+Math.max(1,Number(x.count)||1)+'" data-tcount="'+i+'|'+j+'"></label><button class="secondary" data-tupdate="'+i+'|'+j+'">Modifier</button><button class="secondary resident-remove" data-tremove="'+i+'|'+j+'">Retirer</button></div></li>').join('');return '<article class="aqua-card"><div class="tank">🌿</div><h3>'+escapeHtml(t.name)+'</h3><span class="tag">'+escapeHtml(t.type)+'</span><p class="muted">'+escapeHtml(t.dimensions||'Dimensions non renseignées')+'</p><p class="muted">🌡️ '+escapeHtml(t.temperature||'Non renseignée')+' · 💧 '+escapeHtml(t.humidity||'Non renseignée')+'</p>'+(t.notes?'<p>'+escapeHtml(t.notes)+'</p>':'')+'<div class="aqua-inhabitants"><strong>Habitants · '+t.inhabitants.reduce((n,x)=>n+(Number(x.count)||0),0)+' au total</strong>'+(rows?'<ul>'+rows+'</ul>':'<p class="muted">Aucun habitant ajouté.</p>')+'</div><button class="secondary resident-remove" data-tdelete="'+i+'">Supprimer le terrarium</button></article>';}).join(''):'<div class="empty">Votre espace est vide. Ajoutez votre premier terrarium.</div>';}
+function addSpecies(id){const p=terrestrialSpeciesProfiles[id];if(!p)return;if(!terrariums.length){toast('Ajoutez d’abord un terrarium.');navigate('terrariums');return;}pending=id;el('terrariumSelect').innerHTML=terrariums.map((t,i)=>'<option value="'+i+'">'+escapeHtml(t.name)+'</option>').join('');el('addTerrariumSpeciesModal').classList.add('open');}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add-terrarium-species]');if(a){e.preventDefault();addSpecies(a.dataset.addTerrariumSpecies);return;}const u=e.target.closest('[data-tupdate]');if(u){const [i,j]=u.dataset.tupdate.split('|').map(Number),t=terrariums[i],inp=document.querySelector('[data-tcount="'+i+'|'+j+'"]'),n=Math.floor(Number(inp&&inp.value));if(!t||!t.inhabitants[j]||n<1||n>200){toast('Nombre invalide (1 à 200).');return;}t.inhabitants[j].count=n;persist();render();toast('Nombre modifié');return;}const r=e.target.closest('[data-tremove]');if(r){const [i,j]=r.dataset.tremove.split('|').map(Number);if(terrariums[i]&&confirm('Retirer cette espèce du terrarium ?')){terrariums[i].inhabitants.splice(j,1);persist();render();}return;}const d=e.target.closest('[data-tdelete]');if(d){const i=Number(d.dataset.tdelete);if(confirm('Supprimer ce terrarium ?')){terrariums.splice(i,1);persist();render();}return;}});
+el('addTerrarium').addEventListener('click',()=>el('terrariumModal').classList.add('open'));el('cancelTerrarium').addEventListener('click',()=>el('terrariumModal').classList.remove('open'));el('terrariumModal').addEventListener('click',e=>{if(e.target===el('terrariumModal'))el('terrariumModal').classList.remove('open');});
+el('terrariumForm').addEventListener('submit',e=>{e.preventDefault();terrariums.push({name:el('tName').value.trim(),type:el('tType').value,dimensions:el('tDimensions').value.trim(),temperature:el('tTemperature').value.trim(),humidity:el('tHumidity').value.trim(),notes:el('tNotes').value.trim(),inhabitants:[]});persist();e.target.reset();el('terrariumModal').classList.remove('open');render();toast('Terrarium enregistré');});
+el('cancelAddTerrariumSpecies').addEventListener('click',()=>el('addTerrariumSpeciesModal').classList.remove('open'));el('addTerrariumSpeciesModal').addEventListener('click',e=>{if(e.target===el('addTerrariumSpeciesModal'))el('addTerrariumSpeciesModal').classList.remove('open');});
+el('addTerrariumSpeciesForm').addEventListener('submit',e=>{e.preventDefault();const p=terrestrialSpeciesProfiles[pending],t=terrariums[Number(el('terrariumSelect').value)],n=Math.floor(Number(el('terrariumSpeciesCount').value));if(!p||!t||n<1||n>200){toast('Vérifiez la quantité et le terrarium.');return;}const old=t.inhabitants.find(x=>x.speciesId===pending);if(old)old.count+=n;else t.inhabitants.push({speciesId:pending,name:p.name,count:n});persist();render();el('addTerrariumSpeciesModal').classList.remove('open');toast(p.name+' ajouté au terrarium');});
+const original=window.navigate;window.navigate=function(id){const out=original.apply(this,arguments);if(id==='terrariums')render();return out;};render();
 })();
-</script>
-<style id="biorea-equipment-layout">.equipment-choice-grid{margin-top:24px}.equipment-choice-grid .feature{min-height:210px}</style>
+</script><style id="biorea-equipment-layout">.equipment-choice-grid{margin-top:24px}.equipment-choice-grid .feature{min-height:210px}</style>

@@ -2752,3 +2752,78 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   }
 }
 </style>
+
+
+<style id="biorea-aquatic-contour-ultra-v20">
+/* Silhouettes aquatiques ultra-organiques : les contenus restent lisibles, seuls les contours se métamorphosent. */
+#aquatic-world .aquatic-category-grid > button.category {
+  animation: biorea-aquatic-ultra-shape 18s ease-in-out infinite !important;
+  border-radius: 50% 50% 50% 50% / 50% 50% 50% 50% !important;
+  overflow: hidden !important;
+  will-change: border-radius;
+}
+#aquatic-world .aquatic-category-grid > button.category:nth-child(even) {
+  animation-name: biorea-aquatic-ultra-shape-reverse !important;
+  animation-duration: 20s !important;
+}
+#aquatic-world .aquatic-category-grid > button.category > img {
+  animation: biorea-aquatic-ultra-image 18s ease-in-out infinite !important;
+  border-radius: 50% !important;
+  will-change: border-radius;
+}
+#aquatic-world .aquatic-category-grid > button.category:nth-child(even) > img {
+  animation-name: biorea-aquatic-ultra-image-reverse !important;
+  animation-duration: 20s !important;
+}
+#aquatic-world .aquatic-category-grid > button.category::after {
+  animation: biorea-aquatic-ultra-outline 18s ease-in-out infinite !important;
+  border-radius: inherit !important;
+}
+@keyframes biorea-aquatic-ultra-shape {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  33% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  50% { border-radius:4% 96% 8% 92% / 92% 6% 94% 10%; }
+  67% { border-radius:96% 4% 92% 8% / 6% 94% 10% 92%; }
+  84% { border-radius:18% 82% 3% 97% / 88% 12% 98% 2%; }
+}
+@keyframes biorea-aquatic-ultra-shape-reverse {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  33% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  50% { border-radius:92% 8% 96% 4% / 8% 92% 6% 94%; }
+  67% { border-radius:8% 92% 4% 96% / 94% 6% 92% 8%; }
+  84% { border-radius:82% 18% 97% 3% / 12% 88% 2% 98%; }
+}
+@keyframes biorea-aquatic-ultra-image {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  33% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  50% { border-radius:4% 96% 8% 92% / 92% 6% 94% 10%; }
+  67% { border-radius:96% 4% 92% 8% / 6% 94% 10% 92%; }
+  84% { border-radius:18% 82% 3% 97% / 88% 12% 98% 2%; }
+}
+@keyframes biorea-aquatic-ultra-image-reverse {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  33% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  50% { border-radius:92% 8% 96% 4% / 8% 92% 6% 94%; }
+  67% { border-radius:8% 92% 4% 96% / 94% 6% 92% 8%; }
+  84% { border-radius:82% 18% 97% 3% / 12% 88% 2% 98%; }
+}
+@keyframes biorea-aquatic-ultra-outline {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  33% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  50% { border-radius:4% 96% 8% 92% / 92% 6% 94% 10%; }
+  67% { border-radius:96% 4% 92% 8% / 6% 94% 10% 92%; }
+  84% { border-radius:18% 82% 3% 97% / 88% 12% 98% 2%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aquatic-world .aquatic-category-grid > button.category,
+  #aquatic-world .aquatic-category-grid > button.category > img,
+  #aquatic-world .aquatic-category-grid > button.category::after {
+    animation: none !important; will-change: auto;
+  }
+}
+</style>

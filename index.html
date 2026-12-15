@@ -759,15 +759,19 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 #home .aerial-entry-section{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;margin:22px 0 34px!important;padding:10px 0!important;clear:both!important}
 #home .aerial-entry-card{
   position:relative;display:block;width:100%;height:clamp(155px,19vw,205px);
-  min-height:0;border-radius:46% 39% 48% 42% / 42% 48% 39% 46%!important;overflow:hidden;
+  min-height:0;border-radius:43% 48% 40% 47% / 46% 38% 49% 42%!important;overflow:hidden;
   border:1px solid #b9eaff99;box-shadow:inset 0 0 35px #d9f5ff33,0 14px 36px #00101d99;
-  transform:none!important;
+  transform:rotate(-.8deg)!important;
 }
 #home .aerial-entry-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #home .aerial-entry-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061c2bd9,#082c3a77 55%,#061c2b35)}
 #home .aerial-entry-card .cat-icon{position:absolute!important;left:12%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;font-size:clamp(2.1rem,4vw,3.1rem)!important;z-index:2}
 #home .aerial-entry-card strong{position:absolute!important;left:25%!important;right:8%!important;top:38%!important;bottom:auto!important;width:auto!important;text-align:left!important;font-size:clamp(1.15rem,2.6vw,1.8rem)!important;z-index:2}
 #home .aerial-entry-card small{position:absolute!important;left:25%!important;right:8%!important;top:58%!important;bottom:auto!important;width:auto!important;text-align:left!important;white-space:normal!important;z-index:2}
+#aerial-world .aerial-bird-grid{margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#aerial-world .aerial-bird-grid .category{max-width:520px}
+#aerial-world .aerial-bird-grid .category strong{left:58px;right:18px}
+#aerial-world .aerial-bird-grid .category small{left:58px;right:18px;width:auto}
 #aerial-world .aerial-intro-grid{margin-top:28px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){
  #home .aerial-entry-section{margin:16px 0 28px}
@@ -777,6 +781,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
  #home .aerial-entry-card strong{top:34%!important;font-size:1.12rem!important}
  #home .aerial-entry-card small{top:57%!important;font-size:.72rem!important}
  #aerial-world .aerial-intro-grid{grid-template-columns:1fr}
+ #aerial-world .aerial-bird-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -824,15 +829,13 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 </div>
 <div id="aerial-world" class="page">
   <button class="back" data-page="home">← Accueil</button>
-  <div class="eyebrow">🕊️ Univers aérien</div>
+  <div class="eyebrow">🕊️ Univers des oiseaux</div>
   <h1 class="page-title">Monde aérien</h1>
-  <p class="muted">Explorez les espèces qui évoluent dans les airs : oiseaux, insectes volants et mammifères capables de voler. Ce nouvel univers sera enrichi au fil de l’ajout de leurs fiches.</p>
-  <div class="feature-grid aerial-intro-grid">
-    <article class="feature"><span class="tag">À découvrir</span><h3>Oiseaux</h3><p>Des oiseaux terrestres, forestiers, aquatiques et migrateurs.</p></article>
-    <article class="feature"><span class="tag">À découvrir</span><h3>Insectes volants</h3><p>Libellules, papillons, abeilles et autres insectes ailés.</p></article>
-    <article class="feature"><span class="tag">À découvrir</span><h3>Mammifères volants</h3><p>À la rencontre des chauves-souris et de leur diversité.</p></article>
+  <p class="muted">Découvrez les oiseaux de compagnie que l’on peut accueillir à la maison, leurs besoins et les différentes espèces.</p>
+  <div class="category-grid aerial-bird-grid">
+    <button class="category" data-aerial-bird-category="birds"><img loading="lazy" src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1200&q=85" alt="Perruche domestique"><span class="cat-icon">🦜</span><strong>Oiseaux de compagnie</strong><small>Perruches, canaris, pinsons…</small></button>
   </div>
-  <div class="notice guide-note">Les espèces sauvages sont présentées pour l’observation et la découverte. Leur détention n’est généralement pas adaptée à un cadre domestique et peut être réglementée.</div>
+  <div class="notice guide-note">Accueillir un oiseau demande du temps, de l’espace, des interactions et des soins vétérinaires adaptés. Les espèces présentées sont des oiseaux d’élevage ; vérifie toujours leur origine légale, leurs besoins sociaux et la réglementation locale avant tout accueil.</div>
 </div>
 <div id="aquatic-world" class="page"><button class="back" data-page="home">← Accueil</button><div class="section-head"><div><div class="eyebrow">Monde aquatique</div><h1 class="page-title">Explorez le monde aquatique</h1></div><p class="muted">Choisissez une catégorie pour commencer.</p></div>
 <div class="category-grid aquatic-category-grid">
@@ -2019,6 +2022,12 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     window.scrollTo(0,0);
   }
   const terrestrialCatalog = {
+    birds:{title:"Oiseaux de compagnie",intro:"Un répertoire consacré aux oiseaux élevés comme animaux de compagnie. Les besoins varient fortement selon l’espèce et doivent être étudiés avant tout accueil.",groups:[
+      ["Perruches et petits perroquets","Perruche ondulée","Calopsitte élégante","Inséparable rosegorge","Perruche de Bourke"],
+      ["Canaris et petits fringillidés","Canari domestique","Diamant mandarin","Moineau du Japon","Diamant de Gould"],
+      ["Colombidés domestiques","Colombe diamant","Pigeon domestique"],
+      ["Autres oiseaux de compagnie","Caïque à tête noire","Conure à joues vertes","Perroquet gris du Gabon"]
+    ],note:"Un oiseau n’est pas un animal décoratif : il a besoin d’un espace de vol adapté, d’enrichissement, d’interactions et souvent de congénères. Les perroquets demandent un engagement particulièrement important et peuvent vivre très longtemps. Vérifier les règles locales, les documents requis et l’origine légale ; ne jamais prélever d’oiseau sauvage."},
     reptiles:{title:"Reptiles",intro:"Des reptiles élevés en captivité, avec des besoins très différents selon l’espèce.",groups:[
       ["Geckos","Gecko léopard","Gecko à crête","Gecko gargouille","Gecko diurne (espèces adaptées)"],
       ["Agames et lézards","Pogona (dragon barbu)","Scinque à langue bleue","Certaines espèces de petits geckos"],
@@ -2122,11 +2131,12 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
       img.src=src;img.style.display='block';
     }).catch(()=>{img.style.display='none';img.parentElement?.classList.add('photo-fallback')});
   }
+  let terrestrialDirectoryReturnPage='terrestrial-world';
   function showTerrestrialCategory(key){
     const data=terrestrialCatalog[key],root=document.getElementById('terrestrialDirectoryContent');
     if(!data||!root)return;
     activeTerrestrialCategory=key;
-    root.innerHTML='<div class="eyebrow">Monde terrestre · Répertoire</div><h1 class="page-title">'+data.title+'</h1><p class="muted">'+data.intro+'</p>'+data.groups.map(group=>'<section class="terrestrial-directory-section"><div class="section-head"><div><div class="eyebrow">Sous-catégorie</div><h2>'+group[0]+'</h2></div><p>'+Math.max(0,group.length-1)+' entrées</p></div><div class="terrestrial-directory-grid">'+group.slice(1).map(item=>{
+    root.innerHTML='<div class="eyebrow">'+(key==='birds'?'Monde aérien':'Monde terrestre')+' · Répertoire</div><h1 class="page-title">'+data.title+'</h1><p class="muted">'+data.intro+'</p>'+data.groups.map(group=>'<section class="terrestrial-directory-section"><div class="section-head"><div><div class="eyebrow">Sous-catégorie</div><h2>'+group[0]+'</h2></div><p>'+Math.max(0,group.length-1)+' entrées</p></div><div class="terrestrial-directory-grid">'+group.slice(1).map(item=>{
       const id=ensureTerrestrialProfile(item,data.title),profile=terrestrialSpeciesProfiles[id];
       return '<button type="button" class="terrestrial-directory-card" data-terrestrial-species="'+id+'"><span class="terrestrial-directory-photo"><img data-search="'+(profile.latin==='Fiche de découverte à compléter'?item:profile.latin)+'" alt="'+item+'" loading="lazy"><i>'+profile.emoji+'</i></span><span class="terrestrial-directory-copy"><strong>'+item+'</strong><small>'+profile.latin+'</small><b>Voir la fiche →</b></span></button>';
     }).join('')+'</div></section>').join('')+'<p class="notice guide-note">'+data.note+'</p>';
@@ -2146,13 +2156,15 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     /* Résout aussi les clics issus d’éléments imbriqués ou d’un chemin DOM composé. */
     var eventPath=typeof event.composedPath==='function'?event.composedPath():[];
     var terrestrialCategory=element.closest('[data-terrestrial-category]') || eventPath.find(function(node){return node && node.matches && node.matches('[data-terrestrial-category]');});
+    var aerialBirdCategory=element.closest('[data-aerial-bird-category]') || eventPath.find(function(node){return node && node.matches && node.matches('[data-aerial-bird-category]');});
     var terrestrialBack=element.closest('[data-terrestrial-back]');
     var terrestrialSpecies=element.closest('[data-terrestrial-species]');
     var terrestrialDirectoryBack=element.closest('[data-terrestrial-directory-back]');
     var terrestrialDetailBack=element.closest('[data-terrestrial-detail-back]');
-    if(terrestrialCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();showTerrestrialCategory(terrestrialCategory.getAttribute('data-terrestrial-category'));return;}
+    if(aerialBirdCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDirectoryReturnPage='aerial-world';showTerrestrialCategory('birds');return;}
+    if(terrestrialCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDirectoryReturnPage='terrestrial-world';showTerrestrialCategory(terrestrialCategory.getAttribute('data-terrestrial-category'));return;}
     if(terrestrialSpecies){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDetailReturnPage=document.getElementById('catalogue')?.classList.contains('active')?'catalogue':'terrestrial-directory';showTerrestrialSpecies(terrestrialSpecies.getAttribute('data-terrestrial-species'));return;}
-    if(terrestrialDirectoryBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate('terrestrial-world');return;}
+    if(terrestrialDirectoryBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate(terrestrialDirectoryReturnPage||'terrestrial-world');return;}
     if(terrestrialDetailBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate(terrestrialDetailReturnPage||'terrestrial-directory');return;}
     if(terrestrialBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();var detail=document.getElementById('terrestrial-category-detail');if(detail){detail.hidden=true;detail.innerHTML='';}navigate('terrestrial-world');return;}
     var page=element.closest('[data-page]');

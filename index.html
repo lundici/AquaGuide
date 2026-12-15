@@ -791,7 +791,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <button class="category difficulty-category" data-plant-co2="with"><span class="cat-icon">🫧</span><strong>Avec CO₂ recommandé</strong><small>Plantes qui profitent d’un apport de CO₂ pour mieux pousser</small></button>
 </div><div id="plant-difficulty-panel" hidden></div>
 <p class="notice" style="margin-top:20px">« Sans CO₂ » signifie sans injection dédiée : les plantes utilisent le CO₂ naturellement présent dans l’eau. Lumière, nutriments et entretien restent importants. Les catégories indiquent une tendance de culture, pas une obligation absolue.</p></div>
-<div id="catalogue" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">La bibliothèque vivante</div><h1 class="page-title">Explorer le catalogue</h1><p class="muted">Explorez les espèces d’eau douce et d’eau de mer, leurs couleurs, leurs particularités et leurs besoins.</p><div class="toolbar"><input id="catalogSearch" type="search" placeholder="Nom courant ou scientifique…"><select id="difficultyFilter" aria-label="Filtrer par difficulté"><option value="all">Tous les niveaux</option><option value="easy">Facile</option><option value="medium">Moyennement difficile</option><option value="hard">Difficile</option></select><select id="typeFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option value="freshwater">Poissons d’eau douce</option><option value="marine">Poissons d’eau de mer</option><option value="Poissons">Tous les poissons</option><option value="Invertébrés">Invertébrés</option><option value="Plantes et algues">Plantes et algues</option></select></div><div id="speciesList" class="species-grid"></div><p class="notice" style="margin-top:20px">Prototype : les fiches de démonstration ne constituent pas encore une base de données validée. Les paramètres de maintenance ne sont volontairement pas renseignés sans sources vérifiées.</p></div>
+<div id="catalogue" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">La bibliothèque vivante</div><h1 class="page-title">Explorer le catalogue</h1><p class="muted">Retrouvez dans un seul catalogue les espèces aquatiques et terrestres, les plantes et les autres formes de vie présentées sur BioOréa.</p><div class="toolbar"><input id="catalogSearch" type="search" placeholder="Nom courant ou scientifique…"><select id="difficultyFilter" aria-label="Filtrer par difficulté"><option value="all">Tous les niveaux</option><option value="easy">Facile</option><option value="medium">Moyennement difficile</option><option value="hard">Difficile</option></select><select id="typeFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option value="freshwater">Poissons d’eau douce</option><option value="marine">Poissons d’eau de mer</option><option value="Poissons">Tous les poissons</option><option value="Invertébrés">Invertébrés</option><option value="Plantes et algues">Plantes aquatiques</option></select></div><div id="speciesList" class="species-grid"></div><p class="notice" style="margin-top:20px">Prototype : les fiches de démonstration ne constituent pas encore une base de données validée. Les paramètres de maintenance ne sont volontairement pas renseignés sans sources vérifiées.</p></div>
 <div id="detail" class="page"><button class="back" data-page="catalogue">← Retour au catalogue</button><div id="detailContent"></div></div>
 <div id="aquariums" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace personnel</div><h1 class="page-title">Mes aquariums</h1><p class="muted">Gardez les informations de vos différents bacs à portée de main.</p><div class="toolbar"><button class="primary" id="addAquarium">＋ Ajouter un aquarium</button></div><div id="aquariumList" class="aquarium-grid"></div><p class="muted" style="font-size:.85rem;margin-top:18px">Les aquariums sont enregistrés localement dans ce navigateur. Ils ne sont pas synchronisés entre appareils.</p></div>
 <div id="favoris" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre sélection</div><h1 class="page-title">Mes favoris</h1><p class="muted">Les espèces que vous souhaitez retrouver facilement.</p><div id="favoriteList" class="species-grid"></div></div>
@@ -2084,6 +2084,68 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     try{if(typeof navigate==='function') navigate(destination);else openPage(destination);}
     catch(error){openPage(destination);}
   }
+
+  /* Catalogue universel : ajoute les entrées des répertoires terrestres au catalogue principal. */
+  const terrestrialCatalogueKeys = Object.keys(terrestrialCatalog).filter(key => key !== 'habitats');
+  const catalogueTypeSelect = document.getElementById('typeFilter');
+  if (catalogueTypeSelect) {
+    terrestrialCatalogueKeys.forEach(key => {
+      if (!Array.from(catalogueTypeSelect.options).some(option => option.value === key)) {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = terrestrialCatalog[key].title;
+        catalogueTypeSelect.appendChild(option);
+      }
+    });
+  }
+  const aquaticRenderSpecies = window.renderSpecies;
+  if (typeof aquaticRenderSpecies === 'function') {
+    window.renderSpecies = function () {
+      const root = document.getElementById('speciesList');
+      const search = (document.getElementById('catalogSearch')?.value || '').trim().toLocaleLowerCase('fr');
+      const selectedType = document.getElementById('typeFilter')?.value || 'all';
+      const difficulty = document.getElementById('difficultyFilter');
+      const isTerrestrial = terrestrialCatalogueKeys.includes(selectedType);
+      const showAll = selectedType === 'all';
+      const previousDifficulty = difficulty?.value;
+      if (difficulty) {
+        difficulty.style.display = (showAll || isTerrestrial) ? 'none' : '';
+        if (showAll || isTerrestrial) difficulty.value = 'all';
+      }
+      aquaticRenderSpecies();
+      if (difficulty && previousDifficulty && (showAll || isTerrestrial)) difficulty.value = previousDifficulty;
+      if (!root) return;
+      const catalogueGroups = terrestrialCatalogueKeys
+        .filter(key => showAll || key === selectedType)
+        .map(key => ({key, data: terrestrialCatalog[key]}));
+      const cards = [];
+      catalogueGroups.forEach(({key, data}) => {
+        data.groups.forEach(group => {
+          group.slice(1).forEach(item => {
+            const id = ensureTerrestrialProfile(item, data.title);
+            const profile = terrestrialSpeciesProfiles[id];
+            const label = (profile.name + ' ' + profile.latin).toLocaleLowerCase('fr');
+            if (search && !label.includes(search)) return;
+            cards.push(
+              '<button type="button" class="terrestrial-directory-card" data-terrestrial-species="' + id + '">' +
+                '<span class="terrestrial-directory-photo"><img data-search="' + (profile.latin === 'Fiche de découverte à compléter' ? item : profile.latin) + '" alt="' + item + '" loading="lazy"><i>' + profile.emoji + '</i></span>' +
+                '<span class="terrestrial-directory-copy"><strong>' + item + '</strong><small>' + profile.latin + '</small><b>Voir la fiche →</b></span>' +
+              '</button>'
+            );
+          });
+        });
+      });
+      if (cards.length) {
+        const heading = showAll ? '<div class="eyebrow" style="grid-column:1/-1;margin-top:18px">Univers terrestres · plantes · autres espèces</div>' : '';
+        root.insertAdjacentHTML('beforeend', heading + '<div class="terrestrial-directory-grid" style="grid-column:1/-1">' + cards.join('') + '</div>');
+        root.querySelectorAll('.terrestrial-directory-photo img').forEach(terrestrialPhotoSearch);
+      }
+      if (isTerrestrial && !cards.length) {
+        root.innerHTML = '<div class="empty">Aucune entrée ne correspond à cette recherche.</div>';
+      }
+    };
+  }
+
   window.addEventListener('pointerup',handleNavigationEvent,true);
   window.addEventListener('click',handleNavigationEvent,true);
 })();

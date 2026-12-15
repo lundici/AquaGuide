@@ -2205,7 +2205,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     };
   }
 
-  window.addEventListener('pointerup',handleNavigationEvent,true);
+  /* Un seul événement de navigation : pointerup + click annulait parfois le clic synthétique sur iOS/Safari. */
   window.addEventListener('click',handleNavigationEvent,true);
 })();
 </script>

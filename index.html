@@ -2692,3 +2692,63 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   }
 }
 </style>
+
+
+<style id="biorea-aquatic-contour-extra-v19">
+/* Déformation nettement plus spectaculaire des huit grandes catégories aquatiques. */
+#aquatic-world .aquatic-category-grid > button.category {
+  animation: biorea-aquatic-extreme 14s cubic-bezier(.45,0,.55,1) infinite !important;
+  border-radius: 50% 50% 50% 50% / 50% 50% 50% 50% !important;
+  clip-path: inset(0 round 50% 50% 50% 50% / 50% 50% 50% 50%) !important;
+  overflow: hidden !important;
+  will-change: border-radius, clip-path;
+}
+#aquatic-world .aquatic-category-grid > button.category:nth-child(even) {
+  animation-name: biorea-aquatic-extreme-reverse !important;
+  animation-duration: 15.5s !important;
+}
+#aquatic-world .aquatic-category-grid > button.category > img {
+  animation: biorea-aquatic-extreme-image 14s cubic-bezier(.45,0,.55,1) infinite !important;
+  border-radius: 50% !important;
+  clip-path: inset(0 round 50%) !important;
+  will-change: border-radius, clip-path;
+}
+#aquatic-world .aquatic-category-grid > button.category:nth-child(even) > img {
+  animation-name: biorea-aquatic-extreme-image-reverse !important;
+  animation-duration: 15.5s !important;
+}
+@keyframes biorea-aquatic-extreme {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; clip-path:inset(0 round 50%); }
+  20% { border-radius:12% 78% 18% 82% / 76% 14% 84% 22%; clip-path:inset(0 round 12% 78% 18% 82% / 76% 14% 84% 22%); }
+  40% { border-radius:82% 16% 78% 12% / 18% 84% 14% 76%; clip-path:inset(0 round 82% 16% 78% 12% / 18% 84% 14% 76%); }
+  60% { border-radius:18% 84% 12% 76% / 82% 18% 78% 14%; clip-path:inset(0 round 18% 84% 12% 76% / 82% 18% 78% 14%); }
+  80% { border-radius:78% 12% 84% 18% / 14% 82% 16% 78%; clip-path:inset(0 round 78% 12% 84% 18% / 14% 82% 16% 78%); }
+}
+@keyframes biorea-aquatic-extreme-reverse {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; clip-path:inset(0 round 50%); }
+  20% { border-radius:80% 14% 82% 16% / 16% 80% 20% 84%; clip-path:inset(0 round 80% 14% 82% 16% / 16% 80% 20% 84%); }
+  40% { border-radius:14% 82% 16% 80% / 84% 18% 80% 16%; clip-path:inset(0 round 14% 82% 16% 80% / 84% 18% 80% 16%); }
+  60% { border-radius:84% 18% 80% 14% / 16% 82% 18% 80%; clip-path:inset(0 round 84% 18% 80% 14% / 16% 82% 18% 80%); }
+  80% { border-radius:16% 80% 14% 84% / 80% 16% 84% 18%; clip-path:inset(0 round 16% 80% 14% 84% / 80% 16% 84% 18%); }
+}
+@keyframes biorea-aquatic-extreme-image {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; clip-path:inset(0 round 50%); }
+  20% { border-radius:12% 78% 18% 82% / 76% 14% 84% 22%; clip-path:inset(0 round 12% 78% 18% 82% / 76% 14% 84% 22%); }
+  40% { border-radius:82% 16% 78% 12% / 18% 84% 14% 76%; clip-path:inset(0 round 82% 16% 78% 12% / 18% 84% 14% 76%); }
+  60% { border-radius:18% 84% 12% 76% / 82% 18% 78% 14%; clip-path:inset(0 round 18% 84% 12% 76% / 82% 18% 78% 14%); }
+  80% { border-radius:78% 12% 84% 18% / 14% 82% 16% 78%; clip-path:inset(0 round 78% 12% 84% 18% / 14% 82% 16% 78%); }
+}
+@keyframes biorea-aquatic-extreme-image-reverse {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; clip-path:inset(0 round 50%); }
+  20% { border-radius:80% 14% 82% 16% / 16% 80% 20% 84%; clip-path:inset(0 round 80% 14% 82% 16% / 16% 80% 20% 84%); }
+  40% { border-radius:14% 82% 16% 80% / 84% 18% 80% 16%; clip-path:inset(0 round 14% 82% 16% 80% / 84% 18% 80% 16%); }
+  60% { border-radius:84% 18% 80% 14% / 16% 82% 18% 80%; clip-path:inset(0 round 84% 18% 80% 14% / 16% 82% 18% 80%); }
+  80% { border-radius:16% 80% 14% 84% / 80% 16% 84% 18%; clip-path:inset(0 round 16% 80% 14% 84% / 80% 16% 84% 18%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aquatic-world .aquatic-category-grid > button.category,
+  #aquatic-world .aquatic-category-grid > button.category > img {
+    animation: none !important; clip-path: none !important; will-change: auto;
+  }
+}
+</style>

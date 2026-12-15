@@ -860,6 +860,37 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 }
 </style>
 
+
+<style id="biorea-terrestrial-aqua-style-contours">
+/* Même traitement que les bulles photo aquatiques, appliqué au monde terrestre. */
+#terrestrial-world .terrestrial-category,
+.terrestrial-directory-photo,
+.terrestrial-profile-photo {
+  border: 2px solid #b8eac4;
+  box-shadow: inset 0 0 30px #d6ffe055, 0 0 0 8px #8be6a018, 0 12px 35px #00150d88;
+  position: relative;
+}
+.terrestrial-directory-photo,
+.terrestrial-profile-photo { isolation: isolate; }
+.terrestrial-directory-photo::after,
+.terrestrial-profile-photo::after {
+  content: ""; position: absolute; inset: 9px; z-index: 2;
+  border: 1px solid #effff099; border-radius: inherit;
+  pointer-events: none; box-shadow: inset 0 0 28px #e4ffeb30;
+}
+#terrestrial-world .terrestrial-category::after {
+  content: ""; position: absolute; inset: 8px; z-index: 3;
+  border: 1px solid #effff099; border-radius: inherit;
+  pointer-events: none; box-shadow: inset 0 0 25px #e4ffeb25;
+}
+.terrestrial-directory-photo img,
+.terrestrial-profile-photo img { border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  #terrestrial-world .terrestrial-category,
+  .terrestrial-directory-photo,
+  .terrestrial-profile-photo { animation: none !important; }
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

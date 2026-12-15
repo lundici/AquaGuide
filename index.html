@@ -756,50 +756,15 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 </style>
  
 
-<style id="biorea-organic-contour-motion">
-/* BioOréa : le mouvement reste limité au contour des formes organiques. */
-#home .world-entry-card,
-.category:not(.difficulty-category):not(.terrestrial-directory-card) {
-  animation: biorea-organic-contour-a 13s ease-in-out infinite alternate;
-  will-change: border-radius;
-}
-#home .world-entry-card:nth-child(even),
-.category:not(.difficulty-category):not(.terrestrial-directory-card):nth-child(even) {
-  animation-name: biorea-organic-contour-b;
-  animation-duration: 15s;
-}
-@keyframes biorea-organic-contour-a {
-  0%,100% { border-radius: 49% 42% 46% 39% / 39% 47% 38% 49%; }
-  25% { border-radius: 44% 48% 41% 45% / 44% 39% 51% 46%; }
-  50% { border-radius: 42% 47% 49% 40% / 48% 42% 45% 51%; }
-  75% { border-radius: 47% 40% 43% 50% / 41% 51% 43% 46%; }
-}
-@keyframes biorea-organic-contour-b {
-  0%,100% { border-radius: 43% 49% 40% 47% / 46% 38% 49% 42%; }
-  25% { border-radius: 48% 42% 47% 39% / 40% 49% 43% 48%; }
-  50% { border-radius: 45% 46% 40% 49% / 50% 42% 47% 39%; }
-  75% { border-radius: 40% 48% 50% 42% / 43% 46% 39% 51%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #home .world-entry-card,
-  .category:not(.difficulty-category):not(.terrestrial-directory-card) {
-    animation: none !important;
-    will-change: auto;
-  }
-}
-</style>
-
-
 <style id="biorea-terrestrial-organic-shapes">
 /* Monde terrestre : toutes les catégories et les photos d'espèces adoptent une silhouette organique. */
 #terrestrial-world .terrestrial-category {
   border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%;
-  animation: biorea-terrestrial-blob-one 14s ease-in-out infinite alternate;
+
   overflow: hidden;
 }
 #terrestrial-world .terrestrial-category:nth-child(even) {
-  animation-name: biorea-terrestrial-blob-two;
-  animation-duration: 16s;
+
 }
 #terrestrial-world .terrestrial-category img {
   border-radius: inherit;
@@ -808,59 +773,18 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 .terrestrial-profile-photo {
   border-radius: 47% 43% 46% 40% / 40% 46% 42% 48%;
   overflow: hidden;
-  animation: biorea-terrestrial-blob-one 15s ease-in-out infinite alternate;
+
   isolation: isolate;
 }
 .terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
 .terrestrial-profile:nth-child(even) .terrestrial-profile-photo {
-  animation-name: biorea-terrestrial-blob-two;
-  animation-duration: 17s;
+
 }
 .terrestrial-directory-photo img,
 .terrestrial-profile-photo img {
   border-radius: inherit;
 }
-@keyframes biorea-terrestrial-blob-one {
-  0%,100% { border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%; }
-  30% { border-radius: 43% 49% 40% 47% / 46% 39% 49% 42%; }
-  65% { border-radius: 50% 40% 48% 42% / 42% 50% 40% 48%; }
-}
-@keyframes biorea-terrestrial-blob-two {
-  0%,100% { border-radius: 42% 49% 40% 47% / 46% 38% 49% 42%; }
-  35% { border-radius: 49% 41% 47% 40% / 39% 48% 42% 50%; }
-  70% { border-radius: 44% 47% 41% 50% / 49% 41% 48% 39%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #terrestrial-world .terrestrial-category,
-  .terrestrial-directory-photo,
-  .terrestrial-profile-photo {
-    animation: none !important;
-  }
-}
 </style>
-<style id="biorea-organic-contour-motion-v2">
-/* Les contours des univers et catégories aquatiques bougent sans déplacer leur contenu. */
-#home .world-entry-card {
-  animation: biorea-terrestrial-blob-one 14s ease-in-out infinite alternate;
-}
-#home .world-entry-card:nth-child(even) {
-  animation-name: biorea-terrestrial-blob-two;
-}
-#aquatic-world .aquatic-category-grid .category {
-  animation: biorea-terrestrial-blob-one 14s ease-in-out infinite alternate;
-}
-#aquatic-world .aquatic-category-grid .category:nth-child(even) {
-  animation-name: biorea-terrestrial-blob-two;
-}
-@media (prefers-reduced-motion: reduce) {
-  #home .world-entry-card,
-  #aquatic-world .aquatic-category-grid .category {
-    animation: none !important;
-  }
-}
-</style>
-
-
 <style id="biorea-terrestrial-aqua-style-contours">
 /* Même traitement que les bulles photo aquatiques, appliqué au monde terrestre. */
 #terrestrial-world .terrestrial-category,
@@ -889,163 +813,6 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
   #terrestrial-world .terrestrial-category,
   .terrestrial-directory-photo,
   .terrestrial-profile-photo { animation: none !important; }
-}
-</style>
-
-<style id="biorea-global-organic-contours-v14">
-/* Animation commune des contours organiques sur les trois univers et les fiches. */
-#home .world-entry-card,
-#aquatic-world .aquatic-category-grid .category,
-#terrestrial-world .terrestrial-category,
-#aerial-world .category,
-.category,
-.fish-bubble-photo,
-.terrestrial-directory-photo,
-.terrestrial-profile-photo,
-#detailContent .morph-card > img,
-#detailContent .color-bubble,
-#detailContent .color-chip,
-.species .photo,
-.detail-photo,
-.jelly-home-card,
-.jelly-species-tile,
-.guide-card {
-  animation: biorea-global-contour-a 16s ease-in-out infinite alternate !important;
-  will-change: border-radius;
-}
-#home .world-entry-card:nth-child(even),
-#aquatic-world .aquatic-category-grid .category:nth-child(even),
-#terrestrial-world .terrestrial-category:nth-child(even),
-#aerial-world .category:nth-child(even),
-.category:nth-child(even),
-.terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
-.terrestrial-profile:nth-child(even) .terrestrial-profile-photo,
-.jelly-home-card:nth-child(even),
-.guide-card:nth-child(even) {
-  animation-name: biorea-global-contour-b !important;
-  animation-duration: 18s !important;
-}
-.terrestrial-directory-photo::after,
-.terrestrial-profile-photo::after,
-#terrestrial-world .terrestrial-category::after,
-.fish-bubble-photo::after {
-  animation: biorea-global-contour-a 16s ease-in-out infinite alternate !important;
-  will-change: border-radius;
-}
-@keyframes biorea-global-contour-a {
-  0%,100% { border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%; }
-  25% { border-radius: 44% 48% 41% 45% / 44% 39% 51% 46%; }
-  50% { border-radius: 42% 47% 49% 40% / 48% 42% 45% 51%; }
-  75% { border-radius: 47% 40% 43% 50% / 41% 51% 43% 46%; }
-}
-@keyframes biorea-global-contour-b {
-  0%,100% { border-radius: 43% 49% 40% 47% / 46% 38% 49% 42%; }
-  25% { border-radius: 48% 42% 47% 39% / 40% 49% 43% 48%; }
-  50% { border-radius: 45% 46% 40% 49% / 50% 42% 47% 39%; }
-  75% { border-radius: 40% 48% 50% 42% / 43% 46% 39% 51%; }
-}
-/* Respecte le réglage d’accessibilité qui réduit les animations. */
-@media (prefers-reduced-motion: reduce) {
-  #home .world-entry-card,
-  #aquatic-world .aquatic-category-grid .category,
-  #terrestrial-world .terrestrial-category,
-  #aerial-world .category,
-  .category,
-  .fish-bubble-photo,
-  .terrestrial-directory-photo,
-  .terrestrial-profile-photo,
-  #detailContent .morph-card > img,
-  #detailContent .color-bubble,
-  #detailContent .color-chip,
-  .species .photo,
-  .detail-photo,
-  .jelly-home-card,
-  .jelly-species-tile,
-  .guide-card,
-  .terrestrial-directory-photo::after,
-  .terrestrial-profile-photo::after,
-  #terrestrial-world .terrestrial-category::after,
-  .fish-bubble-photo::after {
-    animation: none !important;
-    will-change: auto;
-  }
-}
-</style>
-
-
-
-<style id="biorea-global-organic-contours-v16">
-/* Animation organique prononcée, plus lente et homogène dans tous les univers. */
-#home .world-entry-card,
-#aquatic-world .category,
-#terrestrial-world .category,
-#aerial-world .category,
-.category,
-.fish-bubble-photo,
-.terrestrial-directory-photo,
-.terrestrial-profile-photo,
-#detailContent .morph-card > img,
-#detailContent .color-bubble,
-#detailContent .color-chip,
-.species .photo,
-.detail-photo,
-.jelly-home-card,
-.jelly-species-tile,
-.guide-card {
-  animation: biorea-contour-slow-bold 12s ease-in-out infinite !important;
-  transform-origin: center;
-  will-change: border-radius;
-}
-#home .world-entry-card:nth-child(even),
-#aquatic-world .category:nth-child(even),
-#terrestrial-world .category:nth-child(even),
-#aerial-world .category:nth-child(even),
-.category:nth-child(even),
-.terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
-.terrestrial-profile:nth-child(even) .terrestrial-profile-photo,
-.jelly-home-card:nth-child(even),
-.guide-card:nth-child(even) {
-  animation-name: biorea-contour-slow-bold-alt !important;
-  animation-duration: 13s !important;
-}
-.terrestrial-directory-photo::after,
-.terrestrial-profile-photo::after,
-#terrestrial-world .category::after,
-.fish-bubble-photo::after,
-#aquatic-world .category::after,
-#aerial-world .category::after,
-#home .world-entry-card::after {
-  animation: biorea-contour-line-slow 12s ease-in-out infinite alternate !important;
-  will-change: border-radius;
-}
-@keyframes biorea-contour-slow-bold {
-  0%,100% { border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%; }
-  25% { border-radius: 36% 58% 39% 55% / 54% 35% 58% 42%; }
-  50% { border-radius: 59% 35% 56% 38% / 37% 59% 40% 56%; }
-  75% { border-radius: 40% 55% 34% 60% / 58% 41% 55% 37%; }
-}
-@keyframes biorea-contour-slow-bold-alt {
-  0%,100% { border-radius: 42% 56% 38% 53% / 55% 39% 57% 41%; }
-  25% { border-radius: 58% 37% 55% 40% / 38% 57% 42% 58%; }
-  50% { border-radius: 35% 60% 42% 56% / 57% 36% 59% 40%; }
-  75% { border-radius: 55% 39% 59% 36% / 40% 58% 37% 56%; }
-}
-@keyframes biorea-contour-line-slow {
-  0%,100% { border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%; }
-  50% { border-radius: 35% 60% 42% 56% / 57% 36% 59% 40%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #home .world-entry-card, #aquatic-world .category, #terrestrial-world .category,
-  #aerial-world .category, .category, .fish-bubble-photo, .terrestrial-directory-photo,
-  .terrestrial-profile-photo, #detailContent .morph-card > img, #detailContent .color-bubble,
-  #detailContent .color-chip, .species .photo, .detail-photo, .jelly-home-card,
-  .jelly-species-tile, .guide-card, .terrestrial-directory-photo::after,
-  .terrestrial-profile-photo::after, #terrestrial-world .category::after,
-  .fish-bubble-photo::after, #aquatic-world .category::after, #aerial-world .category::after,
-  #home .world-entry-card::after {
-    animation: none !important;
-    will-change: auto;
-  }
 }
 </style>
 

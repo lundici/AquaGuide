@@ -1,4 +1,4 @@
-const CACHE_NAME = "biorea-web-v3";
+const CACHE_NAME = "biorea-web-v4";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/aquaguide-logo.svg", "./assets/biorea-icon-180.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

@@ -1257,7 +1257,50 @@ let pendingFishId=null;
 aquariums.forEach(a=>{if(!Array.isArray(a.inhabitants))a.inhabitants=[]});
 function save(){localStorage.setItem('aquaguide-aquariums',JSON.stringify(aquariums));localStorage.setItem('aquaguide-favorites',JSON.stringify(favorites))}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
-function navigate(id){document.body.classList.toggle('terrestrial-theme',['terrestrial-world','terrestrial-directory','terrestrial-species-detail'].includes(id));$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers BioOréa.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies();if(id==='invertebrate-levels'){const w=$('#invert-water-grid'),f=$('#invert-family-panel'),p=$('#invert-difficulty-panel');if(w){w.hidden=false;w.style.display='';}if(f){f.hidden=true;f.style.display='none';f.innerHTML='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}invertWaterFilter='all';invertGroupFilter='all';}}
+function navigateImmediate(id){document.body.classList.toggle('terrestrial-theme',['terrestrial-world','terrestrial-directory','terrestrial-species-detail'].includes(id));$$('.category.is-opening').forEach(c=>c.classList.remove('is-opening'));$$('.page').forEach(p=>p.classList.remove('active'));const target=$('#'+id);(target||$('#other')).classList.add('active');if(!target){$('#otherTitle').textContent=id;$('#otherText').textContent='Cette section fait partie de l’univers BioOréa.'}$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'auto'});if(id==='aquariums')renderAquariums();if(id==='favoris')renderFavorites();if(id==='catalogue')renderSpecies();if(id==='invertebrate-levels'){const w=$('#invert-water-grid'),f=$('#invert-family-panel'),p=$('#invert-difficulty-panel');if(w){w.hidden=false;w.style.display='';}if(f){f.hidden=true;f.style.display='none';f.innerHTML='';}if(p){p.hidden=true;p.style.display='none';p.innerHTML='';}invertWaterFilter='all';invertGroupFilter='all';}}
+let terrestrialLoaderPending=false,terrestrialLoaderBypass=false;
+function navigate(id){
+  if(id==='terrestrial-world'&&!terrestrialLoaderBypass){
+    if(terrestrialLoaderPending)return;
+    terrestrialLoaderPending=true;
+    if(!document.getElementById('terrestrial-growing-loader-style')){
+      const style=document.createElement('style');
+      style.id='terrestrial-growing-loader-style';
+      style.textContent=`
+        #terrestrial-growing-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,rgba(3,25,12,.72),rgba(2,18,8,.88)),url("https://cdn.sanity.io/images/5z5awbll/production/3635dff47a3a6e04b604ba99587f7cfcdb3e17a4-3000x2000.jpg?auto=format&h=1600&w=2400") center/cover;color:#f4fff5;text-align:center;backdrop-filter:blur(5px)}
+        #terrestrial-growing-loader .loader-content{display:grid;justify-items:center;gap:18px}
+        #terrestrial-growing-loader .loader-scene{position:relative;width:150px;height:150px;display:grid;place-items:end center}
+        #terrestrial-growing-loader .loader-soil{position:absolute;bottom:15px;width:104px;height:24px;border-radius:50%;background:linear-gradient(#8b6038,#56351f);box-shadow:0 7px 18px #0008}
+        #terrestrial-growing-loader .loader-stem{position:absolute;bottom:31px;width:7px;height:0;border-radius:9px;background:linear-gradient(#a8e68b,#4f9d55);transform-origin:bottom;animation:bioreaGrowStem 1.15s ease-out forwards}
+        #terrestrial-growing-loader .loader-leaf{position:absolute;bottom:65px;width:37px;height:22px;background:linear-gradient(135deg,#b8f29b,#3e9b55);opacity:0;border-radius:100% 0 100% 0;box-shadow:inset 0 0 0 1px #e0ffd477;transform:scale(.1)}
+        #terrestrial-growing-loader .loader-leaf.left{left:43px;transform-origin:bottom right;animation:bioreaGrowLeft .55s .65s ease-out forwards}
+        #terrestrial-growing-loader .loader-leaf.right{right:42px;bottom:83px;border-radius:0 100% 0 100%;transform-origin:bottom left;animation:bioreaGrowRight .55s .85s ease-out forwards}
+        #terrestrial-growing-loader .loader-title{font-size:1.2rem;font-weight:750;letter-spacing:.01em;text-shadow:0 2px 12px #001}
+        #terrestrial-growing-loader .loader-subtitle{color:#d7f4d8;font-size:.9rem}
+        @keyframes bioreaGrowStem{to{height:74px}}
+        @keyframes bioreaGrowLeft{to{opacity:1;transform:rotate(-25deg) scale(1)}}
+        @keyframes bioreaGrowRight{to{opacity:1;transform:rotate(25deg) scale(1)}}
+        @media(prefers-reduced-motion:reduce){#terrestrial-growing-loader *{animation-duration:.01ms!important;animation-delay:0ms!important}}
+      `;
+      document.head.appendChild(style);
+    }
+    const loader=document.createElement('div');
+    loader.id='terrestrial-growing-loader';
+    loader.setAttribute('role','status');
+    loader.setAttribute('aria-live','polite');
+    loader.innerHTML='<div class="loader-content"><div class="loader-scene" aria-hidden="true"><div class="loader-soil"></div><div class="loader-stem"></div><div class="loader-leaf left"></div><div class="loader-leaf right"></div></div><div class="loader-title">La nature prend racine…</div><div class="loader-subtitle">Bienvenue dans le monde terrestre</div></div>';
+    document.body.appendChild(loader);
+    window.setTimeout(function(){
+      loader.remove();
+      terrestrialLoaderBypass=true;
+      terrestrialLoaderPending=false;
+      try{navigateImmediate(id)}finally{terrestrialLoaderBypass=false}
+    },1500);
+    return;
+  }
+  navigateImmediate(id);
+}
+
 function speciesCard(s){const level=s.group==='Invertébrés'?invertebrateDifficulty[s.id]:(s.group==='Plantes et algues'?plantDifficulty[s.id]:(s.water==='freshwater'?freshwaterDifficulty[s.id]:marineDifficulty[s.id]));return '<article class="species"><div class="photo"><img '+(s.photo?'src="'+s.photo+'" ':'')+'data-species-id="'+s.id+'" onerror="resolveFishImage(this)" alt="'+s.name+'" loading="lazy"></div><div class="body"><h3>'+s.name+'</h3><div class="latin">'+s.latin+'</div>'+(level?'<span class="tag difficulty-tag">'+difficultyLabels[level]+'</span>':'')+'<p>'+s.summary+'</p><div class="species-actions"><button data-detail="'+s.id+'">Voir la fiche ↗</button> <button data-fav="'+s.id+'" aria-label="Ajouter aux favoris">'+(favorites.includes(s.id)?'♥':'♡')+'</button>'+(aquariums.length&&s.group!=='Plantes et algues'?'<button class="secondary" data-add-fish="'+s.id+'">＋ Mon aquarium</button>':'')+'</div></div></article>'}
 function showJellyfishCategory(){
  const list=species.filter(item=>item.group==='Méduses');

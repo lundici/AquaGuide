@@ -2477,3 +2477,51 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   }
 })();
 </script>
+
+
+<style id="biorea-sitewide-organic-contours-v1">
+/* Animation uniforme des contours de toutes les formes organiques BioOréa. */
+.category:not(.difficulty-category):not(.terrestrial-directory-card),
+#home .world-entry-card,
+.fish-bubble-photo,
+.terrestrial-directory-photo,
+.terrestrial-profile-photo,
+.color-bubble,
+.orb,
+.bubble {
+  animation: biorea-sitewide-contour-a 15s ease-in-out infinite alternate !important;
+  will-change: border-radius;
+}
+.category:not(.difficulty-category):not(.terrestrial-directory-card):nth-child(even),
+.terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
+.terrestrial-profile:nth-child(even) .terrestrial-profile-photo {
+  animation-name: biorea-sitewide-contour-b !important;
+  animation-duration: 17s !important;
+}
+.category:not(.difficulty-category):not(.terrestrial-directory-card)::before,
+.category:not(.difficulty-category):not(.terrestrial-directory-card)::after,
+.fish-bubble-photo::before,
+.fish-bubble-photo::after,
+.terrestrial-directory-photo::before,
+.terrestrial-directory-photo::after,
+.terrestrial-profile-photo::before,
+.terrestrial-profile-photo::after { border-radius: inherit; }
+@keyframes biorea-sitewide-contour-a {
+  0%,100% { border-radius:48% 42% 46% 39% / 39% 47% 38% 49%; }
+  25% { border-radius:44% 49% 40% 47% / 46% 39% 49% 42%; }
+  50% { border-radius:50% 40% 48% 42% / 42% 50% 40% 48%; }
+  75% { border-radius:45% 47% 42% 50% / 49% 41% 48% 39%; }
+}
+@keyframes biorea-sitewide-contour-b {
+  0%,100% { border-radius:42% 49% 40% 47% / 46% 38% 49% 42%; }
+  30% { border-radius:49% 41% 47% 40% / 39% 48% 42% 50%; }
+  65% { border-radius:44% 47% 41% 50% / 49% 41% 48% 39%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category:not(.difficulty-category):not(.terrestrial-directory-card),
+  #home .world-entry-card,.fish-bubble-photo,.terrestrial-directory-photo,
+  .terrestrial-profile-photo,.color-bubble,.orb,.bubble {
+    animation:none !important; will-change:auto;
+  }
+}
+</style>

@@ -754,129 +754,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
   #home .world-entry-card small{font-size:.6rem!important;max-width:76%}
 }
 </style>
-
-<style id="biorea-aerial-home-category">
-#home .aerial-entry-section{display:block!important;visibility:visible!important;position:relative!important;width:100%!important;margin:22px 0 34px!important;padding:10px 0!important;clear:both!important}
-#home .aerial-entry-card{
-  position:relative;display:block;width:100%;height:clamp(155px,19vw,205px);
-  min-height:0;border-radius:43% 48% 40% 47% / 46% 38% 49% 42%!important;overflow:hidden;
-  border:1px solid #b9eaff99;box-shadow:inset 0 0 35px #d9f5ff33,0 14px 36px #00101d99;
-  transform:rotate(-.8deg)!important;
-}
-#home .aerial-entry-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#home .aerial-entry-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061c2bd9,#082c3a77 55%,#061c2b35)}
-#home .aerial-entry-card .cat-icon{position:absolute!important;left:12%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;font-size:clamp(2.1rem,4vw,3.1rem)!important;z-index:2}
-#home .aerial-entry-card strong{position:absolute!important;left:25%!important;right:8%!important;top:38%!important;bottom:auto!important;width:auto!important;text-align:left!important;font-size:clamp(1.15rem,2.6vw,1.8rem)!important;z-index:2}
-#home .aerial-entry-card small{position:absolute!important;left:25%!important;right:8%!important;top:58%!important;bottom:auto!important;width:auto!important;text-align:left!important;white-space:normal!important;z-index:2}
-#aerial-world .aerial-bird-grid{margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#aerial-world .aerial-bird-grid .category{max-width:520px}
-#aerial-world .aerial-bird-grid .category strong{left:58px;right:18px}
-#aerial-world .aerial-bird-grid .category small{left:58px;right:18px;width:auto}
-#aerial-world .aerial-intro-grid{margin-top:28px;grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:700px){
- #home .aerial-entry-section{margin:16px 0 28px}
- #home .aerial-entry-card{height:clamp(125px,34vw,165px)}
- #home .aerial-entry-card .cat-icon{left:9%!important;font-size:2rem!important}
- #home .aerial-entry-card strong,#home .aerial-entry-card small{left:23%!important;right:7%!important}
- #home .aerial-entry-card strong{top:34%!important;font-size:1.12rem!important}
- #home .aerial-entry-card small{top:57%!important;font-size:.72rem!important}
- #aerial-world .aerial-intro-grid{grid-template-columns:1fr}
- #aerial-world .aerial-bird-grid{grid-template-columns:1fr}
-}
-</style>
-
-<style id="biorea-aerial-light-blue">
-/* Palette ciel bleu clair pour la catégorie Monde aérien */
-#home .aerial-entry-card{
-  border:2px solid #b9e5ff!important;
-  box-shadow:inset 0 0 38px #d9f1ff55,0 14px 36px #00101d88,0 0 24px #8dcfff55!important;
-}
-#home .aerial-entry-card:after{
-  background:linear-gradient(90deg,#123d62b8 0%,#3979a477 55%,#8bc8ed25 100%)!important;
-  box-shadow:inset 0 0 32px #d9f1ff44;
-}
-#home .aerial-entry-card .cat-icon,
-#home .aerial-entry-card strong{color:#f2faff!important;text-shadow:0 2px 12px #12324f!important}
-#home .aerial-entry-card small{color:#d8efff!important}
-</style>
-
-
-<style id="biorea-aerial-directory-sky">
-/* Univers bleu ciel pour le répertoire et les fiches des oiseaux */
-body.aerial-theme #terrestrial-directory,
-body.aerial-theme #terrestrial-species-detail{
-  position:relative;isolation:isolate;overflow:hidden;
-  width:calc(100% + 48px);margin-left:-24px;
-  min-height:calc(100svh - 92px);
-  padding:clamp(22px,4vw,46px);
-  background:
-    linear-gradient(180deg,rgba(9,48,83,.52),rgba(17,74,116,.72)),
-    url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=2400&q=90") center/cover fixed no-repeat;
-  box-shadow:none;
-}
-body.aerial-theme #terrestrial-directory .back,
-body.aerial-theme #terrestrial-species-detail .back{
-  color:#f5fbff;background:rgba(25,91,139,.72);border:1px solid #c7eaffaa;
-}
-body.aerial-theme #terrestrial-directory .eyebrow,
-body.aerial-theme #terrestrial-species-detail .eyebrow{color:#d9f1ff;text-shadow:0 2px 10px #16466a}
-body.aerial-theme #terrestrial-directory .page-title,
-body.aerial-theme #terrestrial-species-detail .page-title{color:#f5fbff;text-shadow:0 2px 14px #17466a}
-body.aerial-theme #terrestrial-directory .muted,
-body.aerial-theme #terrestrial-species-detail .muted{color:#e4f4ff}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-section{
-  padding:clamp(14px,2vw,22px);margin:24px 0;
-  border:1px solid #c8eaff77;border-radius:24px;
-  background:rgba(17,67,105,.48);backdrop-filter:blur(5px);
-}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-section h2{color:#e9f7ff}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-section .section-head p{color:#d5edff}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-card{
-  border:1px solid #bde5ff99!important;
-  background:linear-gradient(145deg,rgba(72,145,190,.82),rgba(17,69,111,.94))!important;
-  box-shadow:0 12px 30px #082c4b66,inset 0 0 24px #d5efff22!important;
-}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-copy strong{color:#f5fbff}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-copy small{color:#d9efff}
-body.aerial-theme #terrestrial-directory .terrestrial-directory-copy b{color:#bfe6ff}
-body.aerial-theme #terrestrial-directory .notice,
-body.aerial-theme #terrestrial-species-detail .notice{
-  color:#f1f9ff;background:rgba(13,57,91,.78);border-color:#c5eaff88;
-}
-body.aerial-theme #terrestrial-species-detail .terrestrial-profile,
-body.aerial-theme #terrestrial-species-detail .terrestrial-stats article,
-body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid article{
-  background:rgba(15,66,105,.78);border-color:#c4e8ff88;
-}
-body.aerial-theme #terrestrial-species-detail .terrestrial-stats strong,
-body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid h3,
-body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid p{color:#eff9ff}
-@media(max-width:700px){
- body.aerial-theme #terrestrial-directory,
- body.aerial-theme #terrestrial-species-detail{width:calc(100% + 32px);margin-left:-16px;padding:20px 16px}
-}
-</style>
-
-<style id="biorea-aerial-home-organic-v2">
-/* Forme plus libre et asymétrique pour l'ovale Monde aérien */
-#home .aerial-entry-card{
-  border-radius:61% 39% 57% 43% / 43% 59% 41% 57%!important;
-  transform:rotate(-1.15deg) scale(.985)!important;
-  outline:1px solid #d8f2ff66;
-  outline-offset:4px;
-  box-shadow:inset 0 0 42px #d9f5ff44,0 18px 40px #00101d99,0 0 26px #8dcfff44!important;
-}
-#home .aerial-entry-card img{
-  border-radius:inherit;
-}
-@media(max-width:700px){
-  #home .aerial-entry-card{
-    border-radius:63% 37% 60% 40% / 45% 57% 43% 55%!important;
-    transform:rotate(-1.3deg) scale(.975)!important;
-  }
-}
-</style>
-
+ 
 </head>
 <body>
 <header class="topbar"><div class="shell nav">
@@ -896,15 +774,7 @@ body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid p{color:#ef
 <div class="category-grid world-entry-grid">
 <button class="category world-entry-card" data-page="aquatic-world"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1000&q=85" alt="Paysage sous-marin"><span class="cat-icon">🌊</span><strong>Monde aquatique</strong><small>8 catégories à explorer</small></button>
 <button class="category world-entry-card" data-page="terrestrial-world"><img loading="lazy" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85" alt="Forêt verdoyante"><span class="cat-icon">🌿</span><strong>Monde terrestre</strong><small>Explorer la biodiversité terrestre</small></button>
-</div></section>
-<section class="aerial-entry-section category-section" aria-label="Monde aérien">
-  <button class="category aerial-entry-card" data-page="aerial-world">
-    <img loading="lazy" src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1800&q=85" alt="Oiseau en plein vol dans le ciel">
-    <span class="cat-icon">🕊️</span>
-    <strong>Monde aérien</strong>
-    <small>Découvrir les espèces du ciel</small>
-  </button>
-</section>
+</div></section> 
 <section class="jelly-home-section">
  <div class="section-head"><div><div class="eyebrow">Nouveau guide</div><h2>À la découverte des méduses</h2></div><p>Quatre espèces à observer et à mieux connaître.</p></div>
  <div class="jelly-home-grid">
@@ -919,17 +789,8 @@ body.aerial-theme #terrestrial-species-detail .terrestrial-care-grid p{color:#ef
 <article class="feature"><span class="tag">Espace personnel</span><h3>Vos aquariums, réunis au même endroit.</h3><p>Enregistrez plusieurs bacs, leurs caractéristiques et leurs habitants. Les données restent dans ce navigateur.</p><button class="primary" data-page="aquariums">Accéder à mes aquariums</button></article>
 <article class="feature"><span class="tag">Catalogue évolutif</span><h3>Apprendre avant d'accueillir.</h3><p>Retrouvez les informations essentielles, les besoins et les particularités des espèces.</p><button class="secondary" data-page="catalogue">Parcourir le catalogue</button></article>
 </div></section>
-</div>
-<div id="aerial-world" class="page">
-  <button class="back" data-page="home">← Accueil</button>
-  <div class="eyebrow">🕊️ Univers des oiseaux</div>
-  <h1 class="page-title">Monde aérien</h1>
-  <p class="muted">Découvrez les oiseaux de compagnie que l’on peut accueillir à la maison, leurs besoins et les différentes espèces.</p>
-  <div class="category-grid aerial-bird-grid">
-    <button class="category" data-aerial-bird-category="birds"><img loading="lazy" src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1200&q=85" alt="Perruche domestique"><span class="cat-icon">🦜</span><strong>Oiseaux de compagnie</strong><small>Perruches, canaris, pinsons…</small></button>
-  </div>
-  <div class="notice guide-note">Accueillir un oiseau demande du temps, de l’espace, des interactions et des soins vétérinaires adaptés. Les espèces présentées sont des oiseaux d’élevage ; vérifie toujours leur origine légale, leurs besoins sociaux et la réglementation locale avant tout accueil.</div>
-</div>
+</div> 
+
 <div id="aquatic-world" class="page"><button class="back" data-page="home">← Accueil</button><div class="section-head"><div><div class="eyebrow">Monde aquatique</div><h1 class="page-title">Explorez le monde aquatique</h1></div><p class="muted">Choisissez une catégorie pour commencer.</p></div>
 <div class="category-grid aquatic-category-grid">
 <button class="category" data-category="Vertébrés"><img loading="lazy" src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=700&q=80" alt="Poissons dans un aquarium"><span class="cat-icon">🐠</span><strong>Vertébrés</strong></button>
@@ -2106,7 +1967,6 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     var target=document.getElementById(id)||document.getElementById('other');
     if(target) target.classList.add('active');
     document.body.classList.toggle('terrestrial-theme',id==='terrestrial-world');
-    document.body.classList.toggle('aerial-theme',(id==='terrestrial-directory'||id==='terrestrial-species-detail')&&activeTerrestrialCategory==='birds');
     document.querySelectorAll('[data-page]').forEach(function(button){
       button.classList.toggle('active',button.getAttribute('data-page')===id);
     });
@@ -2250,12 +2110,10 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     /* Résout aussi les clics issus d’éléments imbriqués ou d’un chemin DOM composé. */
     var eventPath=typeof event.composedPath==='function'?event.composedPath():[];
     var terrestrialCategory=element.closest('[data-terrestrial-category]') || eventPath.find(function(node){return node && node.matches && node.matches('[data-terrestrial-category]');});
-    var aerialBirdCategory=element.closest('[data-aerial-bird-category]') || eventPath.find(function(node){return node && node.matches && node.matches('[data-aerial-bird-category]');});
     var terrestrialBack=element.closest('[data-terrestrial-back]');
     var terrestrialSpecies=element.closest('[data-terrestrial-species]');
     var terrestrialDirectoryBack=element.closest('[data-terrestrial-directory-back]');
     var terrestrialDetailBack=element.closest('[data-terrestrial-detail-back]');
-    if(aerialBirdCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDirectoryReturnPage='aerial-world';showTerrestrialCategory('birds');return;}
     if(terrestrialCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDirectoryReturnPage='terrestrial-world';showTerrestrialCategory(terrestrialCategory.getAttribute('data-terrestrial-category'));return;}
     if(terrestrialSpecies){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDetailReturnPage=document.getElementById('catalogue')?.classList.contains('active')?'catalogue':'terrestrial-directory';showTerrestrialSpecies(terrestrialSpecies.getAttribute('data-terrestrial-species'));return;}
     if(terrestrialDirectoryBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate(terrestrialDirectoryReturnPage||'terrestrial-world');return;}

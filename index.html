@@ -2602,3 +2602,36 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   }
 }
 </style>
+
+
+<style id="biorea-aquatic-contour-final-v17">
+/* Ciblage explicite des tuiles du monde aquatique, après toutes les anciennes règles. */
+#aquatic-world .aquatic-category-grid > button.category {
+  animation: biorea-aquatic-blob 12s ease-in-out infinite alternate !important;
+  border-radius: 48% 42% 46% 39% / 39% 47% 38% 49% !important;
+  overflow: hidden;
+  will-change: border-radius;
+}
+#aquatic-world .aquatic-category-grid > button.category:nth-child(even) {
+  animation-name: biorea-aquatic-blob-alt !important;
+  animation-duration: 13s !important;
+}
+#aquatic-world .aquatic-category-grid > button.category > img {
+  border-radius: inherit !important;
+}
+@keyframes biorea-aquatic-blob {
+  0%,100% { border-radius:48% 42% 46% 39% / 39% 47% 38% 49%; }
+  25% { border-radius:36% 58% 39% 55% / 54% 35% 58% 42%; }
+  50% { border-radius:59% 35% 56% 38% / 37% 59% 40% 56%; }
+  75% { border-radius:40% 55% 34% 60% / 58% 41% 55% 37%; }
+}
+@keyframes biorea-aquatic-blob-alt {
+  0%,100% { border-radius:42% 56% 38% 53% / 55% 39% 57% 41%; }
+  25% { border-radius:58% 37% 55% 40% / 38% 57% 42% 58%; }
+  50% { border-radius:35% 60% 42% 56% / 57% 36% 59% 40%; }
+  75% { border-radius:55% 39% 59% 36% / 40% 58% 37% 56%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aquatic-world .aquatic-category-grid > button.category { animation:none !important; }
+}
+</style>

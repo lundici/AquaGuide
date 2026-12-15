@@ -24,6 +24,21 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Generate a valid iOS home-screen icon from the site logo
+        run: |
+          python -m pip install --quiet cairosvg
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(
+              url='assets/aquaguide-logo.svg',
+              write_to='assets/biorea-icon-180.png',
+              output_width=180,
+              output_height=180,
+              background_color='#031526',
+          )
+          PY
+          file assets/biorea-icon-180.png
+
       - name: Prepare site files
         run: |
           rm -rf _site

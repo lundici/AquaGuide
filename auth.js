@@ -77,6 +77,7 @@
     }
   }
 
+  message("Connexion au service de compte…");
   if(!window.supabase?.createClient){
     message("Le service de compte n’a pas pu se charger. Vérifiez votre connexion Internet puis rechargez la page.",true);
   }else{
@@ -84,8 +85,12 @@
       auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
     });
     client.auth.getSession().then(({data,error})=>{
-      if(error)message(error.message,true);
+      if(error)message("Impossible de vérifier la session : "+(error.message||"erreur inconnue"),true);
+      else if(!data?.session)message("Prêt : vous pouvez créer votre compte ou vous connecter.");
       showSession(data?.session||null);
+    }).catch(error=>{
+      message("Le service de compte ne répond pas. Vérifiez votre connexion puis réessayez.",true);
+      console.error("BioOréa Auth getSession:",error);
     });
     client.auth.onAuthStateChange((event,session)=>{
       if(event==="PASSWORD_RECOVERY"){
@@ -105,7 +110,7 @@
   if(authForm)authForm.addEventListener("submit",async event=>{
     event.preventDefault();
     if(!client){message("Connexion au service indisponible.",true);return;}
-    const email=$("accountEmail").value.trim();
+    const email=$("accountEmail").value.trim().toLowerCase();
     const password=$("accountPassword").value;
     const username=$("accountUsername").value.trim();
     if(password.length<8){message("Le mot de passe doit contenir au moins 8 caractères.",true);return;}
@@ -118,11 +123,15 @@
         if(password!==$("accountPasswordConfirm").value){
           message("Les deux mots de passe ne correspondent pas.",true);return;
         }
+        message("Création du compte en cours…");
         const {data,error}=await client.auth.signUp({
           email,password,
           options:{data:{username},emailRedirectTo:SITE_URL}
         });
         if(error)throw error;
+        if(!data?.user){
+          throw new Error("Supabase n’a pas confirmé la création du compte. Vérifiez l’adresse e-mail et réessayez.");
+        }
         if(data.session){
           message("Compte créé et connecté. Bienvenue sur BioOréa !");
           showSession(data.session);

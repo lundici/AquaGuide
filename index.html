@@ -849,7 +849,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
   function closeLoader(){
     if(closed)return;
     closed=true;
-    var wait=Math.max(0,650-(Date.now()-started));
+    var wait=Math.max(0,2500-(Date.now()-started));
     window.setTimeout(function(){
       screen.classList.add('is-hidden');
       screen.setAttribute('aria-hidden','true');
@@ -857,7 +857,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
   }
   document.addEventListener('DOMContentLoaded',closeLoader,{once:true});
   window.addEventListener('load',closeLoader,{once:true});
-  window.setTimeout(closeLoader,5500);
+  window.setTimeout(closeLoader,8000);
 })();
 </script>
 

@@ -1988,6 +1988,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     "terrarium-desertique":{name:"Terrarium désertique",latin:"Type d’installation",category:"Habitat",size:"À définir selon l’espèce",life:"Installation durable avec entretien régulier",temperature:"Gradient thermique et zone fraîche indispensables",humidity:"Généralement basse, avec besoins spécifiques selon l’espèce",diet:"Sans objet",habitat:"Milieux arides ou semi-arides",behavior:"L’aménagement dépend du mode de vie de l’espèce",care:"Ne pas appliquer une recette unique : UVB, chauffage, substrat et cachettes doivent être choisis selon l’espèce hébergée.",emoji:"🏜️"}
   };
   let activeTerrestrialCategory = null;
+  let terrestrialDetailReturnPage = 'terrestrial-directory';
   const terrestrialProfileIds = {
     "Gecko léopard":"gecko-leopard","Gecko à crête":"gecko-crete","Pogona (dragon barbu)":"pogona","Serpent des blés":"serpent-ble","Tortue d’Hermann":"tortue-hermann",
     "Dendrobate tinctorius":"dendrobate-tinctorius","Rainette de White":"rainette-white","Axolotl":"axolotl",
@@ -2045,9 +2046,9 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     var terrestrialDirectoryBack=element.closest('[data-terrestrial-directory-back]');
     var terrestrialDetailBack=element.closest('[data-terrestrial-detail-back]');
     if(terrestrialCategory){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();showTerrestrialCategory(terrestrialCategory.getAttribute('data-terrestrial-category'));return;}
-    if(terrestrialSpecies){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();showTerrestrialSpecies(terrestrialSpecies.getAttribute('data-terrestrial-species'));return;}
+    if(terrestrialSpecies){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();terrestrialDetailReturnPage=document.getElementById('catalogue')?.classList.contains('active')?'catalogue':'terrestrial-directory';showTerrestrialSpecies(terrestrialSpecies.getAttribute('data-terrestrial-species'));return;}
     if(terrestrialDirectoryBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate('terrestrial-world');return;}
-    if(terrestrialDetailBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate('terrestrial-directory');return;}
+    if(terrestrialDetailBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();navigate(terrestrialDetailReturnPage||'terrestrial-directory');return;}
     if(terrestrialBack){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();var detail=document.getElementById('terrestrial-category-detail');if(detail){detail.hidden=true;detail.innerHTML='';}navigate('terrestrial-world');return;}
     var page=element.closest('[data-page]');
     var category=element.closest('[data-category]');

@@ -2078,7 +2078,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
     document.querySelectorAll('.page').forEach(function(page){page.classList.remove('active');});
     var target=document.getElementById(id)||document.getElementById('other');
     if(target) target.classList.add('active');
-    document.body.classList.toggle('terrestrial-theme',id==='terrestrial-world');
+    document.body.classList.toggle('terrestrial-theme',['terrestrial-world','terrestrial-directory','terrestrial-species-detail'].includes(id));
     document.querySelectorAll('[data-page]').forEach(function(button){
       button.classList.toggle('active',button.getAttribute('data-page')===id);
     });
@@ -2370,4 +2370,23 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
 
 </script>
 
+
+
+
+<style id="biorea-terrestrial-forest-all-categories">
+/* Le même décor de forêt accompagne toutes les vues du monde terrestre. */
+body.terrestrial-theme{background-color:#062313!important;background-image:none!important;color:#f4fff5!important}
+body.terrestrial-theme::before{
+ content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:linear-gradient(180deg,rgba(2,20,9,.48),rgba(3,27,12,.70) 55%,rgba(2,20,9,.86)),url("https://cdn.sanity.io/images/5z5awbll/production/3635dff47a3a6e04b604ba99587f7cfcdb3e17a4-3000x2000.jpg?auto=format&h=1600&w=2400") center center/cover no-repeat!important;
+}
+body.terrestrial-theme .topbar{background:transparent!important;border-bottom-color:rgba(181,239,190,.32)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.terrestrial-theme #terrestrial-world,body.terrestrial-theme #terrestrial-directory,body.terrestrial-theme #terrestrial-species-detail{background:transparent!important;color:#f4fff5!important}
+body.terrestrial-theme .terrestrial-screen{min-height:calc(100svh - 92px);color:#f4fff5!important}
+body.terrestrial-theme .terrestrial-screen .page-title,body.terrestrial-theme .terrestrial-screen h2,body.terrestrial-theme .terrestrial-screen h3,body.terrestrial-theme .terrestrial-screen .eyebrow{color:#c8f2ce!important;text-shadow:0 2px 10px rgba(0,15,5,.65)}
+body.terrestrial-theme .terrestrial-screen .muted,body.terrestrial-theme .terrestrial-screen p{color:#effff0}
+body.terrestrial-theme .terrestrial-directory-card,body.terrestrial-theme .terrestrial-stats article,body.terrestrial-theme .terrestrial-care-grid article{background:rgba(5,43,20,.82)!important;border-color:#a9e8ae88!important;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+body.terrestrial-theme .terrestrial-screen .back{color:#fff!important;background:rgba(5,43,20,.78)!important;border-color:#a9e8ae88!important}
+@media(max-width:700px){body.terrestrial-theme::before{background-attachment:scroll!important}}
+</style>
 

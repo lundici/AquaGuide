@@ -789,6 +789,77 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 }
 </style>
 
+
+<style id="biorea-terrestrial-organic-shapes">
+/* Monde terrestre : toutes les catégories et les photos d'espèces adoptent une silhouette organique. */
+#terrestrial-world .terrestrial-category {
+  border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%;
+  animation: biorea-terrestrial-blob-one 14s ease-in-out infinite alternate;
+  overflow: hidden;
+}
+#terrestrial-world .terrestrial-category:nth-child(even) {
+  animation-name: biorea-terrestrial-blob-two;
+  animation-duration: 16s;
+}
+#terrestrial-world .terrestrial-category img {
+  border-radius: inherit;
+}
+.terrestrial-directory-photo,
+.terrestrial-profile-photo {
+  border-radius: 47% 43% 46% 40% / 40% 46% 42% 48%;
+  overflow: hidden;
+  animation: biorea-terrestrial-blob-one 15s ease-in-out infinite alternate;
+  isolation: isolate;
+}
+.terrestrial-directory-card:nth-child(even) .terrestrial-directory-photo,
+.terrestrial-profile:nth-child(even) .terrestrial-profile-photo {
+  animation-name: biorea-terrestrial-blob-two;
+  animation-duration: 17s;
+}
+.terrestrial-directory-photo img,
+.terrestrial-profile-photo img {
+  border-radius: inherit;
+}
+@keyframes biorea-terrestrial-blob-one {
+  0%,100% { border-radius: 48% 42% 46% 39% / 39% 47% 38% 49%; }
+  30% { border-radius: 43% 49% 40% 47% / 46% 39% 49% 42%; }
+  65% { border-radius: 50% 40% 48% 42% / 42% 50% 40% 48%; }
+}
+@keyframes biorea-terrestrial-blob-two {
+  0%,100% { border-radius: 42% 49% 40% 47% / 46% 38% 49% 42%; }
+  35% { border-radius: 49% 41% 47% 40% / 39% 48% 42% 50%; }
+  70% { border-radius: 44% 47% 41% 50% / 49% 41% 48% 39%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #terrestrial-world .terrestrial-category,
+  .terrestrial-directory-photo,
+  .terrestrial-profile-photo {
+    animation: none !important;
+  }
+}
+</style>
+<style id="biorea-organic-contour-motion-v2">
+/* Les contours des univers et catégories aquatiques bougent sans déplacer leur contenu. */
+#home .world-entry-card {
+  animation: biorea-terrestrial-blob-one 14s ease-in-out infinite alternate;
+}
+#home .world-entry-card:nth-child(even) {
+  animation-name: biorea-terrestrial-blob-two;
+}
+#aquatic-world .aquatic-category-grid .category {
+  animation: biorea-terrestrial-blob-one 14s ease-in-out infinite alternate;
+}
+#aquatic-world .aquatic-category-grid .category:nth-child(even) {
+  animation-name: biorea-terrestrial-blob-two;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .world-entry-card,
+  #aquatic-world .aquatic-category-grid .category {
+    animation: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="shell nav">

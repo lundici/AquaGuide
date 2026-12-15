@@ -698,6 +698,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <style id="biorea-organic-world-ovals">
 /* Ovales plus naturels et textes contenus dans leur zone de lecture */
 #home .world-entry-card{
+  height:clamp(315px,42vw,410px)!important;
   border-radius:46% 54% 43% 57% / 39% 46% 54% 61%;
   transform:rotate(-1.2deg);
   overflow:hidden;
@@ -731,6 +732,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 #home .world-entry-card:hover{transform:translateY(-5px) rotate(0deg)}
 @media(max-width:800px){
   #home .world-entry-card{
+    height:clamp(255px,67vw,300px)!important;
     border-radius:44% 56% 47% 53% / 38% 45% 55% 62%;
   }
   #home .world-entry-card:nth-child(even){

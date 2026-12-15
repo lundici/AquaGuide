@@ -1,0 +1,204 @@
+/* BioOréa — authentification Supabase (client public, RLS côté base). */
+(function(){
+  "use strict";
+  const SUPABASE_URL="https://fmpujffglgjmmmbgjicd.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY="sb_publishable_AlJFyYEdT8tseskoKZ4FvA_4aHSGQB5";
+  const SITE_URL="https://lundici.github.io/AquaGuide/";
+  const $=id=>document.getElementById(id);
+  const status=$("accountStatus");
+  const signedOut=$("accountSignedOut");
+  const signedIn=$("accountSignedIn");
+  const authForm=$("accountAuthForm");
+  const recoveryForm=$("accountRecoveryForm");
+  const usernameField=$("accountUsernameField");
+  const confirmField=$("accountConfirmField");
+  const modeToggle=$("accountModeToggle");
+  const forgotButton=$("accountForgot");
+  const submitButton=$("accountSubmit");
+  const profileInput=$("accountProfileUsername");
+  const identity=$("accountIdentity");
+  let authMode="signup";
+  let recoveryMode=false;
+  let currentUser=null;
+  let client=null;
+
+  function message(value,isError){
+    if(!status)return;
+    status.textContent=value||"";
+    status.style.color=isError?"#ffb4a9":"";
+  }
+  function showMode(){
+    const isSignup=authMode==="signup";
+    const username=$("accountUsername");
+    const password=$("accountPassword");
+    const confirm=$("accountPasswordConfirm");
+    if(usernameField)usernameField.hidden=!isSignup;
+    if(confirmField)confirmField.hidden=!isSignup;
+    if(username)username.required=isSignup;
+    if(confirm)confirm.required=isSignup;
+    if(password)password.autocomplete=isSignup?"new-password":"current-password";
+    if(submitButton)submitButton.textContent=isSignup?"Créer mon compte":"Se connecter";
+    if(modeToggle)modeToggle.textContent=isSignup?"J’ai déjà un compte":"Créer un compte";
+    if(forgotButton)forgotButton.hidden=isSignup;
+  }
+  function showSignedOut(){
+    if(signedOut)signedOut.hidden=false;
+    if(signedIn)signedIn.hidden=true;
+  }
+  async function syncProfile(user){
+    if(!user||!client)return;
+    try{
+      const {data,error}=await client.from("profiles").select("username").eq("id",user.id).maybeSingle();
+      if(error)throw error;
+      const username=data?.username||(user.user_metadata&&user.user_metadata.username)||"";
+      if(!data&&username){
+        const {error:saveError}=await client.from("profiles").upsert(
+          {id:user.id,username,updated_at:new Date().toISOString()},{onConflict:"id"}
+        );
+        if(saveError)throw saveError;
+      }
+      if(profileInput)profileInput.value=username;
+      if(identity)identity.textContent="Connecté avec "+(user.email||"votre adresse e-mail")+".";
+      try{
+        if(username)localStorage.setItem("biorea-nickname",username);
+        else localStorage.removeItem("biorea-nickname");
+      }catch(_){}
+    }catch(error){message(error.message||"Impossible de charger le profil.",true);}
+  }
+  function showSession(session){
+    currentUser=session?.user||null;
+    if(currentUser){
+      if(signedOut)signedOut.hidden=true;
+      if(signedIn)signedIn.hidden=false;
+      syncProfile(currentUser);
+    }else{
+      showSignedOut();
+      try{localStorage.removeItem("biorea-nickname");}catch(_){}
+    }
+  }
+
+  if(!window.supabase?.createClient){
+    message("Le service de compte n’a pas pu se charger. Vérifiez votre connexion Internet puis rechargez la page.",true);
+  }else{
+    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+    client.auth.getSession().then(({data,error})=>{
+      if(error)message(error.message,true);
+      showSession(data?.session||null);
+    });
+    client.auth.onAuthStateChange((event,session)=>{
+      if(event==="PASSWORD_RECOVERY"){
+        recoveryMode=true;
+        if(authForm)authForm.hidden=true;
+        if(recoveryForm)recoveryForm.hidden=false;
+        showSignedOut();
+        message("Choisissez un nouveau mot de passe.");
+      }else if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"||event==="INITIAL_SESSION"){
+        if(!recoveryMode)showSession(session);
+      }else if(event==="SIGNED_OUT"){
+        showSession(null);
+      }
+    });
+  }
+
+  if(authForm)authForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!client){message("Connexion au service indisponible.",true);return;}
+    const email=$("accountEmail").value.trim();
+    const password=$("accountPassword").value;
+    const username=$("accountUsername").value.trim();
+    if(password.length<8){message("Le mot de passe doit contenir au moins 8 caractères.",true);return;}
+    submitButton.disabled=true;
+    try{
+      if(authMode==="signup"){
+        if(!/^[A-Za-z0-9_-]{3,24}$/.test(username)){
+          message("Le pseudo doit contenir 3 à 24 caractères : lettres, chiffres, tiret ou tiret bas.",true);return;
+        }
+        if(password!==$("accountPasswordConfirm").value){
+          message("Les deux mots de passe ne correspondent pas.",true);return;
+        }
+        const {data,error}=await client.auth.signUp({
+          email,password,
+          options:{data:{username},emailRedirectTo:SITE_URL}
+        });
+        if(error)throw error;
+        if(data.session){
+          message("Compte créé et connecté. Bienvenue sur BioOréa !");
+          showSession(data.session);
+        }else{
+          message("Compte créé ! Consultez votre boîte mail et confirmez votre adresse avant de vous connecter.");
+          authForm.reset();
+        }
+      }else{
+        const {data,error}=await client.auth.signInWithPassword({email,password});
+        if(error)throw error;
+        message("Connexion réussie.");
+        showSession(data.session);
+      }
+    }catch(error){message(error.message||"Une erreur est survenue.",true);}
+    finally{submitButton.disabled=false;}
+  });
+
+  if(modeToggle)modeToggle.addEventListener("click",()=>{
+    authMode=authMode==="signup"?"signin":"signup";
+    showMode();message("");
+  });
+  if(forgotButton)forgotButton.addEventListener("click",async()=>{
+    if(!client)return;
+    const email=$("accountEmail").value.trim();
+    if(!email){message("Saisissez d’abord votre adresse e-mail.",true);return;}
+    forgotButton.disabled=true;
+    try{
+      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});
+      if(error)throw error;
+      message("Si un compte correspond à cette adresse, un e-mail de réinitialisation vient d’être envoyé.");
+    }catch(error){message(error.message||"Impossible d’envoyer l’e-mail.",true);}
+    finally{forgotButton.disabled=false;}
+  });
+  if(recoveryForm)recoveryForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const password=$("accountNewPassword").value;
+    if(password.length<8){message("Le mot de passe doit contenir au moins 8 caractères.",true);return;}
+    try{
+      const {data,error}=await client.auth.updateUser({password});
+      if(error)throw error;
+      recoveryMode=false;
+      recoveryForm.hidden=true;
+      if(authForm)authForm.hidden=false;
+      message("Mot de passe modifié. Votre compte est à jour.");
+      if(data.user)showSession({user:data.user});
+    }catch(error){message(error.message||"Impossible de modifier le mot de passe.",true);}
+  });
+  const profileForm=$("accountProfileForm");
+  if(profileForm)profileForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!currentUser||!client)return;
+    const username=profileInput.value.trim();
+    if(!/^[A-Za-z0-9_-]{3,24}$/.test(username)){
+      message("Le pseudo doit contenir 3 à 24 caractères : lettres, chiffres, tiret ou tiret bas.",true);return;
+    }
+    try{
+      const {error}=await client.from("profiles").upsert(
+        {id:currentUser.id,username,updated_at:new Date().toISOString()},{onConflict:"id"}
+      );
+      if(error)throw error;
+      const {error:metadataError}=await client.auth.updateUser({data:{username}});
+      if(metadataError)throw metadataError;
+      try{localStorage.setItem("biorea-nickname",username);}catch(_){}
+      message("Pseudo enregistré sur votre compte BioOréa.");
+    }catch(error){message(error.message||"Impossible d’enregistrer ce pseudo.",true);}
+  });
+  const signOut=$("accountSignOut");
+  if(signOut)signOut.addEventListener("click",async()=>{
+    if(!client)return;
+    signOut.disabled=true;
+    try{
+      const {error}=await client.auth.signOut();
+      if(error)throw error;
+      message("Vous êtes déconnecté.");
+    }catch(error){message(error.message||"La déconnexion a échoué.",true);}
+    finally{signOut.disabled=false;}
+  });
+  showMode();
+})();

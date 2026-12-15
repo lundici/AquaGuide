@@ -2827,3 +2827,111 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
   }
 }
 </style>
+
+
+<style id="biorea-all-organic-shapes-v21">
+/* Unifie la métamorphose organique sur toutes les familles de cartes et de visuels du site. */
+#home .world-entry-card,
+.category-grid > .category,
+.fish-bubble-photo,
+.terrestrial-directory-photo,
+.terrestrial-profile-photo,
+.morph-card > img,
+.morph-card > .morph-placeholder,
+.color-bubble,
+.color-chip,
+.jelly-home-card,
+.jelly-info,
+.guide-card,
+.aqua-card,
+.detail-photo,
+.species,
+.bubble,
+.care-card,
+.terrestrial-directory-card,
+.terrestrial-subcategory,
+.terrestrial-species-link {
+  animation: biorea-global-ultra-organic 18s ease-in-out infinite !important;
+  will-change: border-radius;
+}
+.category-grid > .category:nth-child(even),
+#home .world-entry-card:nth-child(even),
+.fish-bubble-photo:nth-child(even),
+.terrestrial-directory-photo:nth-child(even),
+.terrestrial-profile-photo:nth-child(even),
+.morph-card:nth-child(even) > img,
+.color-bubble:nth-child(even),
+.color-chip:nth-child(even),
+.jelly-home-card:nth-child(even),
+.guide-card:nth-child(even),
+.aqua-card:nth-child(even),
+.detail-photo:nth-child(even),
+.species:nth-child(even),
+.bubble:nth-child(even),
+.care-card:nth-child(even),
+.terrestrial-directory-card:nth-child(even),
+.terrestrial-subcategory:nth-child(even),
+.terrestrial-species-link:nth-child(even) {
+  animation-name: biorea-global-ultra-organic-reverse !important;
+  animation-duration: 20s !important;
+}
+.fish-bubble-photo img,
+.terrestrial-directory-photo img,
+.terrestrial-profile-photo img,
+.morph-card > img,
+.detail-photo img,
+.category-grid > .category > img {
+  animation: biorea-global-ultra-organic 18s ease-in-out infinite !important;
+  will-change: border-radius;
+}
+.category-grid > .category:nth-child(even) > img,
+.fish-bubble-photo:nth-child(even) img,
+.terrestrial-directory-photo:nth-child(even) img,
+.terrestrial-profile-photo:nth-child(even) img,
+.morph-card:nth-child(even) > img,
+.detail-photo:nth-child(even) img {
+  animation-name: biorea-global-ultra-organic-reverse !important;
+  animation-duration: 20s !important;
+}
+@keyframes biorea-global-ultra-organic {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  33% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  50% { border-radius:4% 96% 8% 92% / 92% 6% 94% 10%; }
+  67% { border-radius:96% 4% 92% 8% / 6% 94% 10% 92%; }
+  84% { border-radius:18% 82% 3% 97% / 88% 12% 98% 2%; }
+}
+@keyframes biorea-global-ultra-organic-reverse {
+  0%,100% { border-radius:50% 50% 50% 50% / 50% 50% 50% 50%; }
+  16% { border-radius:100% 0% 100% 0% / 0% 100% 0% 100%; }
+  33% { border-radius:0% 100% 0% 100% / 100% 0% 100% 0%; }
+  50% { border-radius:92% 8% 96% 4% / 8% 92% 6% 94%; }
+  67% { border-radius:8% 92% 4% 96% / 94% 6% 92% 8%; }
+  84% { border-radius:82% 18% 97% 3% / 12% 88% 2% 98%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .world-entry-card,
+  .category-grid > .category,
+  .fish-bubble-photo,
+  .terrestrial-directory-photo,
+  .terrestrial-profile-photo,
+  .morph-card > img,
+  .morph-card > .morph-placeholder,
+  .color-bubble,
+  .color-chip,
+  .jelly-home-card,
+  .jelly-info,
+  .guide-card,
+  .aqua-card,
+  .detail-photo,
+  .species,
+  .bubble,
+  .care-card,
+  .terrestrial-directory-card,
+  .terrestrial-subcategory,
+  .terrestrial-species-link {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+</style>

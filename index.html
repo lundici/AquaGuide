@@ -1272,14 +1272,14 @@ function navigate(id){
         #aquatic-fish-loader:after{bottom:-115px;opacity:.7;animation-delay:-1.5s}
         #aquatic-fish-loader .aquatic-loader-content{position:relative;z-index:1;display:grid;justify-items:center;gap:18px}
         #aquatic-fish-loader .aquatic-loader-scene{position:relative;width:210px;height:150px;display:grid;place-items:center}
-        #aquatic-fish-loader .loader-fish{font-size:76px;filter:drop-shadow(0 8px 12px #001a2a88);animation:bioreaFishSwim 1.15s ease-in-out infinite alternate}
+        #aquatic-fish-loader .loader-fish{width:116px;height:82px;overflow:visible;filter:drop-shadow(0 8px 12px #001a2a88);animation:bioreaFishSwim 1.15s ease-in-out infinite alternate}#aquatic-fish-loader .loader-fish .fish-tail{transform-box:fill-box;transform-origin:10% 50%;animation:bioreaTailWag .28s ease-in-out infinite alternate}#aquatic-fish-loader .loader-fish .fish-fin{transform-box:fill-box;transform-origin:50% 0%;animation:bioreaFinWave .65s ease-in-out infinite alternate}
         #aquatic-fish-loader .loader-bubble{position:absolute;bottom:22px;width:10px;height:10px;border:2px solid #c9f5ff;border-radius:50%;background:#b8f1ff55;opacity:0;animation:bioreaBubbleRise 1.05s ease-out infinite}
         #aquatic-fish-loader .loader-bubble.b1{left:58px;animation-delay:0s}
         #aquatic-fish-loader .loader-bubble.b2{left:83px;width:7px;height:7px;animation-delay:.35s}
         #aquatic-fish-loader .loader-bubble.b3{left:105px;width:12px;height:12px;animation-delay:.65s}
         #aquatic-fish-loader .loader-title{font-size:1.2rem;font-weight:750;text-shadow:0 2px 12px #001}
         #aquatic-fish-loader .loader-subtitle{color:#c9efff;font-size:.9rem}
-        @keyframes bioreaFishSwim{0%{transform:translateX(-22px) scaleX(1)}100%{transform:translateX(22px) scaleX(1)}}
+        @keyframes bioreaFishSwim{0%{transform:translateX(-22px) translateY(2px)}100%{transform:translateX(22px) translateY(-3px)}}@keyframes bioreaTailWag{from{transform:rotate(-17deg)}to{transform:rotate(17deg)}}@keyframes bioreaFinWave{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
         @keyframes bioreaBubbleRise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.9}100%{opacity:0;transform:translateY(-105px) scale(1.15)}}
         @keyframes bioreaWaterWave{from{transform:translateX(-2%) rotate(-2deg)}to{transform:translateX(2%) rotate(2deg)}}
         @media(prefers-reduced-motion:reduce){#aquatic-fish-loader *{animation-duration:.01ms!important;animation-delay:0ms!important}}
@@ -1290,7 +1290,7 @@ function navigate(id){
     loader.id='aquatic-fish-loader';
     loader.setAttribute('role','status');
     loader.setAttribute('aria-live','polite');
-    loader.innerHTML='<div class="aquatic-loader-content"><div class="aquatic-loader-scene" aria-hidden="true"><span class="loader-fish">🐠</span><i class="loader-bubble b1"></i><i class="loader-bubble b2"></i><i class="loader-bubble b3"></i></div><div class="loader-title">Plongez dans le monde aquatique…</div><div class="loader-subtitle">Les merveilles sous-marines arrivent</div></div>';
+    loader.innerHTML='<div class="aquatic-loader-content"><div class="aquatic-loader-scene" aria-hidden="true"><svg class="loader-fish" viewBox="0 0 160 110" role="img" aria-label="Poisson animé dessiné"><defs><linearGradient id="bioreaFishBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".48" stop-color="#ff9b55"/><stop offset="1" stop-color="#ed5d54"/></linearGradient><linearGradient id="bioreaFishFin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#ff765f"/></linearGradient></defs><g class="fish-tail"><path d="M43 55 C25 38 14 25 5 18 C8 39 8 69 4 91 C19 83 32 70 46 62Z" fill="url(#bioreaFishFin)" stroke="#ffe8b2" stroke-width="3" stroke-linejoin="round"/></g><path d="M35 55 C48 22 103 15 135 51 C108 88 55 91 35 65Z" fill="url(#bioreaFishBody)" stroke="#fff0c4" stroke-width="3"/><path class="fish-fin" d="M72 27 Q83 3 104 18 L111 31Z" fill="url(#bioreaFishFin)" stroke="#ffe8b2" stroke-width="2.5"/><path d="M74 80 Q91 104 111 82 L103 75Z" fill="#f07858" stroke="#ffe8b2" stroke-width="2.5"/><path d="M82 42 Q94 53 82 68 Q69 56 82 42Z" fill="#e85d58" opacity=".8"/><path d="M91 33 Q104 51 91 72" fill="none" stroke="#fff0c4" stroke-width="2" opacity=".7"/><circle cx="119" cy="47" r="5" fill="#15374a"/><circle cx="120.5" cy="45.5" r="1.5" fill="#fff"/><path d="M132 61 Q140 65 145 59" fill="none" stroke="#9b3d42" stroke-width="2" stroke-linecap="round"/><path d="M58 43 Q66 52 58 66 M69 37 Q77 52 68 72" fill="none" stroke="#fff0c4" stroke-width="2" opacity=".6"/></svg><i class="loader-bubble b1"></i><i class="loader-bubble b2"></i><i class="loader-bubble b3"></i></div><div class="loader-title">Plongez dans le monde aquatique…</div><div class="loader-subtitle">Les merveilles sous-marines arrivent</div></div>';
     document.body.appendChild(loader);
     window.setTimeout(function(){
       loader.remove();

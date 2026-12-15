@@ -955,7 +955,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <button class="category difficulty-category" data-plant-co2="with"><span class="cat-icon">🫧</span><strong>Avec CO₂ recommandé</strong><small>Plantes qui profitent d’un apport de CO₂ pour mieux pousser</small></button>
 </div><div id="plant-difficulty-panel" hidden></div>
 <p class="notice" style="margin-top:20px">« Sans CO₂ » signifie sans injection dédiée : les plantes utilisent le CO₂ naturellement présent dans l’eau. Lumière, nutriments et entretien restent importants. Les catégories indiquent une tendance de culture, pas une obligation absolue.</p></div>
-<div id="catalogue" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">La bibliothèque vivante</div><h1 class="page-title">Explorer le catalogue</h1><p class="muted">Retrouvez dans un seul catalogue les espèces aquatiques et terrestres, les plantes et les autres formes de vie présentées sur BioOréa.</p><div class="toolbar"><input id="catalogSearch" type="search" placeholder="Nom courant ou scientifique…"><select id="difficultyFilter" aria-label="Filtrer par difficulté"><option value="all">Tous les niveaux</option><option value="easy">Facile</option><option value="medium">Moyennement difficile</option><option value="hard">Difficile</option></select><select id="typeFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option value="freshwater">Poissons d’eau douce</option><option value="marine">Poissons d’eau de mer</option><option value="Poissons">Tous les poissons</option><option value="Invertébrés">Invertébrés</option><option value="Plantes et algues">Plantes aquatiques</option></select></div><div id="speciesList" class="species-grid"></div><p class="notice" style="margin-top:20px">Prototype : les fiches de démonstration ne constituent pas encore une base de données validée. Les paramètres de maintenance ne sont volontairement pas renseignés sans sources vérifiées.</p></div>
+<div id="catalogue" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">La bibliothèque vivante</div><h1 class="page-title">Explorer le catalogue</h1><p class="muted">Retrouvez dans un seul catalogue les espèces aquatiques et terrestres, les plantes et les autres formes de vie présentées sur BioOréa.</p><div class="toolbar"><input id="catalogSearch" type="search" placeholder="Nom courant ou scientifique…"><select id="catalogSort" aria-label="Trier les espèces"><option value="az">Trier : A à Z</option><option value="za">Trier : Z à A</option><option value="difficulty">Difficulté : facile à difficile</option></select><select id="difficultyFilter" aria-label="Filtrer par difficulté"><option value="all">Tous les niveaux</option><option value="easy">Facile</option><option value="medium">Moyennement difficile</option><option value="hard">Difficile</option></select><select id="typeFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option value="freshwater">Poissons d’eau douce</option><option value="marine">Poissons d’eau de mer</option><option value="Poissons">Tous les poissons</option><option value="Invertébrés">Invertébrés</option><option value="Plantes et algues">Plantes aquatiques</option></select></div><div id="speciesList" class="species-grid"></div><p class="notice" style="margin-top:20px">Prototype : les fiches de démonstration ne constituent pas encore une base de données validée. Les paramètres de maintenance ne sont volontairement pas renseignés sans sources vérifiées.</p></div>
 <div id="detail" class="page"><button class="back" data-page="catalogue">← Retour au catalogue</button><div id="detailContent"></div></div>
 <div id="mes-equipements" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace personnel</div><h1 class="page-title">Mes équipements</h1><p class="muted">Retrouvez au même endroit vos installations aquatiques et terrestres.</p><div class="feature-grid equipment-choice-grid"><article class="feature"><span class="tag">Monde aquatique</span><h2>🫧 Mes aquariums</h2><p>Enregistrez vos aquariums, leurs volumes, leurs dimensions et leurs poissons.</p><button class="primary" data-page="aquariums">Gérer mes aquariums</button></article><article class="feature"><span class="tag">Monde terrestre</span><h2>🌿 Mes terrariums</h2><p>Enregistrez vos terrariums, leurs dimensions, leur température, leur humidité et leurs habitants.</p><button class="primary" data-page="terrariums">Gérer mes terrariums</button></article></div></div>
 <div id="terrariums" class="page"><button class="back" data-page="mes-equipements">← Mes équipements</button><div class="eyebrow">Votre espace terrariophile</div><h1 class="page-title">Mes terrariums</h1><p class="muted">Gardez une trace de vos installations, de leurs paramètres et de leurs habitants.</p><div class="toolbar"><button class="primary" id="addTerrarium">＋ Ajouter un terrarium</button></div><div id="terrariumList" class="aquarium-grid"></div><p class="muted" style="font-size:.85rem;margin-top:18px">Les terrariums sont enregistrés localement dans ce navigateur.</p></div>
@@ -2491,3 +2491,52 @@ el('addTerrariumSpeciesForm').addEventListener('submit',e=>{e.preventDefault();c
 const original=window.navigate;window.navigate=function(id){const out=original.apply(this,arguments);if(id==='terrariums')render();return out;};render();
 })();
 </script><style id="biorea-equipment-layout">.equipment-choice-grid{margin-top:24px}.equipment-choice-grid .feature{min-height:210px}</style>
+
+<script id="biorea-catalogue-sorting">
+(function(){
+  const root=document.getElementById('speciesList');
+  const sortSelect=document.getElementById('catalogSort');
+  if(!root||!sortSelect||typeof window.renderSpecies!=='function')return;
+  function sortCatalogue(){
+    const mode=sortSelect.value||'az';
+    const cards=Array.from(root.querySelectorAll('.species, .terrestrial-directory-card'));
+    const nameOf=card=>{
+      const title=card.querySelector('h3, .terrestrial-directory-copy strong');
+      return (title?.textContent||'').trim();
+    };
+    const difficultyOf=card=>{
+      const tag=card.querySelector('.difficulty-tag');
+      const value=(tag?.textContent||'').toLocaleLowerCase('fr');
+      if(value.includes('facile'))return 0;
+      if(value.includes('moyennement'))return 1;
+      if(value.includes('difficile'))return 2;
+      return 3;
+    };
+    cards.sort((a,b)=>{
+      if(mode==='difficulty'){
+        const delta=difficultyOf(a)-difficultyOf(b);
+        if(delta)return delta;
+      }
+      const cmp=nameOf(a).localeCompare(nameOf(b),'fr',{sensitivity:'base',numeric:true});
+      return mode==='za'?-cmp:cmp;
+    });
+    const fragment=document.createDocumentFragment();
+    cards.forEach(card=>fragment.appendChild(card));
+    root.querySelectorAll('.terrestrial-directory-grid').forEach(grid=>grid.remove());
+    root.appendChild(fragment);
+  }
+  const originalRender=window.renderSpecies;
+  window.renderSpecies=function(){
+    const result=originalRender.apply(this,arguments);
+    sortCatalogue();
+    return result;
+  };
+  sortSelect.addEventListener('change',sortCatalogue);
+  const search=document.getElementById('catalogSearch');
+  const type=document.getElementById('typeFilter');
+  const difficulty=document.getElementById('difficultyFilter');
+  [search,type,difficulty].forEach(control=>control&&control.addEventListener('input',()=>window.renderSpecies()));
+  sortSelect.value='az';
+  if(document.getElementById('catalogue')?.classList.contains('active'))window.renderSpecies();
+})();
+</script>

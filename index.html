@@ -816,6 +816,39 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 }
 </style>
 
+<style id="biorea-animaldex-home-and-page">
+#home .animaldex-entry-card{
+  grid-column:1/-1;width:100%;height:clamp(112px,17vw,148px);min-height:0;
+  display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);
+  padding:16px clamp(18px,5vw,48px);margin-top:2px;position:relative;overflow:hidden;
+  border:1px solid #a6e8c766;border-radius:48% 52% 46% 54% / 42% 48% 52% 58%;
+  background:linear-gradient(110deg,#103e38dd,#0c3040ed 55%,#123b4bdd);
+  box-shadow:inset 0 0 28px #b6f5d01a,0 12px 35px #00131d77;
+  color:#f2fff7;text-align:left;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;
+}
+#home .animaldex-entry-card:hover{transform:translateY(-3px);box-shadow:inset 0 0 32px #b6f5d025,0 16px 38px #00131d88}
+.animaldex-entry-art{font-size:clamp(2rem,5vw,3.2rem);filter:drop-shadow(0 3px 8px #0006);flex:0 0 auto}
+.animaldex-entry-copy{display:grid;gap:7px;min-width:0}
+.animaldex-entry-copy strong{font-size:clamp(1.05rem,2.5vw,1.55rem);letter-spacing:.01em}
+.animaldex-entry-copy small{color:#d2eddf;font-size:clamp(.72rem,1.5vw,.9rem);line-height:1.35;white-space:normal}
+.animaldex-entry-arrow{font-size:1.5rem;margin-left:auto;opacity:.85}
+.animaldex-panel,.animaldex-collection{margin-top:26px;padding:clamp(20px,4vw,32px);border:1px solid #a6e8c733;border-radius:28px;background:linear-gradient(145deg,#103c3ddd,#09283be8);box-shadow:0 14px 35px #00131d55}
+.animaldex-panel{text-align:center}
+.animaldex-upload-icon{font-size:3rem;margin-bottom:8px}
+.animaldex-panel h2,.animaldex-collection h2{margin:0 0 8px}
+.animaldex-panel>p{color:#c4dfd5;max-width:560px;margin:0 auto 18px;line-height:1.55}
+.animaldex-upload-button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.animaldex-preview-wrap{max-width:460px;margin:22px auto 0}
+.animaldex-preview-wrap img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:22px;border:1px solid #c4f4dc55;background:#061b29}
+.animaldex-preview-wrap p{font-size:.82rem;overflow-wrap:anywhere}
+.animaldex-status{margin:20px auto 0!important;padding:12px 15px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff18;font-size:.82rem!important}
+.animaldex-empty{display:grid;justify-items:center;text-align:center;padding:32px 16px;color:#c5ded5}
+.animaldex-empty span{font-size:2.5rem;margin-bottom:10px}
+.animaldex-empty strong{color:#f2fff7}
+.animaldex-empty p{max-width:440px;margin:8px 0 0;line-height:1.5}
+@media(max-width:800px){#home .animaldex-entry-card{height:116px;gap:13px;padding:13px 22px}.animaldex-entry-copy small{max-width:245px}}
+@media(prefers-reduced-motion:reduce){#home .animaldex-entry-card{transition:none}}
+</style>
 </head>
 <style id="biorea-jelly-loader-style">
 #biorea-jelly-loader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#12536b 0%,#082b43 48%,#031626 100%);color:#effffb;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
@@ -878,7 +911,13 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <div class="category-grid world-entry-grid">
 <button class="category world-entry-card" data-page="aquatic-world"><img loading="lazy" src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1000&q=85" alt="Paysage sous-marin"><span class="cat-icon">🌊</span><strong>Monde aquatique</strong><small>8 catégories à explorer</small></button>
 <button class="category world-entry-card" data-page="terrestrial-world"><img loading="lazy" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85" alt="Forêt verdoyante"><span class="cat-icon">🌿</span><strong>Monde terrestre</strong><small>Explorer la biodiversité terrestre</small></button>
-</div></section> 
+</div>
+<button class="category animaldex-entry-card" data-page="animaldex" aria-label="Ouvrir AnimalDex">
+  <span class="animaldex-entry-art" aria-hidden="true">🐾</span>
+  <span class="animaldex-entry-copy"><strong>AnimalDex</strong><small>Photographiez, identifiez et collectionnez les animaux</small></span>
+  <span class="animaldex-entry-arrow" aria-hidden="true">↗</span>
+</button>
+</section>
 <section class="jelly-home-section">
  <div class="section-head"><div><div class="eyebrow">Nouveau guide</div><h2>À la découverte des méduses</h2></div><p>Deux espèces à observer dans des installations domestiques spécialisées.</p></div>
  <div class="jelly-home-grid">
@@ -958,6 +997,28 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <p class="notice" style="margin-top:20px">« Sans CO₂ » signifie sans injection dédiée : les plantes utilisent le CO₂ naturellement présent dans l’eau. Lumière, nutriments et entretien restent importants. Les catégories indiquent une tendance de culture, pas une obligation absolue.</p></div>
 <div id="catalogue" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">La bibliothèque vivante</div><h1 class="page-title">Explorer le catalogue</h1><p class="muted">Retrouvez dans un seul catalogue les espèces aquatiques et terrestres, les plantes et les autres formes de vie présentées sur BioOréa.</p><div class="toolbar"><input id="catalogSearch" type="search" placeholder="Nom courant ou scientifique…"><select id="catalogSort" aria-label="Trier les espèces"><option value="az">Trier : A à Z</option><option value="za">Trier : Z à A</option><option value="difficulty">Difficulté : facile à difficile</option></select><select id="difficultyFilter" aria-label="Filtrer par difficulté"><option value="all">Tous les niveaux</option><option value="easy">Facile</option><option value="medium">Moyennement difficile</option><option value="hard">Difficile</option></select><select id="typeFilter" aria-label="Filtrer par catégorie"><option value="all">Toutes les catégories</option><option value="freshwater">Poissons d’eau douce</option><option value="marine">Poissons d’eau de mer</option><option value="Poissons">Tous les poissons</option><option value="Invertébrés">Invertébrés</option><option value="Plantes et algues">Plantes aquatiques</option></select></div><div id="speciesList" class="species-grid"></div><p class="notice" style="margin-top:20px">Prototype : les fiches de démonstration ne constituent pas encore une base de données validée. Les paramètres de maintenance ne sont volontairement pas renseignés sans sources vérifiées.</p></div>
 <div id="detail" class="page"><button class="back" data-page="catalogue">← Retour au catalogue</button><div id="detailContent"></div></div>
+<div id="animaldex" class="page">
+<button class="back" data-page="home">← Accueil</button>
+<div class="eyebrow">🐾 Votre encyclopédie personnelle</div>
+<h1 class="page-title">AnimalDex</h1>
+<p class="muted">Photographiez un animal rencontré dans la nature ou dans votre quotidien et constituez votre propre collection du vivant.</p>
+<section class="animaldex-panel">
+  <div class="animaldex-upload-icon" aria-hidden="true">📷</div>
+  <h2>Nouvelle découverte</h2>
+  <p>Choisissez une photo depuis votre galerie ou prenez directement un cliché.</p>
+  <label class="primary animaldex-upload-button" for="animalDexPhoto">＋ Ajouter une photo</label>
+  <input id="animalDexPhoto" type="file" accept="image/*" capture="environment" hidden>
+  <div id="animalDexPreviewWrap" class="animaldex-preview-wrap" hidden>
+    <img id="animalDexPreview" alt="Aperçu de la photo choisie">
+    <p id="animalDexPhotoName" class="muted"></p>
+  </div>
+  <p class="animaldex-status" id="animalDexStatus" role="status">La sélection et l'aperçu photo sont prêts. La reconnaissance automatique et l'enregistrement sur votre compte nécessitent encore leur connexion au service IA et à la base BioOréa.</p>
+</section>
+<section class="animaldex-collection">
+  <div class="section-head"><div><div class="eyebrow">Votre collection</div><h2>Mes découvertes</h2></div><p id="animalDexCount">0 animal</p></div>
+  <div class="animaldex-empty"><span aria-hidden="true">🌿</span><strong>Votre collection commence ici</strong><p>Les animaux identifiés apparaîtront ici, classés dans votre AnimalDex personnel.</p></div>
+</section>
+</div>
 <div id="mes-equipements" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace personnel</div><h1 class="page-title">Mes équipements</h1><p class="muted">Retrouvez au même endroit vos installations aquatiques et terrestres.</p><div class="feature-grid equipment-choice-grid"><article class="feature"><span class="tag">Monde aquatique</span><h2>🫧 Mes aquariums</h2><p>Enregistrez vos aquariums, leurs volumes, leurs dimensions et leurs poissons.</p><button class="primary" data-page="aquariums">Gérer mes aquariums</button></article><article class="feature"><span class="tag">Monde terrestre</span><h2>🌿 Mes terrariums</h2><p>Enregistrez vos terrariums, leurs dimensions, leur température, leur humidité et leurs habitants.</p><button class="primary" data-page="terrariums">Gérer mes terrariums</button></article></div></div>
 <div id="terrariums" class="page"><button class="back" data-page="mes-equipements">← Mes équipements</button><div class="eyebrow">Votre espace terrariophile</div><h1 class="page-title">Mes terrariums</h1><p class="muted">Gardez une trace de vos installations, de leurs paramètres et de leurs habitants.</p><div class="toolbar"><button class="primary" id="addTerrarium">＋ Ajouter un terrarium</button></div><div id="terrariumList" class="aquarium-grid"></div><p class="muted" style="font-size:.85rem;margin-top:18px">Les terrariums sont enregistrés localement dans ce navigateur.</p></div>
 <div id="aquariums" class="page"><button class="back" data-page="mes-equipements">← Mes équipements</button><div class="eyebrow">Votre espace aquatique</div><h1 class="page-title">Mes aquariums</h1><p class="muted">Gardez les informations de vos différents bacs à portée de main.</p><div class="toolbar"><button class="primary" id="addAquarium">＋ Ajouter un aquarium</button></div><div id="aquariumList" class="aquarium-grid"></div><p class="muted" style="font-size:.85rem;margin-top:18px">Les aquariums sont enregistrés localement dans ce navigateur. Ils ne sont pas synchronisés entre appareils.</p></div>
@@ -2567,3 +2628,19 @@ const original=window.navigate;window.navigate=function(id){const out=original.a
 </script>
 
 <style id="biorea-profile-jelly-animation">.profile-button.jelly-wave-button{display:grid;place-items:center;padding:5px}.profile-jelly{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 5px #4bd8ee55)}.jelly-bell{transform-origin:32px 32px;animation:jellyBob 2.4s ease-in-out infinite}.jelly-tentacle{transform-box:fill-box;transform-origin:50% 0}.jelly-wave-tip{transform-box:view-box;transform-origin:49px 41px;animation:jellyWaveTip 1.15s ease-in-out infinite alternate}.jelly-tentacle.t1{animation:jellyDrift 2s ease-in-out infinite alternate}.jelly-tentacle.t2{animation:jellyDrift 1.7s ease-in-out infinite alternate-reverse}.jelly-tentacle.t3{animation:jellyDrift 2.2s ease-in-out infinite alternate}.profile-jelly:hover .jelly-wave-tip{animation-duration:.45s}@keyframes jellyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes jellyWaveTip{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}@keyframes jellyDrift{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}@media(prefers-reduced-motion:reduce){.jelly-bell,.jelly-tentacle,.jelly-wave-tip{animation:none!important}}</style>
+<script id="biorea-animaldex-photo-preview">
+(function(){
+ const input=document.getElementById("animalDexPhoto"),wrap=document.getElementById("animalDexPreviewWrap"),preview=document.getElementById("animalDexPreview"),name=document.getElementById("animalDexPhotoName");
+ if(!input||!wrap||!preview||!name)return;
+ let currentUrl="";
+ input.addEventListener("change",function(){
+  const file=input.files&&input.files[0];if(!file)return;
+  const status=document.getElementById("animalDexStatus");
+  if(!file.type.startsWith("image/")){input.value="";if(status)status.textContent="Choisissez un fichier image.";return;}
+  if(file.size>12*1024*1024){input.value="";if(status)status.textContent="Cette photo dépasse 12 Mo. Choisissez une image plus légère.";return;}
+  if(currentUrl)URL.revokeObjectURL(currentUrl);
+  currentUrl=URL.createObjectURL(file);preview.src=currentUrl;name.textContent=file.name+" · "+(file.size/1024/1024).toFixed(1)+" Mo";wrap.hidden=false;
+  if(status)status.textContent="Photo chargée. L'étape suivante sera l'identification automatique de l'espèce, puis son ajout à votre collection personnelle.";
+ });
+})();
+</script>

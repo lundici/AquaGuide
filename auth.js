@@ -21,6 +21,7 @@
   let recoveryMode=false;
   let currentUser=null;
   let client=null;
+  let pendingConfirmationEmail="";
 
   function message(value,isError){
     if(!status)return;
@@ -46,24 +47,14 @@
     if(signedIn)signedIn.hidden=true;
   }
   async function syncProfile(user){
-    if(!user||!client)return;
+    if(!user)return;
+    const username=(user.user_metadata&&user.user_metadata.username)||"";
+    if(profileInput)profileInput.value=username;
+    if(identity)identity.textContent="Connecté avec "+(user.email||"votre adresse e-mail")+".";
     try{
-      const {data,error}=await client.from("profiles").select("username").eq("id",user.id).maybeSingle();
-      if(error)throw error;
-      const username=data?.username||(user.user_metadata&&user.user_metadata.username)||"";
-      if(!data&&username){
-        const {error:saveError}=await client.from("profiles").upsert(
-          {id:user.id,username,updated_at:new Date().toISOString()},{onConflict:"id"}
-        );
-        if(saveError)throw saveError;
-      }
-      if(profileInput)profileInput.value=username;
-      if(identity)identity.textContent="Connecté avec "+(user.email||"votre adresse e-mail")+".";
-      try{
-        if(username)localStorage.setItem("biorea-nickname",username);
-        else localStorage.removeItem("biorea-nickname");
-      }catch(_){}
-    }catch(error){message(error.message||"Impossible de charger le profil.",true);}
+      if(username)localStorage.setItem("biorea-nickname",username);
+      else localStorage.removeItem("biorea-nickname");
+    }catch(_){}
   }
   function showSession(session){
     currentUser=session?.user||null;
@@ -130,13 +121,20 @@
         });
         if(error)throw error;
         if(!data?.user){
-          throw new Error("Supabase n’a pas confirmé la création du compte. Vérifiez l’adresse e-mail et réessayez.");
+          throw new Error("Supabase n’a pas renvoyé de compte utilisateur. Aucun compte n’a été confirmé.");
+        }
+        if(Array.isArray(data.user.identities)&&data.user.identities.length===0){
+          throw new Error("Cette adresse e-mail est déjà associée à un compte. Connectez-vous ou utilisez « Mot de passe oublié ».");
         }
         if(data.session){
+          pendingConfirmationEmail="";
+          if(resendButton)resendButton.hidden=true;
           message("Compte créé et connecté. Bienvenue sur BioOréa !");
           showSession(data.session);
         }else{
-          message("Compte créé ! Consultez votre boîte mail et confirmez votre adresse avant de vous connecter.");
+          pendingConfirmationEmail=email;
+          if(resendButton)resendButton.hidden=false;
+          message("Compte créé dans Supabase. Il reste à confirmer : ouvrez le mail envoyé à "+email+". Si vous ne le voyez pas, vérifiez les courriers indésirables ou renvoyez le mail.");
           authForm.reset();
         }
       }else{
@@ -145,10 +143,29 @@
         message("Connexion réussie.");
         showSession(data.session);
       }
-    }catch(error){message(error.message||"Une erreur est survenue.",true);}
+    }catch(error){
+      const detail=error?.message||"Une erreur est survenue.";
+      const code=error?.code?" ["+error.code+"]":"";
+      const statusCode=error?.status?" (HTTP "+error.status+")":"";
+      message(detail+code+statusCode,true);
+      console.error("BioOréa Auth:",error);
+    }
     finally{submitButton.disabled=false;}
   });
 
+  const resendButton=$("accountResendConfirmation");
+  if(resendButton)resendButton.addEventListener("click",async()=>{
+    if(!client||!pendingConfirmationEmail){message("Créez d’abord un compte pour demander un nouvel e-mail.",true);return;}
+    resendButton.disabled=true;
+    try{
+      const {error}=await client.auth.resend({type:"signup",email:pendingConfirmationEmail,options:{emailRedirectTo:SITE_URL}});
+      if(error)throw error;
+      message("Demande envoyée. Vérifiez la boîte de réception et les courriers indésirables de "+pendingConfirmationEmail+".");
+    }catch(error){
+      const detail=error?.message||"Impossible de renvoyer le mail.";
+      message(detail+(error?.code?" ["+error.code+"]":""),true);
+    }finally{resendButton.disabled=false;}
+  });
   if(modeToggle)modeToggle.addEventListener("click",()=>{
     authMode=authMode==="signup"?"signin":"signup";
     showMode();message("");
@@ -188,10 +205,6 @@
       message("Le pseudo doit contenir 3 à 24 caractères : lettres, chiffres, tiret ou tiret bas.",true);return;
     }
     try{
-      const {error}=await client.from("profiles").upsert(
-        {id:currentUser.id,username,updated_at:new Date().toISOString()},{onConflict:"id"}
-      );
-      if(error)throw error;
       const {error:metadataError}=await client.auth.updateUser({data:{username}});
       if(metadataError)throw metadataError;
       try{localStorage.setItem("biorea-nickname",username);}catch(_){}

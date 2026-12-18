@@ -141,6 +141,24 @@ footer{background:linear-gradient(180deg,#03172a99,#03172af2);position:relative}
 /* Les deux univers poissons restent visuellement distincts sur mobile. */
 .category[data-category="Poissons d’eau douce"]{border-color:#9df4e6}
 .category[data-category="Poissons d’eau de mer"]{border-color:#9cecff;box-shadow:inset 0 0 30px #d6ffff55,0 12px 35px #00101d99,0 0 27px #44bfe877}
+
+/* BioDex — classement par continent */
+.animaldex-entry-form{display:grid;gap:12px;max-width:460px;margin:18px auto 0;text-align:left}
+.animaldex-entry-form .field{margin:0}
+.animaldex-entry-form label{display:block;margin-bottom:6px;color:#e9fff3;font-weight:650}
+.animaldex-entry-form input,.animaldex-entry-form select{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #b7e8d455;border-radius:12px;background:#082b32;color:#f4fff8;font:inherit}
+.animaldex-continent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.animaldex-continent{min-width:0;padding:16px;border:1px solid #a6e8c733;border-radius:20px;background:#ffffff08}
+.animaldex-continent h3{margin:0 0 10px;font-size:1rem;color:#f2fff7}
+.animaldex-continent-count{font-size:.78rem;color:#c4dfd5;font-weight:400;margin-left:6px}
+.animaldex-continent-empty{font-size:.82rem;color:#a9c9bd;margin:0}
+.animaldex-animal-card{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px;border-radius:13px;background:#061e2b88;min-width:0}
+.animaldex-animal-card img{width:66px;height:66px;flex:0 0 66px;object-fit:cover;border-radius:10px}
+.animaldex-animal-info{min-width:0;flex:1}
+.animaldex-animal-info strong{display:block;overflow-wrap:anywhere;color:#f2fff7}
+.animaldex-animal-info small{display:block;color:#b7d6c8;font-size:.72rem;margin-top:4px}
+.animaldex-delete{border:0;background:transparent;color:#ffd2c9;font-size:1.1rem;padding:7px;cursor:pointer}
+@media(max-width:520px){.animaldex-continent-grid{grid-template-columns:1fr}.animaldex-continent{padding:13px}}
 </style>
 
 
@@ -1011,12 +1029,18 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
   <div id="animalDexPreviewWrap" class="animaldex-preview-wrap" hidden>
     <img id="animalDexPreview" alt="Aperçu de la photo choisie">
     <p id="animalDexPhotoName" class="muted"></p>
+    <div class="animaldex-entry-form">
+      <div class="field"><label for="animalDexAnimalName">Nom de l’animal</label><input id="animalDexAnimalName" type="text" maxlength="70" placeholder="Ex. Renard roux" autocomplete="off"></div>
+      <div class="field"><label for="animalDexContinent">Continent où vit naturellement l’animal</label><select id="animalDexContinent"><option value="">Choisir un continent…</option><option value="Afrique">🌍 Afrique</option><option value="Amérique du Nord">🌎 Amérique du Nord</option><option value="Amérique du Sud">🌎 Amérique du Sud</option><option value="Asie">🌏 Asie</option><option value="Europe">🌍 Europe</option><option value="Océanie">🌏 Océanie</option><option value="Antarctique">🧊 Antarctique</option></select></div>
+      <button class="primary" id="animalDexSave" type="button">Ajouter à mon BioDex</button>
+    </div>
   </div>
-  <p class="animaldex-status" id="animalDexStatus" role="status">La sélection et l'aperçu photo sont prêts. La reconnaissance automatique et l'enregistrement sur votre compte nécessitent encore leur connexion au service IA et à la base BioOréa.</p>
+  <p class="animaldex-status" id="animalDexStatus" role="status">Ajoutez une photo, indiquez le nom de l’animal et son continent d’origine : BioDex classera ensuite votre découverte dans la bonne catégorie. Le classement est à choisir manuellement pour le moment.</p>
 </section>
 <section class="animaldex-collection">
-  <div class="section-head"><div><div class="eyebrow">Votre collection</div><h2>Mes découvertes</h2></div><p id="animalDexCount">0 animal</p></div>
-  <div class="animaldex-empty"><span aria-hidden="true">🌿</span><strong>Votre collection commence ici</strong><p>Les animaux identifiés apparaîtront ici, classés dans votre BioDex personnel.</p></div>
+  <div class="section-head"><div><div class="eyebrow">Votre collection</div><h2>Mes découvertes par continent</h2></div><p id="animalDexCount">0 animal</p></div>
+  <p class="muted">Chaque continent possède sa propre catégorie. Les photos sont conservées sur cet appareil pour le moment.</p>
+  <div id="animalDexContinents" class="animaldex-continent-grid" aria-live="polite"></div>
 </section>
 </div>
 <div id="mes-equipements" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace personnel</div><h1 class="page-title">Mes équipements</h1><p class="muted">Retrouvez au même endroit vos installations aquatiques et terrestres.</p><div class="feature-grid equipment-choice-grid"><article class="feature"><span class="tag">Monde aquatique</span><h2>🫧 Mes aquariums</h2><p>Enregistrez vos aquariums, leurs volumes, leurs dimensions et leurs poissons.</p><button class="primary" data-page="aquariums">Gérer mes aquariums</button></article><article class="feature"><span class="tag">Monde terrestre</span><h2>🌿 Mes terrariums</h2><p>Enregistrez vos terrariums, leurs dimensions, leur température, leur humidité et leurs habitants.</p><button class="primary" data-page="terrariums">Gérer mes terrariums</button></article></div></div>
@@ -2631,16 +2655,73 @@ const original=window.navigate;window.navigate=function(id){const out=original.a
 <script id="biorea-animaldex-photo-preview">
 (function(){
  const input=document.getElementById("animalDexPhoto"),wrap=document.getElementById("animalDexPreviewWrap"),preview=document.getElementById("animalDexPreview"),name=document.getElementById("animalDexPhotoName");
- if(!input||!wrap||!preview||!name)return;
- let currentUrl="";
+ const animalName=document.getElementById("animalDexAnimalName"),continent=document.getElementById("animalDexContinent"),save=document.getElementById("animalDexSave"),status=document.getElementById("animalDexStatus"),grid=document.getElementById("animalDexContinents"),count=document.getElementById("animalDexCount");
+ if(!input||!wrap||!preview||!name||!animalName||!continent||!save||!grid||!count)return;
+ const continents=[
+  {name:"Afrique",icon:"🌍"},{name:"Amérique du Nord",icon:"🌎"},{name:"Amérique du Sud",icon:"🌎"},
+  {name:"Asie",icon:"🌏"},{name:"Europe",icon:"🌍"},{name:"Océanie",icon:"🌏"},{name:"Antarctique",icon:"🧊"}
+ ];
+ const DB_NAME="biorea-biodex",STORE="discoveries";let dbPromise=null,currentFile=null,currentUrl="";
+ function say(message,isError){if(status){status.textContent=message;status.style.borderColor=isError?"#f0a49a":"#ffffff18";}}
+ function openDB(){
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve,reject)=>{
+   if(!("indexedDB" in window)){reject(new Error("Le stockage local des photos n’est pas disponible sur ce navigateur."));return;}
+   const req=indexedDB.open(DB_NAME,1);
+   req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:"id"});};
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error("Impossible d’ouvrir le stockage BioDex."));
+  });
+  return dbPromise;
+ }
+ async function allRecords(){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),req=tx.objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);});
+ }
+ async function putRecord(record){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+ }
+ async function deleteRecord(id){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+ }
+ function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+ async function render(){
+  const records=await allRecords();grid.replaceChildren();count.textContent=records.length+" animal"+(records.length>1?"aux":"");
+  continents.forEach(item=>{
+   const list=records.filter(record=>record.continent===item.name);
+   const section=el("section","animaldex-continent"),heading=el("h3","",item.icon+" "+item.name);
+   heading.append(el("span","animaldex-continent-count",list.length+" découverte"+(list.length>1?"s":"")));
+   section.append(heading);
+   if(!list.length)section.append(el("p","animaldex-continent-empty","Aucun animal pour le moment."));
+   list.forEach(record=>{
+    const card=el("article","animaldex-animal-card"),img=document.createElement("img"),info=el("div","animaldex-animal-info"),title=el("strong","",record.name),date=el("small","",new Date(record.createdAt).toLocaleDateString("fr-FR")),remove=el("button","animaldex-delete","×");
+    img.alt="Photo de "+record.name;img.src=URL.createObjectURL(record.photo);img.onload=()=>URL.revokeObjectURL(img.src);
+    info.append(title,date);remove.type="button";remove.setAttribute("aria-label","Supprimer "+record.name);remove.addEventListener("click",async()=>{try{await deleteRecord(record.id);await render();say("Découverte supprimée de votre BioDex.");}catch(error){say(error.message||"Suppression impossible.",true);}});
+    card.append(img,info,remove);section.append(card);
+   });
+   grid.append(section);
+  });
+ }
  input.addEventListener("change",function(){
   const file=input.files&&input.files[0];if(!file)return;
-  const status=document.getElementById("animalDexStatus");
-  if(!file.type.startsWith("image/")){input.value="";if(status)status.textContent="Choisissez un fichier image.";return;}
-  if(file.size>12*1024*1024){input.value="";if(status)status.textContent="Cette photo dépasse 12 Mo. Choisissez une image plus légère.";return;}
-  if(currentUrl)URL.revokeObjectURL(currentUrl);
-  currentUrl=URL.createObjectURL(file);preview.src=currentUrl;name.textContent=file.name+" · "+(file.size/1024/1024).toFixed(1)+" Mo";wrap.hidden=false;
-  if(status)status.textContent="Photo chargée. L'étape suivante sera l'identification automatique de l'espèce, puis son ajout à votre collection personnelle.";
+  if(!file.type.startsWith("image/")){input.value="";currentFile=null;say("Choisissez un fichier image.",true);return;}
+  if(file.size>12*1024*1024){input.value="";currentFile=null;say("Cette photo dépasse 12 Mo. Choisissez une image plus légère.",true);return;}
+  currentFile=file;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(file);preview.src=currentUrl;name.textContent=file.name+" · "+(file.size/1024/1024).toFixed(1)+" Mo";wrap.hidden=false;say("Photo prête. Renseignez le nom de l’animal et son continent, puis ajoutez-le à votre BioDex.");
  });
+ save.addEventListener("click",async()=>{
+  const species=animalName.value.trim(),region=continent.value;
+  if(!currentFile){say("Choisissez d’abord une photo.",true);return;}
+  if(!species){animalName.focus();say("Indiquez le nom de l’animal avant de l’ajouter.",true);return;}
+  if(!region){continent.focus();say("Choisissez le continent où vit naturellement l’animal.",true);return;}
+  save.disabled=true;
+  try{
+   await putRecord({id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(16).slice(2),name:species,continent:region,photo:currentFile,fileName:currentFile.name,createdAt:new Date().toISOString()});
+   if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl="";currentFile=null;input.value="";preview.removeAttribute("src");wrap.hidden=true;animalName.value="";continent.value="";
+   await render();say("Animal ajouté dans la catégorie « "+region+" » de votre BioDex.");
+  }catch(error){say(error.message||"Impossible d’enregistrer cette découverte sur cet appareil.",true);}
+  finally{save.disabled=false;}
+ });
+ render().catch(error=>say(error.message||"Impossible de charger les catégories BioDex.",true));
 })();
 </script>

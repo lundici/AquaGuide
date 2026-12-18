@@ -1049,7 +1049,7 @@ body.terrestrial-theme #terrestrial-world{background:linear-gradient(90deg,rgba(
 <div id="favoris" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre sélection</div><h1 class="page-title">Mes favoris</h1><p class="muted">Les espèces que vous souhaitez retrouver facilement.</p><div id="favoriteList" class="species-grid"></div></div>
 <div id="parametres" class="page"><button class="back" data-page="home">← Accueil</button><div class="eyebrow">Votre espace</div><h1 class="page-title">Profil et installation</h1><p class="muted">Créez votre compte BioOréa avec une adresse e-mail, un mot de passe et un pseudo.</p><div class="feature" style="max-width:620px">
 <div id="accountSignedOut">
-<form id="accountAuthForm">
+<form id="accountAuthForm" onsubmit="return false;">
 <div class="field" id="accountUsernameField"><label for="accountUsername">Votre pseudo</label><input id="accountUsername" name="username" maxlength="24" minlength="3" autocomplete="nickname" placeholder="Ex. AquaFan" pattern="[A-Za-z0-9_-]+" title="3 à 24 caractères : lettres, chiffres, tiret ou tiret bas."></div>
 <div class="field"><label for="accountEmail">Adresse e-mail</label><input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
 <div class="field"><label for="accountPassword">Mot de passe</label><input id="accountPassword" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="8 caractères minimum" required></div>
@@ -2535,7 +2535,7 @@ body.terrestrial-theme footer{background:rgba(4,30,14,.9)!important;color:#f4fff
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script src="./auth.js?v=20261217-authfix2"></script>
+<script src="./auth.js?v=20261218-authfix3"></script>
 <script id="biorea-web-app">
 (function(){
   let installPrompt=null;
